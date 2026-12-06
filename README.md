@@ -1,1 +1,2 @@
-# USP-Timetable
+# USP Timetable
+Static timetable website.
