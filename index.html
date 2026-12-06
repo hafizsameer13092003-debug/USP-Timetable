@@ -3,70 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1e3a">
 <title>BSCS 5th R – Time Table</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg" aria-hidden="true"></div>
 
 <main class="card">
-<p class="hello" id="hello"></p>
-<h1>BSCS 5th – Section R</h1>
-<p class="sub">Weekly Time Table · Room ASF 4</p>
+  <p class="hello" id="hello" aria-live="polite"></p>
+  <h1>BSCS 5th – Section R</h1>
+  <p class="sub">Weekly Time Table · Room ASF 4</p>
 
-<div class="day">
-<h2>Monday</h2>
-</div>
+  <div class="day">
+    <h2>Monday</h2>
+  </div>
 
-<div class="slot">
-<div class="icon">🤖</div>
-<div>
-<div class="time">9:00 AM – 11:00 AM</div>
-<div class="name">Programming for AI</div>
-<div class="meta">Theory · Sir Muhammad Umar Khan · Room ASF 4</div>
-</div>
-</div>
+  <article class="slot" tabindex="0" data-day="1" data-start="540" data-end="660" style="--i:1">
+    <div class="icon" aria-hidden="true">🤖</div>
+    <div class="info">
+      <div class="time">9:00 AM – 11:00 AM</div>
+      <div class="name">Programming for AI</div>
+      <div class="meta">Theory · Sir Muhammad Umar Khan · Room ASF 4</div>
+    </div>
+  </article>
 
-<div class="slot">
-<div class="icon">🤖</div>
-<div>
-<div class="time">11:00 AM – 1:00 PM</div>
-<div class="name">Programming for AI</div>
-<div class="meta">Lab · Sir Muhammad Umar Khan · Room ASF 4</div>
-</div>
-</div>
+  <article class="slot" tabindex="0" data-day="1" data-start="660" data-end="780" style="--i:2">
+    <div class="icon" aria-hidden="true">🤖</div>
+    <div class="info">
+      <div class="time">11:00 AM – 1:00 PM</div>
+      <div class="name">Programming for AI</div>
+      <div class="meta">Lab · Sir Muhammad Umar Khan · Room ASF 4</div>
+    </div>
+  </article>
 
-<div class="break">
-⏰ Break (30 Minutes)<br>
-1:00 PM – 1:30 PM
-</div>
+  <div class="break" data-day="1" data-start="780" data-end="810" style="--i:3">
+    <span class="break-icon" aria-hidden="true">☕</span>
+    <div class="break-text">
+      <div class="break-title">Break · 30 Minutes</div>
+      <div class="break-time">1:00 PM – 1:30 PM</div>
+    </div>
+  </div>
 
-<div class="slot">
-<div class="icon">💼</div>
-<div>
-<div class="time">1:30 PM – 3:30 PM</div>
-<div class="name">Entrepreneurship</div>
-<div class="meta">Dr. Muhammad Abdullah · Room ASF 4</div>
-</div>
-</div>
+  <article class="slot" tabindex="0" data-day="1" data-start="810" data-end="930" style="--i:4">
+    <div class="icon" aria-hidden="true">💼</div>
+    <div class="info">
+      <div class="time">1:30 PM – 3:30 PM</div>
+      <div class="name">Entrepreneurship</div>
+      <div class="meta">Dr. Muhammad Abdullah · Room ASF 4</div>
+    </div>
+  </article>
 
-<div class="credit">
-<small>Regards,</small><br>
-<b>Hafiz Sameer Hassan (CR)</b>
-</div>
-
+  <footer class="credit" style="--i:5">
+    <small>Regards,</small><br>
+    <b>Hafiz Sameer Hassan (CR)</b>
+  </footer>
 </main>
 
-<script>
-function greeting(){
-    let h = new Date().getHours();
-    let text = h < 12 ? "Good Morning ☀️" :
-               h < 17 ? "Good Afternoon 🌤️" :
-               h < 21 ? "Good Evening 🌇" :
-               "Good Night 🌙";
-    document.getElementById("hello").textContent = text;
-}
-greeting();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
