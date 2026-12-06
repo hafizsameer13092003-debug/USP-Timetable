@@ -2,106 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BSCS 5th R – Time Table</title>
 <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
-<div class="bg"></div><div class="glow"></div>
-<main>
-  <p class="hello" id="hello">Assalam o Alaikum 👋</p>
-  <h1><span>BSCS 5th – Section R</span></h1>
-  <p class="sub">Weekly time table · Room ASF 4</p>
-  <div class="tabs" id="tabs" role="group" aria-label="Choose a day"><div class="pill" id="pill"></div></div>
-  <div class="day"><h2 id="dayName"></h2><span class="badge" id="badge"></span></div>
-  <div id="note"></div>
-  <div id="list"></div>
-  <p class="room">ASF 4 = A Block, 2nd Floor, Room 4</p>
-  <div class="credit"><small>Regards,</small><b>Hafiz Sameer Hassan (CR)</b><small>BSCS 5th – Section R</small></div>
+<div class="bg"></div>
+
+<main class="card">
+<p class="hello" id="hello"></p>
+<h1>BSCS 5th – Section R</h1>
+<p class="sub">Weekly Time Table · Room ASF 4</p>
+
+<div class="day">
+<h2>Monday</h2>
+</div>
+
+<div class="slot">
+<div class="icon">🤖</div>
+<div>
+<div class="time">9:00 AM – 11:00 AM</div>
+<div class="name">Programming for AI</div>
+<div class="meta">Theory · Sir Muhammad Umar Khan · Room ASF 4</div>
+</div>
+</div>
+
+<div class="slot">
+<div class="icon">🤖</div>
+<div>
+<div class="time">11:00 AM – 1:00 PM</div>
+<div class="name">Programming for AI</div>
+<div class="meta">Lab · Sir Muhammad Umar Khan · Room ASF 4</div>
+</div>
+</div>
+
+<div class="break">
+⏰ Break (30 Minutes)<br>
+1:00 PM – 1:30 PM
+</div>
+
+<div class="slot">
+<div class="icon">💼</div>
+<div>
+<div class="time">1:30 PM – 3:30 PM</div>
+<div class="name">Entrepreneurship</div>
+<div class="meta">Dr. Muhammad Abdullah · Room ASF 4</div>
+</div>
+</div>
+
+<div class="credit">
+<small>Regards,</small><br>
+<b>Hafiz Sameer Hassan (CR)</b>
+</div>
+
 </main>
+
 <script>
-var DAYS=["Monday","Tuesday","Wednesday","Thursday"];
-var T={
- Monday:[
-  [540,660,"Programming for AI","Theory","Sir Muhammad Umar Khan","🤖"],
-  [660,780,"Programming for AI","Lab","Sir Muhammad Umar Khan","🤖"],
-  [810,930,"Entrepreneurship","","Dr. Muhammad Abdullah","💼"]],
- Tuesday:[
-  [540,660,"Machine Learning","Theory","Miss Faseeha Munir","🧠"],
-  [660,780,"Machine Learning","Lab","Miss Faseeha Munir","🧠"],
-  [780,900,"Human Computer Interaction","Theory","Miss Aqsa Altaf","🖱️"]],
- Wednesday:[
-  [540,660,"Operating Systems","Theory","Miss Faseeha Munir","💻"],
-  [660,780,"Operating Systems","Lab","Miss Faseeha Munir","💻"],
-  [780,900,"Analysis of Algorithms","Theory","Miss Anusha Nazir","🧮"]],
- Thursday:[
-  [540,660,"Human Computer Interaction","Lab","Sir Umar","🖱️"]]
-};
-function fmt(m){var h=Math.floor(m/60),n=m%60,s=h>=12?"PM":"AM";h=h%12||12;return h+":"+(n<10?"0":"")+n+" "+s}
-function karachi(){
-  var p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Karachi",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
-  var o={};p.forEach(function(x){o[x.type]=x.value});
-  return {day:o.weekday,min:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+function greeting(){
+    let h = new Date().getHours();
+    let text = h < 12 ? "Good Morning ☀️" :
+               h < 17 ? "Good Afternoon 🌤️" :
+               h < 21 ? "Good Evening 🌇" :
+               "Good Night 🌙";
+    document.getElementById("hello").textContent = text;
 }
-function mins(n){return n>=60?Math.floor(n/60)+" hr "+(n%60?(n%60)+" min":""):n+" min"}
-var sel=null,built=false;
-function buildTabs(today){
-  var tabs=document.getElementById("tabs");
-  DAYS.forEach(function(d){
-    var b=document.createElement("button");b.type="button";b.dataset.day=d;b.textContent=d.slice(0,3);
-    if(d===today){var dot=document.createElement("span");dot.className="today-dot";b.appendChild(dot)}
-    b.onclick=function(){sel=d;render(true)};tabs.appendChild(b);
-  });
-  built=true;
-}
-function render(animate){
-  var now=karachi(), today=DAYS.indexOf(now.day)>-1?now.day:null;
-  if(!built)buildTabs(today);
-  if(sel===null)sel=today||"Monday";
-  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
-    b.setAttribute("aria-pressed",b.dataset.day===sel?"true":"false");
-  });
-  document.getElementById("pill").style.transform="translateX("+(DAYS.indexOf(sel)*100)+"%)";
-  document.getElementById("dayName").textContent=sel;
-  document.getElementById("badge").textContent=sel===today?"Today":"";
-  var note=document.getElementById("note");note.innerHTML="";
-  function banner(t){var n=document.createElement("div");n.className="banner";n.textContent=t;note.appendChild(n)}
-  if(!today){banner("😴 No classes today ("+now.day+"). Classes run Monday to Thursday.")}
-  else if(sel===today){
-    var cur=null,nxt=null;
-    T[today].forEach(function(s){if(now.min>=s[0]&&now.min<s[1])cur=s;else if(now.min<s[0]&&!nxt)nxt=s});
-    if(cur)banner("🔥 "+cur[2]+" "+(cur[3]||"")+" ends in "+mins(cur[1]-now.min));
-    else if(nxt)banner("⏰ Next: "+nxt[2]+" starts in "+mins(nxt[0]-now.min));
-    else banner("🎉 All classes are done for today. See you next time!");
-  }
-  var list=document.getElementById("list");list.innerHTML="";
-  T[sel].forEach(function(s,i){
-    var kind=s[3].toLowerCase();
-    var live=(sel===today&&now.min>=s[0]&&now.min<s[1]);
-    var d=document.createElement("div");
-    d.className="slot "+kind+(live?" now":"")+(animate?" pop":"");
-    d.style.setProperty("--i",i);
-    var ic=document.createElement("div");ic.className="icon";ic.textContent=s[5];
-    var b=document.createElement("div");b.className="body";
-    var t=document.createElement("div");t.className="time";t.textContent=fmt(s[0])+" – "+fmt(s[1]);
-    if(live){var l=document.createElement("span");l.className="live";l.textContent="RUNNING NOW";t.appendChild(l)}
-    var nm=document.createElement("div");nm.className="name";nm.textContent=s[2];
-    var m=document.createElement("div");m.className="meta";
-    if(s[3]){var k=document.createElement("span");k.className="kind";k.textContent=s[3];m.appendChild(k)}
-    m.appendChild(document.createTextNode((s[3]?" · ":"")+s[4]+" · Room ASF 4"));
-    b.appendChild(t);b.appendChild(nm);b.appendChild(m);
-    if(live){var bar=document.createElement("div");bar.className="bar";var f=document.createElement("i");
-      f.style.width=Math.round((now.min-s[0])/(s[1]-s[0])*100)+"%";bar.appendChild(f);b.appendChild(bar)}
-    d.appendChild(ic);d.appendChild(b);list.appendChild(d);
-  });
-}
-(function(){
-  var h=karachi().min/60;
-  document.getElementById("hello").textContent=(h<12?"Subah bakhair ☀️":h<17?"Assalam o Alaikum 👋":"Shaam bakhair 🌇");
-})();
-render(true);
-setInterval(function(){render(false)},30000);
+greeting();
 </script>
 </body>
 </html>
