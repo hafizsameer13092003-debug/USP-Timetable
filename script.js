@@ -1,26 +1,31 @@
-const DAYS = ["Monday","Tuesday","Wednesday","Thursday"];
-const FALLBACK = [
- {day:"Monday",start_time:"09:00",end_time:"11:00",subject:"Programming for AI",type:"Theory",teacher:"Sir Muhammad Umar Khan",room:"ASF 4"},
- {day:"Monday",start_time:"11:00",end_time:"13:00",subject:"Programming for AI",type:"Lab",teacher:"Sir Muhammad Umar Khan",room:"ASF 4"},
- {day:"Monday",start_time:"13:30",end_time:"15:30",subject:"Entrepreneurship",type:"",teacher:"Dr. Muhammad Abdullah",room:"ASF 4"},
- {day:"Tuesday",start_time:"09:00",end_time:"11:00",subject:"Machine Learning",type:"Theory",teacher:"Miss Faseeha Munir",room:"ASF 4"},
- {day:"Tuesday",start_time:"11:00",end_time:"13:00",subject:"Machine Learning",type:"Lab",teacher:"Miss Faseeha Munir",room:"ASF 4"},
- {day:"Tuesday",start_time:"13:00",end_time:"15:00",subject:"Human Computer Interaction",type:"Theory",teacher:"Miss Aqsa Altaf",room:"ASF 4"},
- {day:"Wednesday",start_time:"09:00",end_time:"11:00",subject:"Operating Systems",type:"Theory",teacher:"Miss Faseeha Munir",room:"ASF 4"},
- {day:"Wednesday",start_time:"11:00",end_time:"13:00",subject:"Operating Systems",type:"Lab",teacher:"Miss Faseeha Munir",room:"ASF 4"},
- {day:"Wednesday",start_time:"13:00",end_time:"15:00",subject:"Analysis of Algorithms",type:"Theory",teacher:"Miss Anusha Nazir",room:"ASF 4"},
- {day:"Thursday",start_time:"09:00",end_time:"11:00",subject:"Human Computer Interaction",type:"Lab",teacher:"Sir Umar",room:"ASF 4"}
-];
-let timetable = FALLBACK, selectedDay = "Monday";
-const $ = id => document.getElementById(id);
-const karachiNow = () => new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));
-const hhmm = value => String(value || "").slice(0,5);
-const displayTime = value => {const [h,m]=hhmm(value).split(":").map(Number);const ap=h>=12?"PM":"AM";return `${h%12||12}:${String(m).padStart(2,"0")} ${ap}`};
-function clock(){const d=karachiNow();$("todayDate").textContent=d.toLocaleDateString("en-PK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("liveClock").textContent=d.toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit",second:"2-digit"});}
-function renderTabs(){const today=karachiNow().toLocaleDateString("en-US",{weekday:"long"});$("dayTabs").innerHTML="";DAYS.forEach(day=>{const b=document.createElement("button");b.textContent=day.slice(0,3)+(day===today?" •":"");b.setAttribute("aria-pressed",String(day===selectedDay));b.onclick=()=>{selectedDay=day;renderTabs();renderClasses();};$("dayTabs").append(b);});$("selectedDay").textContent=selectedDay;$("todayBadge").textContent=selectedDay===today?"TODAY":"";}
-function renderClasses(){const q=$("searchInput").value.trim().toLowerCase();const today=karachiNow();const now=today.getHours()*60+today.getMinutes();const rows=timetable.filter(x=>x.day===selectedDay&&[x.subject,x.teacher,x.room,x.type].join(" ").toLowerCase().includes(q)).sort((a,b)=>hhmm(a.start_time).localeCompare(hhmm(b.start_time)));const list=$("classList");list.innerHTML="";if(!rows.length){list.innerHTML='<p class="empty">No matching lectures found.</p>';return;}rows.forEach(x=>{const start=hhmm(x.start_time).split(":").reduce((a,v)=>a*60+Number(v),0),end=hhmm(x.end_time).split(":").reduce((a,v)=>a*60+Number(v),0);const card=document.createElement("article");card.className="class-card "+(String(x.type||"").toLowerCase()==="lab"?"lab":"")+(selectedDay===today.toLocaleDateString("en-US",{weekday:"long"})&&now>=start&&now<end?" now":"");const icon=document.createElement("div");icon.className="class-icon";icon.textContent=String(x.type||"").toLowerCase()==="lab"?"🧪":"📚";const body=document.createElement("div");const h=document.createElement("h3");h.textContent=x.subject;const time=document.createElement("p");time.className="class-time";time.textContent=`${displayTime(x.start_time)} – ${displayTime(x.end_time)}`;const meta=document.createElement("p");meta.textContent=[x.type,x.teacher,x.room].filter(Boolean).join(" · ");body.append(h,time,meta);card.append(icon,body);list.append(card);});}
-async function loadData(){try{const [t,a,i]=await Promise.all([supabaseClient.from("timetable").select("*").order("start_time"),supabaseClient.from("announcements").select("*").order("created_at",{ascending:false}),supabaseClient.from("instructions").select("*").order("created_at",{ascending:false})]);if(!t.error&&t.data?.length)timetable=t.data;renderClasses();renderAnnouncements(a.error?[]:a.data||[]);renderInstructions(i.error?[]:i.data||[]);}catch(e){console.warn("Supabase unavailable; showing local timetable.",e);renderClasses();renderAnnouncements([]);renderInstructions([]);}}
-function renderAnnouncements(rows){const box=$("announcements");box.innerHTML="";if(!rows.length){box.innerHTML='<p class="muted">No announcements at the moment.</p>';return;}rows.forEach(x=>{const card=document.createElement("article");card.className="notice";const h=document.createElement("h3");h.textContent=x.title;const p=document.createElement("p");p.textContent=x.message;card.append(h,p);if(x.created_at){const d=document.createElement("time");d.textContent=new Date(x.created_at).toLocaleString();card.append(d);}box.append(card);});}
-function renderInstructions(rows){const ul=$("instructions");ul.innerHTML="";if(!rows.length){ul.innerHTML='<li class="muted">No special instructions.</li>';return;}rows.forEach(x=>{const li=document.createElement("li");li.textContent=x.instruction;ul.append(li);});}
-$("searchInput").addEventListener("input",renderClasses);
-clock();setInterval(clock,1000);renderTabs();renderClasses();loadData();setInterval(loadData,60000);
+// Greeting + live highlight of the current class (Monday only)
+function greeting() {
+  const h = new Date().getHours();
+  let text;
+  if (h < 5) text = "Good Night 🌙";
+  else if (h < 12) text = "Good Morning ☀️";
+  else if (h < 17) text = "Good Afternoon 🌤️";
+  else if (h < 21) text = "Good Evening 🌇";
+  else text = "Good Night 🌙";
+  document.getElementById("hello").textContent = text;
+}
+
+function highlightNow() {
+  const now = new Date();
+  const day = now.getDay(); // 0 = Sunday, 1 = Monday
+  const minutes = now.getHours() * 60 + now.getMinutes();
+
+  document.querySelectorAll("[data-start]").forEach(function (el) {
+    const start = Number(el.dataset.start);
+    const end = Number(el.dataset.end);
+    const isNow = Number(el.dataset.day) === day && minutes >= start && minutes < end;
+    el.classList.toggle("is-now", isNow);
+  });
+}
+
+greeting();
+highlightNow();
+setInterval(function () {
+  greeting();
+  highlightNow();
+}, 30000);
