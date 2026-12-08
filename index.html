@@ -93,6 +93,20 @@ h1 span{background:linear-gradient(90deg,#fff,var(--gold),#fff);background-size:
 @keyframes metaGlow{0%,35%,100%{color:var(--muted)}15%{color:#ffffff}}
 .kind{animation:kindGlow 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*1.4s + 1.8s)}
 @keyframes kindGlow{0%,35%,100%{text-shadow:0 0 0 transparent}15%{text-shadow:0 0 10px currentColor}}
+/* ===== Motivation quote bar ===== */
+.quote{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 14px 15px;margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rise .7s .5s both}
+.quote::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:sweep 6s ease-in-out infinite 1s}
+.q-icon{font-size:1.5rem;line-height:1;flex:none;display:inline-block;animation:qSpin 4s ease-in-out infinite}
+@keyframes qSpin{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(18deg)}}
+.q-main{flex:1;min-width:0}
+.q-text{margin:0;font-size:.95rem;font-weight:600;font-style:italic;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.q-text.show{opacity:1;transform:none}
+.q-dots{display:flex;gap:5px;margin-top:8px}
+.q-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .3s,transform .3s}
+.q-dots i.on{background:var(--gold);transform:scale(1.35)}
+.q-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--theory),var(--gold))}
+.q-bar.run{animation:qFill var(--qdur,60s) linear forwards}
+@keyframes qFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -107,6 +121,7 @@ h1 span{background:linear-gradient(90deg,#fff,var(--gold),#fff);background-size:
   <div class="tabs" id="tabs" role="group" aria-label="Choose a day"><div class="pill" id="pill"></div></div>
   <div class="day"><h2 id="dayName"></h2><span class="badge" id="badge"></span></div>
   <div id="note"></div>
+  <div class="quote" id="quote" aria-live="polite"><span class="q-icon" aria-hidden="true">✨</span><div class="q-main"><p class="q-text" id="qText"></p><div class="q-dots" id="qDots"></div></div><i class="q-bar" id="qBar"></i></div>
   <div id="list"></div>
   <p class="room">ASF 4 = A Block, 2nd Floor, Room 4</p>
   <div class="credit"><small>Regards,</small><b>Hafiz Sameer Hassan (CR)</b><small>BSCS 5th – Section R</small></div>
@@ -221,6 +236,38 @@ function render(animate){
 })();
 render(true);
 setInterval(function(){render(false)},30000);
+
+/* ===== Motivation quotes: auto-change in a loop ===== */
+var QUOTES=[
+ "Small steps every day build big results.",
+ "Tired is temporary. Your goals are not.",
+ "Your future is created by what you do today.",
+ "Dream big, work hard, stay humble.",
+ "Every expert was once a beginner.",
+ "Discipline beats motivation when motivation fades.",
+ "Progress, not perfection.",
+ "Learn something new today; your future self will thank you.",
+ "Hard work quietly writes success stories.",
+ "Believe in yourself. You are closer than you think."
+];
+var QGAPS=[60000,90000,120000]; // change time: 1 min, 1.5 min, 2 min (loops)
+(function(){
+  var t=document.getElementById("qText"),d=document.getElementById("qDots"),b=document.getElementById("qBar");
+  var i=Math.floor(Math.random()*QUOTES.length),g=0,dots=[];
+  QUOTES.forEach(function(){var x=document.createElement("i");d.appendChild(x);dots.push(x)});
+  function show(first){
+    function put(){t.textContent=QUOTES[i];dots.forEach(function(x,k){x.className=k===i?"on":""});t.classList.add("show")}
+    if(first){put();return}
+    t.classList.remove("show");setTimeout(put,450);
+  }
+  function run(){
+    var gap=QGAPS[g++%QGAPS.length];
+    b.classList.remove("run");void b.offsetWidth;
+    b.style.setProperty("--qdur",gap+"ms");b.classList.add("run");
+    setTimeout(function(){i=(i+1)%QUOTES.length;show(false);run()},gap);
+  }
+  show(true);run();
+})();
 </script>
 </body>
 </html>
