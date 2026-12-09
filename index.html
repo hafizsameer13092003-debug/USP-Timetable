@@ -227,6 +227,23 @@ html[data-skin="paper"] .credit,html[data-skin="paper"] .credit b{color:#1f2937}
 html[data-skin="paper"] .hero p,html[data-skin="paper"] .nt small,html[data-skin="paper"] .nb .by,html[data-skin="paper"] .cele p{color:#5b6475}
 html[data-skin="paper"] .nt{border-top-color:rgba(0,0,0,.12)}
 html[data-skin="paper"] .nm input,html[data-skin="paper"] .pick{color:#1f2937}
+/* ===== Expandable class cards + Drive link ===== */
+.slot{flex-wrap:wrap;cursor:pointer}
+.sfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.sfoot .exp{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--muted)}
+.slot .drive{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 11px;font-size:.74rem;font-weight:800;color:var(--ink);text-decoration:none}
+.slot .drive:active{transform:scale(.95)}
+.more{flex:0 0 100%;margin-top:6px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.3);animation:rise .3s both}
+.more .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.more .row span{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700}
+.nt .tg{min-width:62px;text-align:center;box-sizing:border-box}.nt .dl{color:#fcd34d;font-weight:700}.nt .dl.hot{color:#fca5a5;font-weight:800}
+.nb .hid{margin-top:8px;font-size:.72rem;color:var(--muted);font-weight:600}
+.nb .nb-t{display:block;width:100%;margin-top:6px;font:inherit;font-weight:800;font-size:.8rem;color:var(--ink);background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.3);border-radius:12px;padding:8px;cursor:pointer}
+html[data-skin="paper"] .nt .dl{color:#b45309}html[data-skin="paper"] .nt .dl.hot{color:#dc2626}
+html[data-skin="paper"] .sfoot .exp,html[data-skin="paper"] .slot .drive{color:#374151}
+html[data-skin="paper"] .slot .drive{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.18)}
+html[data-skin="paper"] .more .row span{background:rgba(0,0,0,.06)}
+html[data-skin="paper"] .nb .nb-t{color:#374151;background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.2)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -379,19 +396,20 @@ function confetti(){
   var w=el("div","cfw"),cols=["#ffd24a","#ff5e7e","#4fe3d2","#ffb35c","#a78bfa","#ffffff"];
   for(var i=0;i<46;i++){var c=el("i","cf");c.style.left=(Math.random()*98)+"%";c.style.background=cols[i%cols.length];c.style.width=(6+Math.random()*5)+"px";c.style.height=(9+Math.random()*7)+"px";c.style.animationDuration=(3+Math.random()*3)+"s";c.style.animationDelay=(-Math.random()*3)+"s";w.appendChild(c)}
   document.body.appendChild(w);
-  setTimeout(function(){w.style.opacity=0},7500);
-  setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},8600);
+  setTimeout(function(){w.style.opacity=0},2300);
+  setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},3300);
 }
 var celebrated=false,PLACE=function(){};
 function extras(){
   var now=karachi(),today=DAYS.indexOf(now.day)>-1?now.day:null,st=tstate(now,today),arr=T[sel];
   /* --- list: subject colours + timeline dots --- */
   var list=document.getElementById("list"),kids=list.children,items=[];
-  arr.forEach(function(s,k){items.push({a:s[0],b:s[1]});var nx=arr[k+1];if(nx&&nx[0]-s[1]>=15)items.push({a:s[1],b:nx[0]})});
+  arr.forEach(function(s,k){items.push({a:s[0],b:s[1],c:s});var nx=arr[k+1];if(nx&&nx[0]-s[1]>=15)items.push({a:s[1],b:nx[0]})});
   var si=DAYS.indexOf(sel),ti=today?DAYS.indexOf(today):-1,dots=[];
   for(var i=0;i<kids.length&&i<items.length;i++){
     var k=kids[i],it=items[i];
     if(!k.classList.contains("brk")){var nm=k.querySelector(".name"),c=nm&&SC[nm.textContent];if(c){k.style.setProperty("--sc",c);k.classList.add("subj")}}
+    if(it.c&&!k.classList.contains("brk"))decorateSlot(k,it,i);
     var s2=!today?"up":si<ti?"done":si>ti?"up":(now.min>=it.b?"done":(now.min>=it.a?"now":"up"));
     dots.push({k:k,s:s2});
   }
@@ -423,7 +441,7 @@ function extras(){
   if(st.k==="done"&&sel===today){
     var cd=el("div","cele");cd.appendChild(el("div","big","🏆"));cd.appendChild(el("h3",null,"Alhamdulillah, aaj ki classes khatam!"));cd.appendChild(el("p",null,"Shabash! Ab chai, aaram aur thori si neend 😴☕"));cd.appendChild(el("p","hint","👆 Trophy par tap karo!"));cd.setAttribute("role","button");cd.tabIndex=0;cd.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();celebrate(cd)}};
     cd.onclick=function(){celebrate(cd)};cele.appendChild(cd);
-    if(!celebrated){celebrated=true;confetti()}
+    if(!celebrated&&!CF_LOCK){celebrated=true;lockFor(3000);confetti()}
   }
   /* --- tomorrow --- */
   var tom=document.getElementById("tom");tom.innerHTML="";
@@ -442,8 +460,8 @@ function extras(){
 /* ===== Notices (Google Sheet), exam countdown, live hero, name + buddy, trophy burst ===== */
 var NOTICES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRlKuqltWj1SXE-HqPGEvjLFYnal1mxPFJglkAD_YjFfvVX0I0jgAe9Fv7NWicaWL_Yf01PZNuIieBz/pub?gid=0&single=true&output=csv";
 var NOTICE_REFRESH_MS=5*60*1000;
-var EXAM_START="";   /* exam shuru hone ka waqt, jaise "2026-12-21T09:00:00+05:00" — khali ho to countdown card nahi dikhta */
-var EXAM_SUBJECTS=["🧠 ML","💻 OS","🧮 AOA","🖱️ HCI"];
+var EXAM_START="2027-02-15T09:00:00+05:00";   /* pehla final paper: 15 Feb 2027 (subah 9 baje maana hai). khali chhor do to countdown card nahi dikhta */
+var EXAM_SUBJECTS=["🧠 ML","💻 OS","🧮 AOA","🖱️ HCI","🤖 PAI","💼 ENT"];
 var NOTICES=null,NOTICES_FAILED=false;
 var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
@@ -455,8 +473,22 @@ function setHello(){
   document.getElementById("hello").textContent=g[0]+(n?", "+n:"")+" "+g[1];
 }
 function todayISO(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"})}
-function normDate(s){var m=(s||"").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);return m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):""}
-function showDate(iso){return iso?parseInt(iso.slice(8),10)+" "+MONTHS[parseInt(iso.slice(5,7),10)-1]:""}
+function normDate(s){
+  s=(s||"").trim();if(!s)return "";
+  function iso(y,mo,d){y=+y;mo=+mo;d=+d;if(mo<1||mo>12||d<1||d>31)return "";return y+"-"+("0"+mo).slice(-2)+"-"+("0"+d).slice(-2)}
+  var curY=+todayISO().slice(0,4),m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+  if(m)return iso(m[1],m[2],m[3]);
+  m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/);
+  if(m){var a=+m[1],b=+m[2],y=m[3].length===2?2000+(+m[3]):+m[3];return b>12?iso(y,a,b):iso(y,b,a)}
+  function mon(w){var i=MONTHS.map(function(x){return x.toLowerCase()}).indexOf(w.slice(0,3).toLowerCase());return i<0?0:i+1}
+  m=s.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s*(\d{4})?$/);
+  if(m&&mon(m[2]))return iso(m[3]||curY,mon(m[2]),m[1]);
+  m=s.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(\d{4})?$/);
+  if(m&&mon(m[1]))return iso(m[3]||curY,mon(m[1]),m[2]);
+  return "";
+}
+function showDate(iso){if(!iso)return "";var y=iso.slice(0,4),t=parseInt(iso.slice(8),10)+" "+MONTHS[parseInt(iso.slice(5,7),10)-1];return y===todayISO().slice(0,4)?t:t+" "+y}
+function daysBetween(a,b){return Math.round((Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8))-Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8)))/86400000)}
 function parseCSV(t){
   var rows=[],r=[],c="",q=false;
   for(var i=0;i<t.length;i++){
@@ -474,12 +506,15 @@ function parseNotices(text){
   var rows=parseCSV(text);if(!rows.length)return[];
   var hd=rows[0].map(function(x){return x.trim().toLowerCase()});
   function ix(w){for(var i=0;i<hd.length;i++)if(hd[i].indexOf(w)>-1)return i;return -1}
-  var iN=ix("notice"),iT=ix("tag"),iD=hd.indexOf("tareekh"),iE=ix("aakhri");
+  function eq(a,b){for(var i=0;i<hd.length;i++)if(hd[i]===a||hd[i]===b)return i;return -1}
+  var iN=ix("notice"),iT=ix("tag"),iD=eq("tareekh","date"),iE=ix("aakhri");
+  if(iE<0)iE=ix("deadline");if(iE<0)iE=ix("due");
   if(iN<0)return[];
   var out=[];
   rows.slice(1).forEach(function(r){
     var t=(r[iN]||"").trim();if(!t)return;
-    out.push({text:t,tag:iT>-1?(r[iT]||"").trim():"",date:iD>-1?normDate(r[iD]):"",end:iE>-1?normDate(r[iE]):""});
+    var endRaw=iE>-1?(r[iE]||"").trim():"";
+    out.push({text:t,tag:iT>-1?(r[iT]||"").trim():"",date:iD>-1?normDate(r[iD]):"",end:normDate(endRaw),endRaw:endRaw});
   });
   return out;
 }
@@ -489,28 +524,40 @@ function loadNotices(){
   }).catch(function(){NOTICES_FAILED=true;extras()});
 }
 try{var _c=JSON.parse(lsGet("usp-notices")||"null");if(_c&&_c.length!==undefined)NOTICES=_c}catch(e){}
+var SHOW_ALL_NOTICES=false;
 function drawNotices(){
   var box=document.getElementById("notices");box.innerHTML="";
-  var today=todayISO(),list=null;
+  var today=todayISO(),vis=null,hid=0;
   if(NOTICES){
-    list=NOTICES.filter(function(n){return !n.end||n.end>=today});
-    list.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+    vis=[];NOTICES.forEach(function(n){if(n.end&&n.end<today)hid++;else vis.push(n)});
+    vis.sort(function(a,b){var ae=a.end||"9999",be=b.end||"9999";if(ae!==be)return ae<be?-1:1;return a.date<b.date?1:a.date>b.date?-1:0});
   }
-  var fresh=list?list.filter(function(n){return n.date===today}).length:0;
+  var fresh=vis?vis.filter(function(n){return n.date===today}).length:0;
   var card=el("div","nb"),h=el("h4",null,"📢 CR ka Notice Board");
-  if(fresh){h.appendChild(el("em",null,fresh+" naye"))}
+  if(fresh)h.appendChild(el("em",null,fresh+" naye"));
   card.appendChild(h);
-  if(!list){card.appendChild(el("div","empty",NOTICES_FAILED?"Notices abhi load nahi huye. Thori der baad dobara try karein.":"Notices load ho rahe hain…"))}
-  else if(!list.length){card.appendChild(el("div","empty","Abhi koi notice nahi 🎉"))}
+  if(!vis){card.appendChild(el("div","empty",NOTICES_FAILED?"Notices abhi load nahi huye. Thori der baad dobara try karein.":"Notices load ho rahe hain…"))}
+  else if(!vis.length){card.appendChild(el("div","empty","Abhi koi notice nahi 🎉"))}
   else{
-    list.slice(0,5).forEach(function(n){
+    var LIM=6,list=SHOW_ALL_NOTICES?vis:vis.slice(0,LIM);
+    list.forEach(function(n){
       var tg=n.tag.toLowerCase(),k=tg.indexOf("urgent")>-1?"u":(tg.indexOf("yaad")>-1||tg.indexOf("remind")>-1)?"r":"i";
       var row=el("div","nt"),b=el("span","tg "+k,(n.tag||"INFO").toUpperCase()),d=el("div",null,n.text);
-      if(n.date)d.appendChild(el("small",null,showDate(n.date)));
+      if(n.date)d.appendChild(el("small",null,"📌 Mili: "+showDate(n.date)));
+      if(n.end){
+        var left=daysBetween(today,n.end),t=left===0?"aaj last date!":left===1?"kal last date":left+" din baqi";
+        d.appendChild(el("small","dl"+(left<=1?" hot":""),"⏰ Deadline: "+showDate(n.end)+" · "+t));
+      }else if(n.endRaw){d.appendChild(el("small","dl","⏰ Deadline: "+n.endRaw))}
       row.appendChild(b);row.appendChild(d);card.appendChild(row);
     });
+    if(vis.length>LIM){
+      var btn=el("button","nb-t",SHOW_ALL_NOTICES?"Kam dikhao ▴":"Aur "+(vis.length-LIM)+" notice dikhao ▾");
+      btn.type="button";btn.onclick=function(){SHOW_ALL_NOTICES=!SHOW_ALL_NOTICES;drawNotices()};card.appendChild(btn);
+    }
     card.appendChild(el("div","by","— Hafiz Sameer Hassan (CR)"));
   }
+  if(vis&&hid)card.appendChild(el("div","hid","🗂️ "+hid+" purane notice (deadline guzar chuki) chhupe hain"));
+  if(vis&&NOTICES_FAILED)card.appendChild(el("div","hid","⚠️ Naye notice load nahi huye, pichle dekhe hue dikh rahe hain"));
   box.appendChild(card);
 }
 function drawExam(){
@@ -519,11 +566,11 @@ function drawExam(){
   var t=new Date(EXAM_START),d=t-new Date();
   if(isNaN(t)||d<=0)return;
   var m=Math.floor(d/60000),dd=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;
-  var card=el("div","exam"),h=el("h4","","📝 Exams shuru hone mein"),
-      sm=el("small",null,t.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Karachi"})+" · "+t.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Karachi"})+" se · tayyari shuru karo!");
+  var card=el("div","exam"),h=el("h4","","📝 Final exams shuru hone mein"),
+      sm=el("small",null,t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Karachi"})+" · pehla paper · tayyari shuru karo!");
   h.appendChild(sm);card.appendChild(h);
   var row=el("div","ex-b");
-  [[dd,"Din"],[("0"+hh).slice(-2),"Ghante"],[("0"+mm).slice(-2),"Minute"]].forEach(function(p){var x=document.createElement("div");x.appendChild(el("b",null,String(p[0])));x.appendChild(document.createTextNode(p[1]));row.appendChild(x)});
+  [[dd,"Din"],[hh,"Ghante"],[mm,"Minute"]].forEach(function(p){var x=document.createElement("div");x.appendChild(el("b",null,String(p[0])));x.appendChild(document.createTextNode(p[1]));row.appendChild(x)});
   card.appendChild(row);
   if(EXAM_SUBJECTS.length){var tg=el("div","ex-t");EXAM_SUBJECTS.forEach(function(s){tg.appendChild(el("span",null,s))});card.appendChild(tg)}
   box.appendChild(card);
@@ -541,8 +588,11 @@ function drawHero(st,now,today){
   nx.appendChild(a);nx.appendChild(el("span",null,st.nxt?"Agla: "+st.nxt[5]+" "+st.nxt[2]+" · "+fmt(st.nxt[0]):"Aaj ki aakhri class"));
   card.appendChild(nx);box.appendChild(card);
 }
+var CF_LOCK=false;
+function lockFor(ms){CF_LOCK=true;setTimeout(function(){CF_LOCK=false},ms)}
 function celebrate(card){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(CF_LOCK)return;lockFor(3000);
   var big=card.querySelector(".big");
   if(big&&big.animate)big.animate([{transform:"scale(1) rotate(0)"},{transform:"scale(1.4) rotate(-16deg)"},{transform:"scale(.9) rotate(12deg)"},{transform:"scale(1.2) rotate(-8deg)"},{transform:"scale(1) rotate(0)"}],{duration:750,easing:"ease-in-out"});
   var r=(big||card).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
@@ -559,10 +609,10 @@ function celebrate(card){
       {transform:T(dx*.65,up,1.15,rot*.3),opacity:1,offset:.3},
       {transform:T(dx,fall,.9,rot),opacity:1,offset:.88},
       {transform:T(dx,fall,.9,rot),opacity:0,offset:1}
-    ],{duration:2000+Math.random()*1300,delay:Math.random()*350,easing:"ease-out",fill:"both"});
+    ],{duration:1500+Math.random()*900,delay:Math.random()*250,easing:"ease-out",fill:"both"});
   }
   confetti();
-  setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},4200);
+  setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},3000);
 }
 (function(){
   var inp=document.getElementById("nmIn"),pk=[].slice.call(document.querySelectorAll("#pick button")),pd=document.querySelector(".panda"),cu=document.getElementById("cust");
@@ -577,6 +627,57 @@ function celebrate(card){
 setHello();
 setInterval(setHello,60000);
 loadNotices();setInterval(loadNotices,NOTICE_REFRESH_MS);
+/* ===== Drive links + tap-to-expand class cards ===== */
+var DRIVE={
+ "Operating Systems|Theory":"https://drive.google.com/drive/folders/1cnpZ0DFk9B7onelPvzANxniXagdoNXaR?usp=drive_link",
+ "Operating Systems|Lab":"https://drive.google.com/drive/folders/1SznYuCu_lgrZQDGtmZy-bJSxToEHmUGD?usp=drive_link",
+ "Machine Learning|Theory":"https://drive.google.com/drive/folders/1Vpr6-B2nWZmlBVmCtWEqWVTVF-Wf8pMJ?usp=drive_link",
+ "Machine Learning|Lab":"https://drive.google.com/drive/folders/1DCzB5xq2q3We7DdzgEzliplfF0E8x4_e?usp=drive_link",
+ "Human Computer Interaction|Theory":"https://drive.google.com/drive/folders/1Awxk0QHVWaIAC1OuvaMyLU6xxbIQSYQt?usp=drive_link",
+ "Human Computer Interaction|Lab":"https://drive.google.com/drive/folders/19rBRJfLU5PyNqPzvAFyqwUIJt1UCE2oN?usp=drive_link",
+ "Analysis of Algorithms":"https://drive.google.com/drive/folders/15ylZr01FWkas_ZzbKJf0SWwh1Hi2oOlX?usp=drive_link",
+ "Entrepreneurship":"https://drive.google.com/drive/folders/1xbDJGYjLwMSDoSf_PWMtRD9kHg3XhpoX?usp=drive_link",
+ "Programming for AI|Theory":"https://drive.google.com/drive/folders/1PtRYwo-l68uhksMQt9jl-znDEYeH1lK_?usp=sharing",
+ "Programming for AI|Lab":"https://drive.google.com/drive/folders/1iMWedjm6PBvokxFWGyKfGpH_ux3Crs2z?usp=drive_link"
+};
+function driveFor(c){return DRIVE[c[2]+"|"+c[3]]||DRIVE[c[2]]||""}
+var OPEN="";
+function decorateSlot(k,it,i){
+  k._c=it.c;k._i=i;
+  var body=k.children[1];if(!body||k.querySelector(".sfoot"))return;
+  var f=el("div","sfoot"),u=driveFor(it.c);
+  if(u){var a=el("a","drive","📂 Lectures (Drive)");a.href=u;a.target="_blank";a.rel="noopener noreferrer";f.appendChild(a)}
+  f.appendChild(el("span","exp","Detail ▾"));
+  body.appendChild(f);
+  if(OPEN===sel+"|"+i)openSlot(k);
+}
+function openSlot(k){
+  var c=k._c;if(!c||k.querySelector(".more"))return;
+  k.classList.add("open");
+  var m=el("div","more"),row=el("div","row");
+  row.appendChild(el("span",null,"📍 A Block · 2nd Floor · Room ASF 4"));
+  row.appendChild(el("span",null,"⏱️ "+trim(mins(c[1]-c[0]))));
+  row.appendChild(el("span",null,"👩‍🏫 "+c[4]));
+  m.appendChild(row);
+  k.appendChild(m);
+  var ex=k.querySelector(".exp");if(ex)ex.textContent="Band karo ▴";
+}
+function closeSlot(k){
+  var m=k.querySelector(".more");if(m)m.remove();
+  k.classList.remove("open");var ex=k.querySelector(".exp");if(ex)ex.textContent="Detail ▾";
+}
+document.getElementById("list").addEventListener("click",function(e){
+  if(e.target.closest("a.drive"))return;
+  if(e.target.closest(".more"))return;
+  var k=e.target.closest(".slot");if(!k||!k._c)return;
+  var key=sel+"|"+k._i;
+  if(OPEN===key){OPEN="";closeSlot(k)}
+  else{
+    [].slice.call(document.querySelectorAll("#list .slot.open")).forEach(closeSlot);
+    OPEN=key;openSlot(k);
+  }
+  PLACE();
+});
 
 var _render=render;
 render=function(animate){_render(animate);extras()};
