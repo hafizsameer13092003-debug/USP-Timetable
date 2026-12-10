@@ -244,6 +244,61 @@ html[data-skin="paper"] .sfoot .exp,html[data-skin="paper"] .slot .drive{color:#
 html[data-skin="paper"] .slot .drive{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.18)}
 html[data-skin="paper"] .more .row span{background:rgba(0,0,0,.06)}
 html[data-skin="paper"] .nb .nb-t{color:#374151;background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.2)}
+/* ===== Sections bar ===== */
+.seg{display:flex;gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:5px;margin:12px 0 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg button{flex:1;font:inherit;font-weight:800;font-size:.8rem;color:var(--ink);background:none;border:0;border-radius:12px;padding:10px 0;cursor:pointer;transition:background .2s}
+.seg button.on{background:var(--pill,linear-gradient(135deg,#ff9a3c,#ff5e7e));box-shadow:0 4px 14px var(--pill-sh,rgba(255,110,90,.4))}
+.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#secTT[hidden],#secTH[hidden],#secSG[hidden],#net[hidden]{display:none}
+html[data-skin="paper"] .seg button{color:#1f2937}html[data-skin="paper"] .seg button.on{color:#fff}
+/* ===== Net banner ===== */
+.netb{display:flex;align-items:center;gap:10px;border-radius:14px;padding:9px 13px;margin:0 0 12px;font-size:.82rem;font-weight:800;animation:rise .4s both}
+.netb.off{background:rgba(245,158,11,.22);border:1px solid #fbbf24}
+.netb.on{background:rgba(34,197,94,.2);border:1px solid #4ade80}
+.netb small{display:block;color:var(--muted);font-size:.7rem;font-weight:600;margin-top:1px}
+html[data-skin="paper"] .netb{color:#1f2937}
+/* ===== Weather ===== */
+.wx{display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wx .wi{font-size:2.3rem;animation:bob 3s ease-in-out infinite}.wx b{display:block;font-size:1rem}.wx small{display:block;color:var(--muted);font-size:.76rem;font-weight:600;margin-top:2px}
+.wx .hi{margin-left:auto;font-size:.76rem;font-weight:800;text-align:right;color:var(--gold);white-space:nowrap}
+.wx.rain{background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(99,102,241,.25)),var(--glass);border-color:#93c5fd}
+.wx2{display:flex;gap:8px;margin:0 0 14px}.wx2 span{flex:1;text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:7px 0;font-size:.72rem;font-weight:700}.wx2 span b{display:block;font-size:.84rem}
+.rd{position:fixed;top:-30px;width:2px;height:18px;background:linear-gradient(transparent,rgba(190,215,255,.85));z-index:5;pointer-events:none;animation:rain linear infinite}
+@keyframes rain{to{transform:translateY(110vh) translateX(-30px)}}
+body.is-rain .bg{filter:brightness(.6) saturate(.75) hue-rotate(150deg)}
+html[data-skin="paper"] .wx,html[data-skin="paper"] .wx b,html[data-skin="paper"] .wx2 span{color:#1f2937}
+/* ===== Deadline strip ===== */
+.dl-s{margin:0 0 12px}.dl-s h4{margin:0 0 8px;font-size:.95rem}
+.dl-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:-16px;padding-right:16px;-webkit-overflow-scrolling:touch}
+.dl-c{flex:0 0 142px;scroll-snap-align:start;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 12px;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.dl-c::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.dl-c b{display:block;font-size:1.3rem;color:var(--c);line-height:1.15;margin-top:4px}.dl-c small{display:block;color:var(--muted);font-size:.68rem;font-weight:700}
+.dl-c span{display:block;font-size:.8rem;font-weight:800;margin-top:4px;line-height:1.2}
+html[data-skin="paper"] .dl-c,html[data-skin="paper"] .dl-s h4{color:#1f2937}
+/* ===== Class changes ===== */
+.chg{background:linear-gradient(135deg,rgba(239,68,68,.3),rgba(245,158,11,.2)),var(--glass);border:1px solid #fca5a5;border-radius:18px;padding:12px 14px;margin-bottom:12px;backdrop-filter:blur(10px);animation:rise .5s both}
+.chg h4{margin:0 0 6px;font-size:.95rem}.chg div{font-size:.84rem;font-weight:600;padding:3px 0}.chg b{color:#fca5a5}.chg .w{font-size:.72rem;color:var(--muted);font-weight:800;margin-top:4px}
+html[data-skin="paper"] .chg{color:#1f2937}html[data-skin="paper"] .chg b{color:#dc2626}
+.badge3{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:900;border-radius:8px;padding:3px 9px}
+.badge3.c{background:#ef4444;color:#fff}.badge3.r{background:#fde68a;color:#3b2f00}.badge3.t{background:#bfdbfe;color:#0b2a4a}.badge3.n{background:#e5e7eb;color:#1f2937}
+.slot.cancel .name{text-decoration:line-through;opacity:.6}.slot.cancel{opacity:.75;filter:grayscale(.5)}
+/* ===== Teachers + Suggestions ===== */
+.cd{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rise .5s both}
+.cd h4{margin:0 0 8px;font-size:.95rem}.cd .sm{color:var(--muted);font-size:.74rem;font-weight:600}
+.th{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px dashed rgba(255,255,255,.2)}.th:first-of-type{border-top:0}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#1a1a1a;background:var(--c)}
+.th b{display:block;font-size:.95rem}
+.th a.no{display:inline-flex;align-items:center;gap:6px;margin-top:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:800;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.th a.no:active{transform:scale(.96)}
+.sgf textarea,.sgf input[type=text]{width:100%;box-sizing:border-box;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;margin-top:8px}
+.sgf textarea{min-height:110px;resize:vertical}.sgf ::placeholder{color:var(--muted)}
+.sgf button{display:block;width:100%;margin-top:10px;font:inherit;font-weight:900;font-size:.95rem;border:0;border-radius:14px;padding:12px;background:var(--gold);color:#1a1a1a;cursor:pointer}
+.sgf button:disabled{opacity:.5;cursor:not-allowed}
+.sgf .msg{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:700}
+.sgf .msg.ok{background:rgba(74,222,128,.2);border:1px solid #4ade80}.sgf .msg.er{background:rgba(248,113,113,.2);border:1px solid #f87171}.sgf .msg.in{background:rgba(255,255,255,.1)}
+.sgf .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+html[data-skin="paper"] .sgf textarea,html[data-skin="paper"] .sgf input[type=text]{background:rgba(255,255,255,.9);color:#1f2937}
+html[data-skin="paper"] .th a.no{color:#1f2937;background:rgba(0,0,0,.06)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -255,7 +310,11 @@ html[data-skin="paper"] .nb .nb-t{color:#374151;background:rgba(0,0,0,.04);borde
   <p class="hello" id="hello">Assalam o Alaikum 👋</p>
   <h1><span>BSCS 5th – Section R</span></h1>
   <p class="sub">Weekly time table · Room ASF 4</p>
+  <div class="seg" id="seg" role="group" aria-label="Sections"><button type="button" data-s="tt" class="on">📅 Timetable</button><button type="button" data-s="th">👩‍🏫 Teachers</button><button type="button" data-s="sg">💡 Suggestions</button></div>
+  <div id="net" hidden></div>
+  <div id="secTT">
   <div class="buddy"><div class="panda" aria-hidden="true">🐼</div><div class="bubble"><span id="bMsg"></span><small id="bSub"></small></div></div>
+  <div id="wx"></div>
   <div class="themes" id="themes" role="group" aria-label="Choose a theme"><button type="button" data-skin="sunset">🌅 Sunset</button><button type="button" data-skin="ocean">🌊 Ocean</button><button type="button" data-skin="sakura">🌸 Sakura</button><button type="button" data-skin="paper">📄 Paper</button></div>
   <details class="cust" id="cust"><summary>👤 Naam aur buddy badlo</summary><div class="nm"><input id="nmIn" maxlength="20" placeholder="Apna naam likho" autocomplete="off" aria-label="Apna naam"></div><div class="pick" id="pick"><button type="button" data-e="🐼" aria-label="Panda">🐼</button><button type="button" data-e="🐱" aria-label="Cat">🐱</button><button type="button" data-e="🦊" aria-label="Fox">🦊</button><button type="button" data-e="🐰" aria-label="Rabbit">🐰</button><button type="button" data-e="🐻" aria-label="Bear">🐻</button><button type="button" data-e="🦉" aria-label="Owl">🦉</button></div></details>
   <div class="tabs" id="tabs" role="group" aria-label="Choose a day"><div class="pill" id="pill"></div></div>
@@ -263,12 +322,17 @@ html[data-skin="paper"] .nb .nb-t{color:#374151;background:rgba(0,0,0,.04);borde
   <div id="note"></div>
   <div class="quote" id="quote" aria-live="polite"><span class="q-icon" aria-hidden="true">✨</span><div class="q-main"><p class="q-text" id="qText"></p><div class="q-dots" id="qDots"></div></div><i class="q-bar" id="qBar"></i></div>
   <div id="cele"></div>
+  <div id="chg"></div>
+  <div id="dlstrip"></div>
   <div id="notices"></div>
   <div id="exam"></div>
   <div id="hero"></div>
   <div id="glance"></div>
   <div id="list"></div>
   <div id="tom"></div>
+  </div>
+  <div id="secTH" hidden></div>
+  <div id="secSG" hidden></div>
   <div class="dock" id="dock" role="status"><span class="bell" aria-hidden="true">🔔</span><div class="dm"><b id="dT"></b><span class="sm" id="dS"></span></div><span class="go" id="dG"></span></div>
   <p class="room">ASF 4 = A Block, 2nd Floor, Room 4</p>
   <div class="credit"><small>Regards,</small><b>Hafiz Sameer Hassan (CR)</b><small>BSCS 5th – Section R</small></div>
@@ -385,7 +449,8 @@ function trim(s){return s.replace(/\s+$/,"")}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function tstate(now,today){
   if(!today)return{k:"off"};
-  var L=T[today],cur=null,nxt=null,prev=null;
+  var L=activeClasses(today),cur=null,nxt=null,prev=null;
+  if(!L.length)return{k:"none"};
   L.forEach(function(s){if(now.min>=s[0]&&now.min<s[1])cur=s;else if(now.min<s[0]&&!nxt)nxt=s;if(s[1]<=now.min)prev=s});
   if(cur)return{k:"live",cur:cur,nxt:nxt};
   if(nxt)return{k:prev?(nxt[0]-prev[1]>=15?"brk":"gap"):"before",nxt:nxt};
@@ -409,7 +474,7 @@ function extras(){
   for(var i=0;i<kids.length&&i<items.length;i++){
     var k=kids[i],it=items[i];
     if(!k.classList.contains("brk")){var nm=k.querySelector(".name"),c=nm&&SC[nm.textContent];if(c){k.style.setProperty("--sc",c);k.classList.add("subj")}}
-    if(it.c&&!k.classList.contains("brk"))decorateSlot(k,it,i);
+    if(it.c&&!k.classList.contains("brk")){decorateSlot(k,it,i);applyChange(k,it.c)}
     var s2=!today?"up":si<ti?"done":si>ti?"up":(now.min>=it.b?"done":(now.min>=it.a?"now":"up"));
     dots.push({k:k,s:s2});
   }
@@ -419,8 +484,9 @@ function extras(){
   };
   PLACE();
   /* --- panda buddy --- */
-  var L=today?T[today]:null,bm,bs;
+  var L=today?activeClasses(today):null,bm,bs;
   if(st.k==="off"){bm="Aaj chhutti hai, aaram karo! 😴";bs="Classes Monday se shuru hongi"}
+  else if(st.k==="none"){bm="Aaj ki saari classes cancel hain 🎉";bs="Aaram karo!"}
   else if(st.k==="live"){bm="Class chal rahi hai, dhyan se! 📖";bs=st.cur[2]+" ends in "+trim(mins(st.cur[1]-now.min))}
   else if(st.k==="brk"){bm="Break time! Chai pi lo ☕";bs="Phir "+st.nxt[2]+" at "+fmt(st.nxt[0])}
   else if(st.k==="gap"){bm="Agli class bas shuru hone wali hai 🏃";bs=st.nxt[2]+" at "+fmt(st.nxt[0])}
@@ -455,7 +521,7 @@ function extras(){
   else if(st.nxt){dt="Next: "+st.nxt[2];ds=fmt(st.nxt[0])+" · "+st.nxt[4]+" · ASF 4";dg="in "+trim(mins(st.nxt[0]-now.min))}
   else{var dn=today?nextOf(today):DAYS[0],f=T[dn][0];dt="Next: "+f[2];ds=dn+" · "+fmt(f[0])+" · "+f[4];dg=(today&&today!=="Thursday")?"Kal":dn.slice(0,3)}
   document.getElementById("dT").textContent=dt;document.getElementById("dS").textContent=ds;document.getElementById("dG").textContent=dg;
-  drawHero(st,now,today);drawExam();drawNotices();
+  drawHero(st,now,today);drawExam();drawNotices();drawStrip();drawChanges();
 }
 /* ===== Notices (Google Sheet), exam countdown, live hero, name + buddy, trophy burst ===== */
 var NOTICES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRlKuqltWj1SXE-HqPGEvjLFYnal1mxPFJglkAD_YjFfvVX0I0jgAe9Fv7NWicaWL_Yf01PZNuIieBz/pub?gid=0&single=true&output=csv";
@@ -473,7 +539,7 @@ function setHello(){
   document.getElementById("hello").textContent=g[0]+(n?", "+n:"")+" "+g[1];
 }
 function todayISO(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"})}
-function normDate(s){
+function normDate0(s){
   s=(s||"").trim();if(!s)return "";
   function iso(y,mo,d){y=+y;mo=+mo;d=+d;if(mo<1||mo>12||d<1||d>31)return "";return y+"-"+("0"+mo).slice(-2)+"-"+("0"+d).slice(-2)}
   var curY=+todayISO().slice(0,4),m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
@@ -502,64 +568,12 @@ function parseCSV(t){
   if(c!==""||r.length){r.push(c);rows.push(r)}
   return rows;
 }
-function parseNotices(text){
-  var rows=parseCSV(text);if(!rows.length)return[];
-  var hd=rows[0].map(function(x){return x.trim().toLowerCase()});
-  function ix(w){for(var i=0;i<hd.length;i++)if(hd[i].indexOf(w)>-1)return i;return -1}
-  function eq(a,b){for(var i=0;i<hd.length;i++)if(hd[i]===a||hd[i]===b)return i;return -1}
-  var iN=ix("notice"),iT=ix("tag"),iD=eq("tareekh","date"),iE=ix("aakhri");
-  if(iE<0)iE=ix("deadline");if(iE<0)iE=ix("due");
-  if(iN<0)return[];
-  var out=[];
-  rows.slice(1).forEach(function(r){
-    var t=(r[iN]||"").trim();if(!t)return;
-    var endRaw=iE>-1?(r[iE]||"").trim():"";
-    out.push({text:t,tag:iT>-1?(r[iT]||"").trim():"",date:iD>-1?normDate(r[iD]):"",end:normDate(endRaw),endRaw:endRaw});
-  });
-  return out;
-}
 function loadNotices(){
-  fetch(NOTICES_URL+"&_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
-    NOTICES=parseNotices(t);NOTICES_FAILED=false;lsSet("usp-notices",JSON.stringify(NOTICES));extras();
+  return fetch(NOTICES_URL+"&_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    NOTICES=parseNotices(t);NOTICES_FAILED=false;lsSet("usp-notices",JSON.stringify(NOTICES));lsSet("usp-last",String(Date.now()));extras();
   }).catch(function(){NOTICES_FAILED=true;extras()});
 }
 try{var _c=JSON.parse(lsGet("usp-notices")||"null");if(_c&&_c.length!==undefined)NOTICES=_c}catch(e){}
-var SHOW_ALL_NOTICES=false;
-function drawNotices(){
-  var box=document.getElementById("notices");box.innerHTML="";
-  var today=todayISO(),vis=null,hid=0;
-  if(NOTICES){
-    vis=[];NOTICES.forEach(function(n){if(n.end&&n.end<today)hid++;else vis.push(n)});
-    vis.sort(function(a,b){var ae=a.end||"9999",be=b.end||"9999";if(ae!==be)return ae<be?-1:1;return a.date<b.date?1:a.date>b.date?-1:0});
-  }
-  var fresh=vis?vis.filter(function(n){return n.date===today}).length:0;
-  var card=el("div","nb"),h=el("h4",null,"📢 CR ka Notice Board");
-  if(fresh)h.appendChild(el("em",null,fresh+" naye"));
-  card.appendChild(h);
-  if(!vis){card.appendChild(el("div","empty",NOTICES_FAILED?"Notices abhi load nahi huye. Thori der baad dobara try karein.":"Notices load ho rahe hain…"))}
-  else if(!vis.length){card.appendChild(el("div","empty","Abhi koi notice nahi 🎉"))}
-  else{
-    var LIM=6,list=SHOW_ALL_NOTICES?vis:vis.slice(0,LIM);
-    list.forEach(function(n){
-      var tg=n.tag.toLowerCase(),k=tg.indexOf("urgent")>-1?"u":(tg.indexOf("yaad")>-1||tg.indexOf("remind")>-1)?"r":"i";
-      var row=el("div","nt"),b=el("span","tg "+k,(n.tag||"INFO").toUpperCase()),d=el("div",null,n.text);
-      if(n.date)d.appendChild(el("small",null,"📌 Mili: "+showDate(n.date)));
-      if(n.end){
-        var left=daysBetween(today,n.end),t=left===0?"aaj last date!":left===1?"kal last date":left+" din baqi";
-        d.appendChild(el("small","dl"+(left<=1?" hot":""),"⏰ Deadline: "+showDate(n.end)+" · "+t));
-      }else if(n.endRaw){d.appendChild(el("small","dl","⏰ Deadline: "+n.endRaw))}
-      row.appendChild(b);row.appendChild(d);card.appendChild(row);
-    });
-    if(vis.length>LIM){
-      var btn=el("button","nb-t",SHOW_ALL_NOTICES?"Kam dikhao ▴":"Aur "+(vis.length-LIM)+" notice dikhao ▾");
-      btn.type="button";btn.onclick=function(){SHOW_ALL_NOTICES=!SHOW_ALL_NOTICES;drawNotices()};card.appendChild(btn);
-    }
-    card.appendChild(el("div","by","— Hafiz Sameer Hassan (CR)"));
-  }
-  if(vis&&hid)card.appendChild(el("div","hid","🗂️ "+hid+" purane notice (deadline guzar chuki) chhupe hain"));
-  if(vis&&NOTICES_FAILED)card.appendChild(el("div","hid","⚠️ Naye notice load nahi huye, pichle dekhe hue dikh rahe hain"));
-  box.appendChild(card);
-}
 function drawExam(){
   var box=document.getElementById("exam");box.innerHTML="";
   if(!EXAM_START)return;
@@ -626,7 +640,6 @@ function celebrate(card){
 })();
 setHello();
 setInterval(setHello,60000);
-loadNotices();setInterval(loadNotices,NOTICE_REFRESH_MS);
 /* ===== Drive links + tap-to-expand class cards ===== */
 var DRIVE={
  "Operating Systems|Theory":"https://drive.google.com/drive/folders/1cnpZ0DFk9B7onelPvzANxniXagdoNXaR?usp=drive_link",
@@ -678,6 +691,287 @@ document.getElementById("list").addEventListener("click",function(e){
   }
   PLACE();
 });
+/* ===== v6: sections, deadline time, strip, class changes, weather + rain, offline refresh ===== */
+var WD={mon:1,monday:1,peer:1,pir:1,somwar:1,tue:2,tues:2,tuesday:2,mangal:2,wed:3,wednesday:3,budh:3,thu:4,thur:4,thurs:4,thursday:4,jumeraat:4,jumerat:4,fri:5,friday:5,jumma:5,juma:5,sat:6,saturday:6,hafta:6,sun:0,sunday:0,itwar:0,ittwar:0,itwaar:0};
+var WDN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function isoAddDays(iso,n){var d=new Date(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8))+n*86400000);return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2)}
+function isoWeekday(iso){return new Date(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8))).getUTCDay()}
+function nextWeekday(w){var t=todayISO();return isoAddDays(t,(w-isoWeekday(t)+7)%7)}
+function dateOfDay(d){return nextWeekday(DAYS.indexOf(d)+1)}
+function normDate(s){var k=(s||"").trim().toLowerCase().replace(/[^a-z]/g,"");if(k&&WD.hasOwnProperty(k))return nextWeekday(WD[k]);return normDate0(s)}
+function parseTime(s){s=(s||"").trim().toLowerCase();if(!s)return -1;var m=s.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?$/);if(!m)return -1;var h=+m[1],mi=+(m[2]||0),ap=m[3]?m[3].charAt(0):"";if(mi>59||h>24)return -1;if(ap==="p"&&h<12)h+=12;if(ap==="a"&&h===12)h=0;return h*60+mi}
+function fmtMin(m){var h=Math.floor(m/60)%24,mi=m%60;return (h%12||12)+":"+("0"+mi).slice(-2)+" "+(h>=12?"PM":"AM")}
+function dateLabel(iso,t){var d=daysBetween(t,iso);return d>=0&&d<=6?WDN[isoWeekday(iso)]+" "+showDate(iso):showDate(iso)}
+function remaining(n,now){return daysBetween(todayISO(),n.end)*1440+(n.endMin>=0?n.endMin:1440)-now.min}
+function leftText(rem,hasTime,days){
+  if(hasTime){
+    if(rem<60)return rem+" min baqi";
+    if(rem<1440){var h=Math.floor(rem/60),m=rem%60;return h+" ghante"+(m?" "+m+" min":"")+" baqi"}
+    var d=Math.floor(rem/1440),h2=Math.floor(rem%1440/60);return d+" din"+(h2?" "+h2+" ghante":"")+" baqi";
+  }
+  return days===0?"aaj last date!":days===1?"kal last date":days+" din baqi";
+}
+function parseNotices(text){
+  var rows=parseCSV(text);if(!rows.length)return[];
+  var hd=rows[0].map(function(x){return x.trim().toLowerCase()});
+  function find(f){for(var i=0;i<hd.length;i++)if(f(hd[i]))return i;return -1}
+  var iN=find(function(h){return h.indexOf("notice")>-1}),iT=find(function(h){return h.indexOf("tag")>-1}),
+      iD=find(function(h){return h==="tareekh"||h==="date"}),
+      iE=find(function(h){return h.indexOf("aakhri")>-1&&h.indexOf("tareekh")>-1}),
+      iW=find(function(h){return h.indexOf("waqt")>-1||h==="time"||h.indexOf("deadline time")>-1}),
+      iS=find(function(h){return h.indexOf("subject")>-1});
+  if(iE<0)iE=find(function(h){return h.indexOf("deadline")>-1&&h.indexOf("time")<0||h==="due"});
+  if(iN<0)return[];
+  var out=[];
+  rows.slice(1).forEach(function(r){
+    var t=(r[iN]||"").trim();if(!t)return;
+    var endRaw=iE>-1?(r[iE]||"").trim():"";
+    out.push({text:t,tag:iT>-1?(r[iT]||"").trim():"",date:iD>-1?normDate(r[iD]):"",end:normDate(endRaw),endRaw:endRaw,endMin:iW>-1?parseTime(r[iW]):-1,subject:iS>-1?(r[iS]||"").trim():""});
+  });
+  return out;
+}
+var VISN=[];
+function visibleNotices(){
+  var now=karachi(),vis=[],hid=0;
+  (NOTICES||[]).forEach(function(n){if(n.end&&remaining(n,now)<=0)hid++;else vis.push(n)});
+  vis.sort(function(a,b){
+    var ak=a.end?a.end+("0000"+(a.endMin<0?1440:a.endMin)).slice(-4):"9999",bk=b.end?b.end+("0000"+(b.endMin<0?1440:b.endMin)).slice(-4):"9999";
+    if(ak!==bk)return ak<bk?-1:1;return a.date<b.date?1:a.date>b.date?-1:0});
+  return{vis:vis,hid:hid,now:now};
+}
+var SHOW_ALL_NOTICES=false;
+function drawNotices(){
+  var box=document.getElementById("notices");box.innerHTML="";
+  var today=todayISO(),vis=null,hid=0,now=karachi();
+  if(NOTICES){var r=visibleNotices();vis=r.vis;hid=r.hid;VISN=vis}else VISN=[];
+  var fresh=vis?vis.filter(function(n){return n.date===today}).length:0;
+  var card=el("div","nb"),h=el("h4",null,"📢 CR ka Notice Board");
+  if(fresh)h.appendChild(el("em",null,fresh+" naye"));
+  card.appendChild(h);
+  if(!vis){card.appendChild(el("div","empty",NOTICES_FAILED?"Notices abhi load nahi huye. Thori der baad dobara try karein.":"Notices load ho rahe hain…"))}
+  else if(!vis.length){card.appendChild(el("div","empty","Abhi koi notice nahi 🎉"))}
+  else{
+    var LIM=6,list=SHOW_ALL_NOTICES?vis:vis.slice(0,LIM);
+    list.forEach(function(n){
+      var tg=n.tag.toLowerCase(),k=tg.indexOf("urgent")>-1?"u":(tg.indexOf("yaad")>-1||tg.indexOf("remind")>-1)?"r":"i";
+      var row=el("div","nt"),b=el("span","tg "+k,(n.tag||"INFO").toUpperCase()),d=el("div",null,n.text);
+      if(n.subject)d.appendChild(el("small",null,"📚 "+n.subject));
+      if(n.date)d.appendChild(el("small",null,"📌 Mili: "+showDate(n.date)));
+      if(n.end){
+        var days=daysBetween(today,n.end),rem=remaining(n,now),ht=n.endMin>=0,txt,hot;
+        if(ht){var w=days===0?"Aaj":days===1?"Kal":dateLabel(n.end,today);txt="⏰ "+w+((days<=1)?" ":", ")+fmtMin(n.endMin)+" tak · "+leftText(rem,true,days);hot=rem<180}
+        else{txt="⏰ Deadline: "+dateLabel(n.end,today)+" · "+leftText(rem,false,days);hot=days<=1}
+        d.appendChild(el("small","dl"+(hot?" hot":""),txt));
+      }else if(n.endRaw){d.appendChild(el("small","dl","⏰ Deadline: "+n.endRaw))}
+      row.appendChild(b);row.appendChild(d);card.appendChild(row);
+    });
+    if(vis.length>LIM){
+      var btn=el("button","nb-t",SHOW_ALL_NOTICES?"Kam dikhao ▴":"Aur "+(vis.length-LIM)+" notice dikhao ▾");
+      btn.type="button";btn.onclick=function(){SHOW_ALL_NOTICES=!SHOW_ALL_NOTICES;drawNotices()};card.appendChild(btn);
+    }
+    card.appendChild(el("div","by","— Hafiz Sameer Hassan (CR)"));
+  }
+  if(vis&&hid)card.appendChild(el("div","hid","🗂️ "+hid+" purane notice (waqt guzar chuka) chhupe hain"));
+  if(vis&&NOTICES_FAILED)card.appendChild(el("div","hid","⚠️ Naye notice load nahi huye, pichle dekhe hue dikh rahe hain"));
+  box.appendChild(card);
+}
+function drawStrip(){
+  var box=document.getElementById("dlstrip");box.innerHTML="";
+  var today=todayISO(),now=karachi(),items=VISN.filter(function(n){return n.end}).slice(0,8);
+  if(!items.length)return;
+  var wrap=el("div","dl-s");wrap.appendChild(el("h4",null,"⏳ Aane wali deadlines"));
+  var row=el("div","dl-r");
+  items.forEach(function(n){
+    var rem=remaining(n,now),days=daysBetween(today,n.end),ht=n.endMin>=0,hrs=ht?rem/60:days*24,big;
+    if(ht&&rem<1440)big=rem<60?rem+" min":Math.floor(rem/60)+" ghante";
+    else if(ht)big=Math.floor(rem/1440)+" din";
+    else big=days===0?"Aaj":days===1?"Kal":days+" din";
+    var c=hrs<24?"#f87171":hrs<72?"#fbbf24":hrs<336?"#4ade80":"#60a5fa";
+    var card=el("div","dl-c");card.style.setProperty("--c",c);
+    card.appendChild(el("small",null,(n.tag||"DEADLINE").toUpperCase()));
+    card.appendChild(el("b",null,big));
+    var tt=n.subject||(n.text.length>28?n.text.slice(0,27)+"…":n.text);
+    card.appendChild(el("span",null,tt));
+    card.appendChild(el("small",null,(days<=1?(days===0?"Aaj":"Kal"):dateLabel(n.end,today))+(ht?" · "+fmtMin(n.endMin):"")));
+    row.appendChild(card);
+  });
+  wrap.appendChild(row);box.appendChild(wrap);
+}
+/* ----- class changes ----- */
+var CHANGES_URL="";   /* Sheet ke "Changes" tab ka published CSV link yahan lagayen (khali ho to ye feature band rehta hai) */
+var CHANGES=[];
+try{var _cc=JSON.parse(lsGet("usp-changes")||"null");if(_cc&&_cc.length!==undefined)CHANGES=_cc}catch(e){}
+function ckind(k){k=(k||"").toLowerCase();return /cancel|nahi|off|chutti|chhutti/.test(k)?"c":/room|kamra|kamre/.test(k)?"r":/time|waqt/.test(k)?"t":"n"}
+function parseChanges(text){
+  var rows=parseCSV(text);if(!rows.length)return[];
+  var hd=rows[0].map(function(x){return x.trim().toLowerCase()});
+  function find(f){for(var i=0;i<hd.length;i++)if(f(hd[i]))return i;return -1}
+  var iD=find(function(h){return h.indexOf("tareekh")>-1||h==="date"}),iS=find(function(h){return h.indexOf("subject")>-1}),iK=find(function(h){return h.indexOf("kism")>-1||h==="type"}),iT=find(function(h){return h.indexOf("detail")>-1||h.indexOf("note")>-1});
+  var out=[];
+  rows.slice(1).forEach(function(r){
+    var d=normDate(iD>-1?r[iD]:"");if(!d)return;
+    out.push({date:d,subject:iS>-1?(r[iS]||"").trim():"",k:ckind(iK>-1?r[iK]:""),detail:iT>-1?(r[iT]||"").trim():""});
+  });
+  return out;
+}
+function loadChanges(){
+  if(!CHANGES_URL)return Promise.resolve();
+  return fetch(CHANGES_URL+(CHANGES_URL.indexOf("?")>-1?"&":"?")+"_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    CHANGES=parseChanges(t);lsSet("usp-changes",JSON.stringify(CHANGES));extras();
+  }).catch(function(){});
+}
+function chMatch(ch,c){var s=ch.subject.toLowerCase().trim();if(!s)return false;return (c[2]+" "+c[3]).toLowerCase().indexOf(s)>-1||s===c[2].toLowerCase()}
+function changeFor(day,c){var dt=dateOfDay(day);for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].date===dt&&chMatch(CHANGES[i],c))return CHANGES[i];return null}
+function isCancelled(day,c){var ch=changeFor(day,c);return !!(ch&&ch.k==="c")}
+function activeClasses(day){return T[day].filter(function(s){return !isCancelled(day,s)})}
+function applyChange(k,c){
+  var ch=changeFor(sel,c);if(!ch)return;
+  var t=ch.k==="c"?"❌ CANCELLED"+(ch.detail?" — "+ch.detail:""):ch.k==="r"?"📍 Room change: ASF 4 → "+ch.detail:ch.k==="t"?"🕒 Naya waqt: "+ch.detail:"📝 "+ch.detail;
+  var body=k.children[1],b=el("span","badge3 "+ch.k,t),f=body.querySelector(".sfoot");
+  if(f)body.insertBefore(b,f);else body.appendChild(b);
+  if(ch.k==="c")k.classList.add("cancel");
+}
+function drawChanges(){
+  var box=document.getElementById("chg");box.innerHTML="";
+  var t=todayISO(),tm=isoAddDays(t,1),td=CHANGES.filter(function(c){return c.date===t}),tw=CHANGES.filter(function(c){return c.date===tm});
+  if(!td.length&&!tw.length)return;
+  var card=el("div","chg");
+  function line(c){
+    var d=el("div"),s=c.subject;
+    if(c.k==="c"){d.appendChild(document.createTextNode("❌ "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — cancel"+(c.detail?" ("+c.detail+")":"")))}
+    else if(c.k==="r"){d.appendChild(document.createTextNode("📍 "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — ab Room "+c.detail+" mein"))}
+    else if(c.k==="t"){d.appendChild(document.createTextNode("🕒 "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — naya waqt "+c.detail))}
+    else{d.appendChild(document.createTextNode("📝 "));if(s){d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(": "))}d.appendChild(document.createTextNode(c.detail))}
+    return d;
+  }
+  if(td.length){card.appendChild(el("h4",null,"⚠️ Aaj ki tabdeeliyan"));td.forEach(function(c){card.appendChild(line(c))})}
+  if(tw.length){card.appendChild(el("div","w","Kal ki tabdeeliyan"));tw.forEach(function(c){card.appendChild(line(c))})}
+  box.appendChild(card);
+}
+/* ----- weather + rain ----- */
+var WX=null;
+try{WX=JSON.parse(lsGet("usp-wx")||"null")}catch(e){}
+function wxInfo(w){
+  var c=w.code,i,t;
+  if(c===0){i=w.day?"☀️":"🌙";t="Mausam saaf"}
+  else if(c<=2){i=w.day?"🌤️":"☁️";t="Halke badal"}
+  else if(c===3){i="☁️";t="Badal chhaye hain"}
+  else if(c===45||c===48){i="🌫️";t="Dhund"}
+  else if(c>=51&&c<=57){i="🌦️";t="Phuhar"}
+  else if((c>=61&&c<=67)||(c>=80&&c<=82)){i="🌧️";t="Baarish"}
+  else if(c>=95){i="⛈️";t="Garaj ke saath baarish"}
+  else{i="⛅";t="Mausam mila-jula"}
+  return[i,t];
+}
+function wxHint(t){return t<=12?"bohat thand, garm kapre pehno 🧥":t<=18?"thand hai, jacket le lo 🧥":t<=27?"mausam khushgawar 😊":t<=35?"garmi hai, paani saath rakho 💧":"shadeed garmi, dhoop se bacho ☀️"}
+function isRain(w){return(w.code>=51&&w.code<=67)||(w.code>=80&&w.code<=82)||(w.code>=95&&w.code<=99)||w.pr>0.1}
+function setRain(on){
+  document.body.classList.toggle("is-rain",on);
+  var fx=document.getElementById("rainfx");
+  if(!on){if(fx)fx.remove();return}
+  if(fx||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
+  fx=el("div",null);fx.id="rainfx";
+  for(var i=0;i<60;i++){var d=el("i","rd");d.style.left=((i*37)%100)+"%";d.style.animationDuration=(0.7+(i%5)*0.12)+"s";d.style.animationDelay="-"+((i%9)*0.17)+"s";d.style.opacity=0.4+(i%4)*0.15;fx.appendChild(d)}
+  document.body.appendChild(fx);
+}
+function drawWx(){
+  var box=document.getElementById("wx");box.innerHTML="";
+  if(!WX||Date.now()-WX.ts>6*3600*1000){setRain(false);return}
+  var rain=isRain(WX),inf=wxInfo(WX),card=el("div","wx"+(rain?" rain":""));
+  card.appendChild(el("span","wi",rain?"🌧️":inf[0]));
+  var m=el("div");m.appendChild(el("b",null,(rain?"Baarish ho rahi hai · ":"Multan · ")+WX.t+"°C"));
+  m.appendChild(el("small",null,rain?"☔ Chhatri le lo, raaste mein phisalan ho sakti hai":inf[1]+", "+wxHint(WX.t)));
+  m.appendChild(el("small",null,"Baarish ka imkan: "+WX.pp+"%"+(!rain&&WX.pp>=50?" · ☔ chhatri saath rakho":"")));
+  card.appendChild(m);
+  var hi=el("span","hi");hi.appendChild(document.createTextNode("H "+WX.hi+"°"));hi.appendChild(document.createElement("br"));hi.appendChild(document.createTextNode("L "+WX.lo+"°"));
+  card.appendChild(hi);box.appendChild(card);
+  if(WX.h&&WX.h.length>21){
+    var row=el("div","wx2");
+    [["Abhi",WX.t],["Dopahar",Math.round(WX.h[13])],["Shaam",Math.round(WX.h[17])],["Raat",Math.round(WX.h[21])]].forEach(function(p){var s=document.createElement("span");s.appendChild(document.createTextNode(p[0]));s.appendChild(el("b",null,p[1]+"°"));row.appendChild(s)});
+    box.appendChild(row);
+  }
+  setRain(rain);
+}
+function loadWeather(){
+  var url="https://api.open-meteo.com/v1/forecast?latitude=30.1575&longitude=71.5249&current=temperature_2m,weather_code,precipitation,is_day&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKarachi&forecast_days=1";
+  return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    WX={t:Math.round(j.current.temperature_2m),code:j.current.weather_code,pr:j.current.precipitation||0,day:j.current.is_day,hi:Math.round(j.daily.temperature_2m_max[0]),lo:Math.round(j.daily.temperature_2m_min[0]),pp:j.daily.precipitation_probability_max[0]||0,h:j.hourly.temperature_2m,ts:Date.now()};
+    lsSet("usp-wx",JSON.stringify(WX));drawWx();
+  }).catch(function(){});
+}
+/* ----- teachers + suggestions ----- */
+var TEACHERS=[["Miss Faseeha Munir","0306 9710581"],["Miss Anusha Nazir","0326 6815335"],["Sir Muhammad Umar Khan","0312 6347240"],["Dr. Muhammad Abdullah","0301 7403344"],["Miss Aqsa Altaf","0320 9724665"]];
+var FORM_ACTION="";   /* Suggestion Google Form ka formResponse link yahan lagayen */
+var FORM_FIELDS={suggestion:"",name:""};   /* form ke sawalon ki entry.XXXX ID */
+function buildTeachers(){
+  var box=document.getElementById("secTH"),card=el("div","cd"),h=el("h4",null,"👩‍🏫 Teachers ");h.appendChild(el("span","sm","· number par tap karo, call lag jayegi"));
+  card.appendChild(h);
+  var cols=["#fcd34d","#a5b4fc","#86efac","#f9a8d4","#7dd3fc"];
+  TEACHERS.forEach(function(t,i){
+    var ini=t[0].replace(/^(Miss|Sir|Dr\.?|Mr\.?|Ms\.?)\s+/,"").split(" ").slice(0,2).map(function(w){return w.charAt(0)}).join("");
+    var row=el("div","th"),av=el("div","av",ini);av.style.setProperty("--c",cols[i%cols.length]);
+    var d=el("div");d.appendChild(el("b",null,t[0]));
+    var a=el("a","no","📞 "+t[1]);a.href="tel:"+t[1].replace(/\s+/g,"");d.appendChild(a);
+    row.appendChild(av);row.appendChild(d);card.appendChild(row);
+  });
+  box.appendChild(card);
+}
+function buildSuggest(){
+  var box=document.getElementById("secSG"),card=el("div","cd sgf");
+  card.appendChild(el("h4",null,"💡 Suggestion Box"));
+  card.appendChild(el("div","sm","Is website ya class ke liye koi idea ya shikayat likho. Seedha CR tak pohnchti hai."));
+  var ta=document.createElement("textarea");ta.maxLength=1000;ta.placeholder="Apni suggestion yahan likho…";ta.setAttribute("aria-label","Suggestion");
+  var nm=document.createElement("input");nm.type="text";nm.maxLength=40;nm.placeholder="Aapka naam (zaroori nahi)";nm.setAttribute("aria-label","Naam");
+  var hp=document.createElement("input");hp.type="text";hp.className="hp";hp.tabIndex=-1;hp.setAttribute("autocomplete","off");hp.setAttribute("aria-hidden","true");
+  var btn=el("button",null,"📨 Bhejo");btn.type="button";
+  var msg=el("div","msg in");msg.hidden=true;
+  function say(c,t){msg.className="msg "+c;msg.textContent=t;msg.hidden=false}
+  if(!FORM_ACTION){btn.disabled=true;say("in","Suggestion box abhi set ho raha hai, jald khulega 🙏")}
+  btn.onclick=function(){
+    var t=ta.value.trim();
+    if(hp.value)return;
+    if(t.length<5){say("er","Thori si tafseel likho (kam az kam 5 harf).");return}
+    var last=+lsGet("usp-sg-last")||0;
+    if(Date.now()-last<60000){say("er","Thora ruko, ek minute baad dobara bhej sakte ho.");return}
+    btn.disabled=true;
+    var body=new URLSearchParams();body.append(FORM_FIELDS.suggestion,t);if(nm.value.trim())body.append(FORM_FIELDS.name,nm.value.trim());
+    fetch(FORM_ACTION,{method:"POST",mode:"no-cors",body:body}).then(function(){
+      lsSet("usp-sg-last",String(Date.now()));ta.value="";say("ok","✅ Shukriya! Aapki suggestion CR tak pohnch gayi.");btn.disabled=false;
+    }).catch(function(){say("er","Bhej nahi saka. Internet check karke dobara koshish karo.");btn.disabled=false});
+  };
+  [ta,nm,hp,btn,msg].forEach(function(x){card.appendChild(x)});
+  box.appendChild(card);
+}
+function showSec(s){
+  var ids={tt:"secTT",th:"secTH",sg:"secSG"};
+  Object.keys(ids).forEach(function(k){document.getElementById(ids[k]).hidden=k!==s});
+  [].slice.call(document.querySelectorAll("#seg button")).forEach(function(b){b.classList.toggle("on",b.dataset.s===s);b.setAttribute("aria-pressed",b.dataset.s===s?"true":"false")});
+  document.getElementById("dock").hidden=s!=="tt";
+  window.scrollTo(0,0);
+}
+[].slice.call(document.querySelectorAll("#seg button")).forEach(function(b){b.onclick=function(){showSec(b.dataset.s)}});
+buildTeachers();buildSuggest();showSec("tt");
+/* ----- offline banner + auto refresh ----- */
+var netT=null,LASTFETCH=0;
+function showNet(cls,main,sub,autoHide){
+  var b=document.getElementById("net");b.hidden=false;b.className="netb "+cls;b.innerHTML="";
+  var ic=el("span",null,cls==="off"?"📶":"✅");ic.style.fontSize="1.3rem";b.appendChild(ic);
+  var d=el("div",null,main);if(sub)d.appendChild(el("small",null,sub));b.appendChild(d);
+  clearTimeout(netT);if(autoHide)netT=setTimeout(function(){b.hidden=true},autoHide);
+}
+function lastUpd(){var t=+lsGet("usp-last");return t?new Date(t).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}):""}
+function goOffline(){showNet("off","Offline ho — pichla saved timetable dikh raha hai"+(lastUpd()?" · aakhri update: "+lastUpd():""),"Internet aate hi khud update ho jayega")}
+function refreshAll(){
+  LASTFETCH=Date.now();
+  return Promise.all([loadNotices(),loadChanges(),loadWeather()].map(function(p){return p&&p.catch?p.catch(function(){}):p}));
+}
+function goOnline(){showNet("on","Internet wapas aa gaya — update ho raha hai…","");refreshAll().then(function(){showNet("on","Sab kuch update ho gaya ✨","",3000)})}
+window.addEventListener("offline",goOffline);
+window.addEventListener("online",goOnline);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-LASTFETCH>120000)refreshAll()});
+if(navigator.onLine===false)goOffline();
+refreshAll();setInterval(refreshAll,NOTICE_REFRESH_MS);
+drawWx();
 
 var _render=render;
 render=function(animate){_render(animate);extras()};
