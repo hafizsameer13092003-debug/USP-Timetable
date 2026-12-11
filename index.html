@@ -319,10 +319,19 @@ html[data-skin="paper"] .chg{color:#1f2937}html[data-skin="paper"] .chg b{color:
 .sgf .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 html[data-skin="paper"] .sgf textarea,html[data-skin="paper"] .sgf input[type=text]{background:rgba(255,255,255,.9);color:#1f2937}
 html[data-skin="paper"] .th a.no{color:#1f2937;background:rgba(0,0,0,.06)}
+/* ===== Push notification card ===== */
+.pushc{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(14,165,233,.18)),var(--glass);border:1px solid rgba(165,180,252,.6);border-radius:18px;padding:12px 14px;margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rise .5s both}
+.pushc.ok{background:linear-gradient(135deg,rgba(34,197,94,.25),rgba(16,185,129,.12)),var(--glass);border-color:#4ade80}
+.pushc .ic{flex:none;font-size:1.7rem;animation:bob 2.4s ease-in-out infinite}
+.pushc b{display:block;font-size:.92rem}.pushc small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;line-height:1.35;margin-top:2px}
+.pushc button{margin-left:auto;flex:none;font:inherit;font-weight:900;font-size:.8rem;border:0;border-radius:12px;padding:10px 14px;background:var(--gold);color:#1a1a1a;cursor:pointer}
+.pushc.ok button{background:rgba(255,255,255,.16);color:var(--ink);font-weight:800}
+html[data-skin="paper"] .pushc,html[data-skin="paper"] .pushc b{color:#1f2937}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
 <body>
 <div class="bg"></div><div class="glow"></div>
@@ -345,6 +354,7 @@ html[data-skin="paper"] .th a.no{color:#1f2937;background:rgba(0,0,0,.06)}
   <div id="chg"></div>
   <div id="dlstrip"></div>
   <div id="notices"></div>
+  <div id="push"></div>
   <div id="exam"></div>
   <div id="hero"></div>
   <div id="glance"></div>
@@ -1003,6 +1013,43 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&Dat
 if(navigator.onLine===false)goOffline();
 refreshAll();setInterval(refreshAll,NOTICE_REFRESH_MS);
 drawWx();
+/* ===== OneSignal web push ===== */
+var PUSH_APP_ID="98692f7f-e4fb-4886-b446-3b3b05eccd74",PUSH=null;
+function pushBase(){return location.pathname.replace(/[^\/]*$/,"")||"/"}
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+  try{
+    var b=pushBase();
+    await OneSignal.init({appId:PUSH_APP_ID,serviceWorkerPath:b.replace(/^\//,"")+"OneSignalSDKWorker.js",serviceWorkerParam:{scope:b},notifyButton:{enable:false}});
+    PUSH=OneSignal;
+    try{OneSignal.User.PushSubscription.addEventListener("change",drawPush)}catch(e){}
+    try{OneSignal.Notifications.addEventListener("permissionChange",drawPush)}catch(e){}
+  }catch(e){PUSH=null}
+  drawPush();
+});
+function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function isStandalone(){return window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
+function pushCard(cls,icon,title,sub,btn,fn){
+  var c=el("div","pushc"+(cls?" "+cls:"")),i=el("span","ic",icon),d=el("div");
+  d.appendChild(el("b",null,title));d.appendChild(el("small",null,sub));c.appendChild(i);c.appendChild(d);
+  if(btn){var b=el("button",null,btn);b.type="button";b.onclick=fn;c.appendChild(b)}
+  return c;
+}
+function drawPush(){
+  var box=document.getElementById("push");if(!box)return;box.innerHTML="";
+  if(isIOS()&&!isStandalone()){box.appendChild(pushCard("","📲","iPhone par notification","iPhone par ye tab chalega jab website Home Screen par add ho (Share ⬆️ → Add to Home Screen). Ye option jald poori tarah tayyar hoga.",null));return}
+  if(!PUSH)return;
+  var sup=true;try{sup=PUSH.Notifications.isPushSupported()}catch(e){}
+  if(!sup)return;
+  var on=false,denied=false;
+  try{on=!!PUSH.User.PushSubscription.optedIn}catch(e){}
+  try{denied=window.Notification&&Notification.permission==="denied"}catch(e){}
+  if(denied){box.appendChild(pushCard("","🚫","Notification block hain","Browser ki site settings mein jakar Notifications ko Allow kar dein, phir yahan wapas aayein.",null));return}
+  if(on){box.appendChild(pushCard("ok","✅","Notification chalu hain","Naya notice ya class ki tabdeeli aate hi phone par khabar aayegi.","Band karo",function(){try{PUSH.User.PushSubscription.optOut()}catch(e){}setTimeout(drawPush,300)}));return}
+  box.appendChild(pushCard("","🔔","Notification chalu karo","Naya notice, deadline ya class ki tabdeeli ki khabar seedha phone par.","Chalu karo",function(){
+    try{PUSH.Notifications.requestPermission().then(function(){try{PUSH.User.PushSubscription.optIn()}catch(e){}setTimeout(drawPush,400)})}catch(e){}
+  }));
+}
 
 var _render=render;
 render=function(animate){_render(animate);extras()};
