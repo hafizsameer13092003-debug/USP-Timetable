@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BSCS 5th R – Time Table</title>
+<meta name="app-version" content="2026-12-12-b">
+<meta name="theme-color" content="#0b1f4d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="USP Timetable">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
   --glass:rgba(14,20,34,.58); --glass2:rgba(14,20,34,.72); --ink:#ffffff; --muted:#d3dae6;
@@ -327,6 +336,40 @@ html[data-skin="paper"] .th a.no{color:#1f2937;background:rgba(0,0,0,.06)}
 .pushc button{margin-left:auto;flex:none;font:inherit;font-weight:900;font-size:.8rem;border:0;border-radius:12px;padding:10px 14px;background:var(--gold);color:#1a1a1a;cursor:pointer}
 .pushc.ok button{background:rgba(255,255,255,.16);color:var(--ink);font-weight:800}
 html[data-skin="paper"] .pushc,html[data-skin="paper"] .pushc b{color:#1f2937}
+/* ===== Install card + update toast ===== */
+.insc{position:relative;display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rise .5s both}
+.insc img{flex:none;width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.insc b{display:block;font-size:.9rem}.insc small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;line-height:1.4;margin-top:2px}
+.insc button.go{margin-left:auto;flex:none;font:inherit;font-weight:900;font-size:.8rem;border:0;border-radius:12px;padding:10px 14px;background:var(--gold);color:#1a1a1a;cursor:pointer}
+.insc button.x{position:absolute;top:4px;right:8px;background:none;border:0;color:var(--muted);font-size:1rem;cursor:pointer;padding:4px}
+html[data-skin="paper"] .insc,html[data-skin="paper"] .insc b{color:#1f2937}
+.updt{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:60;width:calc(100% - 32px);max-width:420px;display:flex;align-items:center;gap:10px;background:#111827;color:#fff;border:1px solid #6366f1;border-radius:16px;padding:10px 14px;font-size:.82rem;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:rise .4s both}
+.updt small{display:block;color:#9ca3af;font-weight:600;font-size:.7rem}.updt .cnt{margin-left:auto;font-size:1.3rem;color:#a5b4fc}
+/* ===== 4-section bar + notifications section ===== */
+.seg button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 8px;font-size:.66rem;line-height:1.15}
+.seg button i{display:block;font-style:normal;font-size:1.2rem;line-height:1.2}
+.seg .bdg{position:absolute;top:2px;right:calc(50% - 24px);min-width:17px;height:17px;border-radius:999px;background:#ef4444;color:#fff;font-style:normal;font-size:.62rem;font-weight:900;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px rgba(14,20,34,.9)}
+.seg .bdg[hidden]{display:none}
+#secNT[hidden]{display:none}
+.swrow{display:flex;align-items:center;gap:12px}
+.swrow .tx{flex:1}.swrow b{display:block;font-size:.9rem}.swrow small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;line-height:1.35;margin-top:2px}
+.swt{flex:none;width:58px;height:32px;border-radius:999px;border:0;background:rgba(255,255,255,.25);position:relative;cursor:pointer;transition:background .2s;padding:0}
+.swt::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.swt[aria-checked="true"]{background:#22c55e}.swt[aria-checked="true"]::after{left:29px}
+.swt:disabled{opacity:.5}
+.swt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pinfo{font-size:.8rem;font-weight:600;line-height:1.45;color:var(--muted)}
+.fd{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px dashed rgba(255,255,255,.2)}
+.fd:first-of-type{border-top:0}
+.fd .ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:1.1rem;background:rgba(255,255,255,.12)}
+.fd.c .ic{background:rgba(239,68,68,.3)}.fd.n .ic{background:rgba(99,102,241,.3)}
+.fd .bd{flex:1;min-width:0;font-size:.86rem;font-weight:700;line-height:1.3;word-wrap:break-word}
+.fd .mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:.7rem;font-weight:700;color:var(--muted)}
+.fd .new{background:#ef4444;color:#fff;border-radius:999px;padding:1px 8px;font-size:.62rem;font-weight:900;letter-spacing:.04em}
+.fd .tgp{border-radius:6px;padding:1px 7px;font-size:.62rem;font-weight:900;color:#1a1a1a}
+.fd.old{opacity:.55}
+html[data-skin="paper"] .fd .bd,html[data-skin="paper"] .swrow b{color:#1f2937}
+html[data-skin="paper"] .swt{background:rgba(0,0,0,.2)}html[data-skin="paper"] .swt[aria-checked="true"]{background:#22c55e}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -339,7 +382,7 @@ html[data-skin="paper"] .pushc,html[data-skin="paper"] .pushc b{color:#1f2937}
   <p class="hello" id="hello">Assalam o Alaikum 👋</p>
   <h1><span>BSCS 5th – Section R</span></h1>
   <p class="sub">Weekly time table · Room ASF 4</p>
-  <div class="seg" id="seg" role="group" aria-label="Sections"><button type="button" data-s="tt" class="on">📅 Timetable</button><button type="button" data-s="th">👩‍🏫 Teachers</button><button type="button" data-s="sg">💡 Suggestions</button></div>
+  <div class="seg" id="seg" role="group" aria-label="Sections"><button type="button" data-s="tt" class="on"><i>📅</i><span>Timetable</span></button><button type="button" data-s="th"><i>👩‍🏫</i><span>Teachers</span></button><button type="button" data-s="nt"><i>🔔</i><span>Notifications</span><em class="bdg" id="ntBadge" hidden>0</em></button><button type="button" data-s="sg"><i>💡</i><span>Suggestions</span></button></div>
   <div id="net" hidden></div>
   <div id="secTT">
   <div class="buddy"><div class="panda" aria-hidden="true">🐼</div><div class="bubble"><span id="bMsg"></span><small id="bSub"></small></div></div>
@@ -354,7 +397,7 @@ html[data-skin="paper"] .pushc,html[data-skin="paper"] .pushc b{color:#1f2937}
   <div id="chg"></div>
   <div id="dlstrip"></div>
   <div id="notices"></div>
-  <div id="push"></div>
+  <div id="install"></div>
   <div id="exam"></div>
   <div id="hero"></div>
   <div id="glance"></div>
@@ -362,6 +405,7 @@ html[data-skin="paper"] .pushc,html[data-skin="paper"] .pushc b{color:#1f2937}
   <div id="tom"></div>
   </div>
   <div id="secTH" hidden></div>
+  <div id="secNT" hidden><div id="push"></div><div id="feed"></div></div>
   <div id="secSG" hidden></div>
   <div class="dock" id="dock" role="status"><span class="bell" aria-hidden="true">🔔</span><div class="dm"><b id="dT"></b><span class="sm" id="dS"></span></div><span class="go" id="dG"></span></div>
   <p class="room">ASF 4 = A Block, 2nd Floor, Room 4</p>
@@ -551,7 +595,7 @@ function extras(){
   else if(st.nxt){dt="Next: "+st.nxt[2];ds=fmt(st.nxt[0])+" · "+st.nxt[4]+" · ASF 4";dg="in "+trim(mins(st.nxt[0]-now.min))}
   else{var dn=today?nextOf(today):DAYS[0],f=T[dn][0];dt="Next: "+f[2];ds=dn+" · "+fmt(f[0])+" · "+f[4];dg=(today&&today!=="Thursday")?"Kal":dn.slice(0,3)}
   document.getElementById("dT").textContent=dt;document.getElementById("dS").textContent=ds;document.getElementById("dG").textContent=dg;
-  drawHero(st,now,today);drawExam();drawNotices();drawStrip();drawChanges();
+  drawHero(st,now,today);drawExam();drawNotices();drawStrip();drawChanges();drawFeed();
 }
 /* ===== Notices (Google Sheet), exam countdown, live hero, name + buddy, trophy burst ===== */
 var NOTICES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRlKuqltWj1SXE-HqPGEvjLFYnal1mxPFJglkAD_YjFfvVX0I0jgAe9Fv7NWicaWL_Yf01PZNuIieBz/pub?gid=0&single=true&output=csv";
@@ -984,10 +1028,11 @@ function buildSuggest(){
   box.appendChild(card);
 }
 function showSec(s){
-  var ids={tt:"secTT",th:"secTH",sg:"secSG"};
+  var ids={tt:"secTT",th:"secTH",nt:"secNT",sg:"secSG"};CURSEC=s;
   Object.keys(ids).forEach(function(k){document.getElementById(ids[k]).hidden=k!==s});
   [].slice.call(document.querySelectorAll("#seg button")).forEach(function(b){b.classList.toggle("on",b.dataset.s===s);b.setAttribute("aria-pressed",b.dataset.s===s?"true":"false")});
   document.getElementById("dock").hidden=s!=="tt";
+  if(s==="nt"){drawPush();drawFeed()}else drawFeed();
   window.scrollTo(0,0);
 }
 [].slice.call(document.querySelectorAll("#seg button")).forEach(function(b){b.onclick=function(){showSec(b.dataset.s)}});
@@ -1029,27 +1074,123 @@ OneSignalDeferred.push(async function(OneSignal){
 });
 function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
 function isStandalone(){return window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
-function pushCard(cls,icon,title,sub,btn,fn){
-  var c=el("div","pushc"+(cls?" "+cls:"")),i=el("span","ic",icon),d=el("div");
-  d.appendChild(el("b",null,title));d.appendChild(el("small",null,sub));c.appendChild(i);c.appendChild(d);
-  if(btn){var b=el("button",null,btn);b.type="button";b.onclick=fn;c.appendChild(b)}
-  return c;
-}
+/* ===== Notifications section: push switch + news feed ===== */
+var CURSEC="tt",PUSH_FAILED=false;
+setTimeout(function(){if(!PUSH){PUSH_FAILED=true;drawPush()}},6000);
 function drawPush(){
   var box=document.getElementById("push");if(!box)return;box.innerHTML="";
-  if(isIOS()&&!isStandalone()){box.appendChild(pushCard("","📲","iPhone par notification","iPhone par ye tab chalega jab website Home Screen par add ho (Share ⬆️ → Add to Home Screen). Ye option jald poori tarah tayyar hoga.",null));return}
-  if(!PUSH)return;
+  var card=el("div","cd");card.appendChild(el("h4",null,"🔔 Push notification"));
+  function info(t){card.appendChild(el("div","pinfo",t));box.appendChild(card)}
+  if(isIOS()&&!isStandalone()){info("iPhone par notification ke liye pehle website ko Home Screen par add karo (Safari mein Share ⬆️ → Add to Home Screen). Phir yahan switch milega.");return}
+  if(!PUSH){info(PUSH_FAILED?"Notification ka system load nahi hua. Internet check karke page dobara kholein.":"Notification ka system tayyar ho raha hai… (internet chahiye)");return}
   var sup=true;try{sup=PUSH.Notifications.isPushSupported()}catch(e){}
-  if(!sup)return;
+  if(!sup){info("Is browser mein notification support nahi hai. Android par Chrome istemal karein.");return}
   var on=false,denied=false;
   try{on=!!PUSH.User.PushSubscription.optedIn}catch(e){}
   try{denied=window.Notification&&Notification.permission==="denied"}catch(e){}
-  if(denied){box.appendChild(pushCard("","🚫","Notification block hain","Browser ki site settings mein jakar Notifications ko Allow kar dein, phir yahan wapas aayein.",null));return}
-  if(on){box.appendChild(pushCard("ok","✅","Notification chalu hain","Naya notice ya class ki tabdeeli aate hi phone par khabar aayegi.","Band karo",function(){try{PUSH.User.PushSubscription.optOut()}catch(e){}setTimeout(drawPush,300)}));return}
-  box.appendChild(pushCard("","🔔","Notification chalu karo","Naya notice, deadline ya class ki tabdeeli ki khabar seedha phone par.","Chalu karo",function(){
-    try{PUSH.Notifications.requestPermission().then(function(){try{PUSH.User.PushSubscription.optIn()}catch(e){}setTimeout(drawPush,400)})}catch(e){}
-  }));
+  if(denied){info("Notification block hain. Browser ki site settings mein jakar Notifications ko Allow kar dein, phir yahan wapas aayein.");return}
+  var row=el("div","swrow"),tx=el("div","tx");
+  tx.appendChild(el("b",null,on?"Notification chalu hain ✅":"Notification band hain"));
+  tx.appendChild(el("small",null,"Naya notice, deadline ya class ki tabdeeli par phone par khabar aayegi, chahe website band ho."));
+  var sw=el("button","swt");sw.type="button";sw.setAttribute("role","switch");sw.setAttribute("aria-checked",on?"true":"false");sw.setAttribute("aria-label","Notification on ya off");
+  sw.onclick=function(){
+    sw.disabled=true;
+    if(on){try{PUSH.User.PushSubscription.optOut()}catch(e){}setTimeout(drawPush,400)}
+    else{try{PUSH.Notifications.requestPermission().then(function(){try{PUSH.User.PushSubscription.optIn()}catch(e){}setTimeout(drawPush,500)},function(){drawPush()})}catch(e){drawPush()}}
+  };
+  row.appendChild(tx);row.appendChild(sw);card.appendChild(row);box.appendChild(card);
 }
+function seenList(){try{return JSON.parse(lsGet("usp-seen")||"[]")}catch(e){return[]}}
+function chText(c){
+  var s=c.subject;
+  return c.k==="c"?"❌ "+s+" — cancel"+(c.detail?" ("+c.detail+")":""):c.k==="r"?"📍 "+s+" — ab Room "+c.detail+" mein":c.k==="t"?"🕒 "+s+" — naya waqt "+c.detail:"📝 "+(s?s+": ":"")+c.detail;
+}
+function feedItems(){
+  var t=todayISO(),items=[],lim=isoAddDays(t,-1);
+  (NOTICES||[]).forEach(function(n){items.push({k:"n",id:"n|"+n.date+"|"+n.text.slice(0,60),date:n.date,title:n.text,tag:n.tag,n:n})});
+  CHANGES.forEach(function(c){if(c.date>=lim)items.push({k:"c",id:"c|"+c.date+"|"+c.subject+"|"+c.k+"|"+c.detail,date:c.date,title:chText(c),tag:"TABDEELI"})});
+  items.sort(function(a,b){var x=a.date||"0000",y=b.date||"0000";return x<y?1:x>y?-1:0});
+  return items;
+}
+var FEED_ALL=false;
+function drawFeed(){
+  var box=document.getElementById("feed");if(!box)return;box.innerHTML="";
+  var items=feedItems(),seen=seenList(),first=lsGet("usp-seen")==="",t=todayISO(),now=karachi();
+  if(first&&(NOTICES||CHANGES.length)){lsSet("usp-seen",JSON.stringify(items.map(function(i){return i.id})));seen=seenList()}
+  var unseen=items.filter(function(i){return seen.indexOf(i.id)<0});
+  var card=el("div","cd");card.appendChild(el("h4",null,"📨 Taaza khabrein"));
+  if(!NOTICES&&!CHANGES.length){card.appendChild(el("div","pinfo",NOTICES_FAILED?"Khabrein abhi load nahi huin.":"Khabrein load ho rahi hain…"))}
+  else if(!items.length){card.appendChild(el("div","pinfo","Abhi koi khabar nahi 🎉"))}
+  else{
+    var LIM=12,list=FEED_ALL?items:items.slice(0,LIM);
+    list.forEach(function(i){
+      var isNew=CURSEC==="nt"&&seen.indexOf(i.id)<0,old=false;
+      if(i.k==="n"&&i.n.end&&remaining(i.n,now)<=0)old=true;
+      var row=el("div","fd "+i.k+(old?" old":"")),ic=el("div","ic",i.k==="c"?"⚠️":"📢");row.appendChild(ic);
+      var bd=el("div","bd",i.title),mt=el("div","mt");
+      if(isNew)mt.appendChild(el("span","new","NAYA"));
+      if(i.tag){var tg=i.tag.toLowerCase(),col=tg.indexOf("urgent")>-1||i.k==="c"?"#fca5a5":(tg.indexOf("yaad")>-1||tg.indexOf("remind")>-1)?"#fde68a":"#7dd3fc";var p=el("span","tgp",i.tag.toUpperCase());p.style.background=col;mt.appendChild(p)}
+      if(i.date)mt.appendChild(el("span",null,"📌 "+(i.date===t?"Aaj":i.date===isoAddDays(t,-1)?"Kal":showDate(i.date))));
+      if(i.k==="n"&&i.n.end)mt.appendChild(el("span",null,old?"⏰ waqt khatam":"⏰ "+dateLabel(i.n.end,t)+(i.n.endMin>=0?", "+fmtMin(i.n.endMin):"")));
+      bd.appendChild(mt);row.appendChild(bd);card.appendChild(row);
+    });
+    if(items.length>LIM){var b=el("button","nb-t",FEED_ALL?"Kam dikhao ▴":"Purani khabrein dikhao ▾");b.type="button";b.onclick=function(){FEED_ALL=!FEED_ALL;drawFeed()};card.appendChild(b)}
+  }
+  box.appendChild(card);
+  if(CURSEC==="nt"&&unseen.length){var all=seen.slice();items.forEach(function(i){if(all.indexOf(i.id)<0)all.push(i.id)});lsSet("usp-seen",JSON.stringify(all.slice(-300)));unseen=[]}
+  var bg=document.getElementById("ntBadge");if(bg){var n=CURSEC==="nt"?0:unseen.length;bg.textContent=n>9?"9+":String(n);bg.hidden=n===0}
+}
+/* ===== PWA: offline worker, auto-update, install ===== */
+var APP_VER=(document.querySelector('meta[name="app-version"]')||{}).content||"";
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register(pushBase()+"OneSignalSDKWorker.js",{scope:pushBase()}).then(function(reg){
+      setInterval(function(){reg.update().catch(function(){})},10*60*1000);
+    }).catch(function(){});
+  });
+}
+function showUpdate(){
+  if(document.getElementById("updt"))return;
+  var t=el("div","updt");t.id="updt";t.setAttribute("role","status");
+  var d=el("div");d.appendChild(el("b",null,"Naya version mil gaya"));var s=el("small",null,"");d.appendChild(s);
+  var n=el("span","cnt","5");
+  t.appendChild(el("span",null,"✨"));t.appendChild(d);t.appendChild(n);document.body.appendChild(t);
+  var c=5;(function tick(){s.textContent=c+" second mein khud update ho raha hai…";n.textContent=String(c);if(c<=0){location.reload();return}c--;setTimeout(tick,1000)})();
+}
+function checkVersion(){
+  if(!APP_VER||navigator.onLine===false)return;
+  var a=document.activeElement;if(a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")&&a.value)return;
+  fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var m=t.match(/<meta name="app-version" content="([^"]*)"/);
+    if(m&&m[1]&&m[1]!==APP_VER)showUpdate();
+  }).catch(function(){});
+}
+setInterval(checkVersion,5*60*1000);
+window.addEventListener("online",function(){setTimeout(checkVersion,1500)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(checkVersion,800)});
+var DEFERRED=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DEFERRED=e;drawInstall()});
+window.addEventListener("appinstalled",function(){DEFERRED=null;drawInstall()});
+function drawInstall(){
+  var box=document.getElementById("install");if(!box)return;box.innerHTML="";
+  if(isStandalone())return;
+  var dis=+lsGet("usp-ins-x")||0;if(Date.now()-dis<7*86400000)return;
+  var ios=isIOS();if(!DEFERRED&&!ios)return;
+  var c=el("div","insc"),img=document.createElement("img");img.src=pushBase()+"icon-192.png";img.alt="";img.width=52;img.height=52;
+  c.appendChild(img);
+  var d=el("div");
+  if(DEFERRED){
+    d.appendChild(el("b",null,"📲 App ki tarah install karo"));d.appendChild(el("small",null,"Home screen par icon, fullscreen khule, aur offline mein bhi purana timetable dikhaye."));
+    c.appendChild(d);var b=el("button","go","Install");b.type="button";b.onclick=function(){try{DEFERRED.prompt();DEFERRED.userChoice.then(function(){DEFERRED=null;drawInstall()})}catch(e){}};c.appendChild(b);
+  }else{
+    d.appendChild(el("b",null,"📲 iPhone par app ki tarah lagao"));
+    d.appendChild(el("small",null,"Safari mein neeche Share ⬆️ dabao → “Add to Home Screen” → Add. Notification bhi isi ke baad chalenge."));
+    c.appendChild(d);
+  }
+  var x=el("button","x","✕");x.type="button";x.setAttribute("aria-label","Baad mein");x.onclick=function(){lsSet("usp-ins-x",String(Date.now()));drawInstall()};c.appendChild(x);
+  box.appendChild(c);
+}
+drawInstall();
 
 var _render=render;
 render=function(animate){_render(animate);extras()};
