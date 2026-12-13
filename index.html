@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BSCS 5th R – Time Table</title>
-<meta name="app-version" content="2026-12-12-b">
+<meta name="app-version" content="2026-12-12-c">
 <meta name="theme-color" content="#0b1f4d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -322,6 +322,9 @@ html[data-skin="paper"] .chg{color:#1f2937}html[data-skin="paper"] .chg b{color:
 .sgf textarea,.sgf input[type=text]{width:100%;box-sizing:border-box;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;margin-top:8px}
 .sgf textarea{min-height:110px;resize:vertical}.sgf ::placeholder{color:var(--muted)}
 .sgf button{display:block;width:100%;margin-top:10px;font:inherit;font-weight:900;font-size:.95rem;border:0;border-radius:14px;padding:12px;background:var(--gold);color:#1a1a1a;cursor:pointer}
+.sgf select{width:100%;box-sizing:border-box;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;margin-top:8px}
+.sgf select option{color:#111}
+html[data-skin="paper"] .sgf select{background:rgba(255,255,255,.9);color:#1f2937}
 .sgf button:disabled{opacity:.5;cursor:not-allowed}
 .sgf .msg{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:700}
 .sgf .msg.ok{background:rgba(74,222,128,.2);border:1px solid #4ade80}.sgf .msg.er{background:rgba(248,113,113,.2);border:1px solid #f87171}.sgf .msg.in{background:rgba(255,255,255,.1)}
@@ -986,8 +989,8 @@ function loadWeather(){
 }
 /* ----- teachers + suggestions ----- */
 var TEACHERS=[["Miss Faseeha Munir","0306 9710581"],["Miss Anusha Nazir","0326 6815335"],["Sir Muhammad Umar Khan","0312 6347240"],["Dr. Muhammad Abdullah","0301 7403344"],["Miss Aqsa Altaf","0320 9724665"]];
-var FORM_ACTION="";   /* Suggestion Google Form ka formResponse link yahan lagayen */
-var FORM_FIELDS={suggestion:"",name:""};   /* form ke sawalon ki entry.XXXX ID */
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSe67NstewGV5Uxj4zyqV0qPsTMfeaPu_1xP3WUS3CBzOD7AHw/formResponse";   /* Suggestion Google Form ka formResponse link yahan lagayen */
+var FORM_FIELDS={suggestion:"entry.2144335189",name:"entry.825188818",type:"entry.113049672"};   /* form ke sawalon ki entry.XXXX ID */
 function buildTeachers(){
   var box=document.getElementById("secTH"),card=el("div","cd"),h=el("h4",null,"👩‍🏫 Teachers ");h.appendChild(el("span","sm","· number par tap karo, call lag jayegi"));
   card.appendChild(h);
@@ -1007,6 +1010,7 @@ function buildSuggest(){
   card.appendChild(el("div","sm","Is website ya class ke liye koi idea ya shikayat likho. Seedha CR tak pohnchti hai."));
   var ta=document.createElement("textarea");ta.maxLength=1000;ta.placeholder="Apni suggestion yahan likho…";ta.setAttribute("aria-label","Suggestion");
   var nm=document.createElement("input");nm.type="text";nm.maxLength=40;nm.placeholder="Aapka naam (zaroori nahi)";nm.setAttribute("aria-label","Naam");
+  var sel=document.createElement("select");sel.setAttribute("aria-label","Kis baare mein");["Website","Timetable","Class ya teacher","Notice","Kuch aur"].forEach(function(o){var op=document.createElement("option");op.value=op.textContent=o;sel.appendChild(op)});sel.value="Kuch aur";
   var hp=document.createElement("input");hp.type="text";hp.className="hp";hp.tabIndex=-1;hp.setAttribute("autocomplete","off");hp.setAttribute("aria-hidden","true");
   var btn=el("button",null,"📨 Bhejo");btn.type="button";
   var msg=el("div","msg in");msg.hidden=true;
@@ -1019,12 +1023,12 @@ function buildSuggest(){
     var last=+lsGet("usp-sg-last")||0;
     if(Date.now()-last<60000){say("er","Thora ruko, ek minute baad dobara bhej sakte ho.");return}
     btn.disabled=true;
-    var body=new URLSearchParams();body.append(FORM_FIELDS.suggestion,t);if(nm.value.trim())body.append(FORM_FIELDS.name,nm.value.trim());
+    var body=new URLSearchParams();body.append(FORM_FIELDS.suggestion,t);body.append(FORM_FIELDS.name,nm.value.trim()||"Anonymous");body.append(FORM_FIELDS.type,sel.value);
     fetch(FORM_ACTION,{method:"POST",mode:"no-cors",body:body}).then(function(){
       lsSet("usp-sg-last",String(Date.now()));ta.value="";say("ok","✅ Shukriya! Aapki suggestion CR tak pohnch gayi.");btn.disabled=false;
     }).catch(function(){say("er","Bhej nahi saka. Internet check karke dobara koshish karo.");btn.disabled=false});
   };
-  [ta,nm,hp,btn,msg].forEach(function(x){card.appendChild(x)});
+  [ta,sel,nm,hp,btn,msg].forEach(function(x){card.appendChild(x)});
   box.appendChild(card);
 }
 function showSec(s){
