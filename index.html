@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BSCS 5th R – Time Table</title>
-<meta name="app-version" content="2026-12-12-c">
+<meta name="app-version" content="2026-12-14-a">
 <meta name="theme-color" content="#0b1f4d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -380,6 +380,48 @@ html[data-skin="paper"] .swt{background:rgba(0,0,0,.2)}html[data-skin="paper"] .
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
 <body>
+<!-- ===== USP SPLASH (Option B) : <body> tag ke bilkul baad paste karein ===== -->
+<style>
+#usp-splash{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 38%,#17348a 0%,#0b1f4d 55%,#07153a 100%);
+  color:#fff;font-family:'Segoe UI',Roboto,Arial,sans-serif;transition:opacity .5s ease,visibility .5s ease}
+#usp-splash.usp-hide{opacity:0;visibility:hidden}
+#usp-splash .usp-logo{width:min(230px,56vw);height:auto;border-radius:22%;
+  box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 60px rgba(244,184,64,.25);
+  animation:uspPop .7s cubic-bezier(.2,.8,.2,1) both}
+#usp-splash .usp-foot{position:absolute;left:0;right:0;bottom:max(70px,calc(env(safe-area-inset-bottom,0px) + 48px));
+  text-align:center;animation:uspUp .7s .25s ease both}
+#usp-splash .usp-line{width:70px;height:2px;margin:0 auto 16px;background:linear-gradient(90deg,transparent,#f4b840,transparent)}
+#usp-splash .usp-lab{font-size:15px;letter-spacing:4px;color:#f4b840;text-transform:uppercase}
+#usp-splash .usp-name{font-size:28px;font-weight:700;letter-spacing:1px;margin-top:6px}
+@keyframes uspPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes uspUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#usp-splash *{animation:none!important}#usp-splash{transition:none}}
+</style>
+<div id="usp-splash" role="presentation">
+  <img class="usp-logo" src="icon-512.png" alt="USP Timetable">
+  <div class="usp-foot">
+    <div class="usp-line"></div>
+    <div class="usp-lab">Author</div>
+    <div class="usp-name">Hafiz Sameer</div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('usp-splash');
+  if(!el)return;
+  var done=false;
+  function close(){
+    if(done)return;done=true;
+    el.classList.add('usp-hide');
+    setTimeout(function(){if(el&&el.parentNode)el.parentNode.removeChild(el);},700);
+  }
+  setTimeout(close,2200);          // 2.2 second baad khud band
+  el.addEventListener('click',close); // tap karne par foran band
+})();
+</script>
+<!-- ===== USP SPLASH end ===== -->
+
 <div class="bg"></div><div class="glow"></div>
 <main>
   <p class="hello" id="hello">Assalam o Alaikum 👋</p>
