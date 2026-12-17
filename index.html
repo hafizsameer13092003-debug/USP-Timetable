@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BSCS 5th R – Time Table</title>
-<meta name="app-version" content="2026-12-14-a">
+<meta name="app-version" content="2026-12-15-a">
 <meta name="theme-color" content="#0b1f4d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -373,6 +373,25 @@ html[data-skin="paper"] .insc,html[data-skin="paper"] .insc b{color:#1f2937}
 .fd.old{opacity:.55}
 html[data-skin="paper"] .fd .bd,html[data-skin="paper"] .swrow b{color:#1f2937}
 html[data-skin="paper"] .swt{background:rgba(0,0,0,.2)}html[data-skin="paper"] .swt[aria-checked="true"]{background:#22c55e}
+/* ===== Suggestion replies ===== */
+.me{display:flex;gap:10px;padding:11px 0;border-top:1px dashed rgba(255,255,255,.2)}.me:first-of-type{border-top:0}
+.me .cd0{flex:none;font-size:.62rem;font-weight:900;border-radius:7px;padding:3px 7px;background:rgba(255,255,255,.16);height:fit-content;margin-top:2px}
+.me b{display:block;font-size:.86rem}
+.me .st{display:inline-block;margin-top:5px;font-size:.66rem;font-weight:900;border-radius:999px;padding:3px 10px;color:#1a1a1a}
+.me .rp{margin-top:7px;background:rgba(255,255,255,.1);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px;padding:8px 10px;font-size:.78rem;font-weight:600;line-height:1.4}
+.me .rp small{display:block;color:var(--muted);font-size:.64rem;font-weight:700;margin-bottom:2px}
+.me .new{background:#ef4444;color:#fff;border-radius:999px;padding:1px 8px;font-size:.6rem;font-weight:900;margin-left:6px}
+.s-ok{background:#86efac}.s-wip{background:#fde68a}.s-done{background:#7dd3fc}.s-no{background:#fca5a5}.s-noted{background:#e9d5ff}.s-wait{background:rgba(255,255,255,.3)!important;color:var(--ink)!important}
+.chg .ctm{display:block;margin:1px 0 3px 26px;font-weight:800;color:#fde68a;font-size:.8rem}
+html[data-skin="paper"] .me b,html[data-skin="paper"] .me .rp{color:#1f2937}html[data-skin="paper"] .chg .ctm{color:#b45309}
+/* ===== Splash ===== */
+#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#001d56,#0b2a66 55%,#0b1f4d);transition:opacity .55s ease;touch-action:manipulation}
+#splash.hide{opacity:0;pointer-events:none}
+#splash img{width:min(46vw,200px);height:auto;border-radius:24%;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:spl 1s ease both}
+@keyframes spl{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+#splash .by{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#e5e7eb;animation:spl 1s .3s both}
+#splash .by small{display:block;font-size:.66rem;letter-spacing:.28em;color:#fcd34d;font-weight:800}
+#splash .by b{display:block;font-size:1.15rem;margin-top:4px;letter-spacing:.04em}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -380,60 +399,19 @@ html[data-skin="paper"] .swt{background:rgba(0,0,0,.2)}html[data-skin="paper"] .
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
 <body>
-<!-- ===== USP SPLASH (Option B) : <body> tag ke bilkul baad paste karein ===== -->
-<style>
-#usp-splash{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 38%,#17348a 0%,#0b1f4d 55%,#07153a 100%);
-  color:#fff;font-family:'Segoe UI',Roboto,Arial,sans-serif;transition:opacity .5s ease,visibility .5s ease}
-#usp-splash.usp-hide{opacity:0;visibility:hidden}
-#usp-splash .usp-logo{width:min(230px,56vw);height:auto;border-radius:22%;
-  box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 60px rgba(244,184,64,.25);
-  animation:uspPop .7s cubic-bezier(.2,.8,.2,1) both}
-#usp-splash .usp-foot{position:absolute;left:0;right:0;bottom:max(70px,calc(env(safe-area-inset-bottom,0px) + 48px));
-  text-align:center;animation:uspUp .7s .25s ease both}
-#usp-splash .usp-line{width:70px;height:2px;margin:0 auto 16px;background:linear-gradient(90deg,transparent,#f4b840,transparent)}
-#usp-splash .usp-lab{font-size:15px;letter-spacing:4px;color:#f4b840;text-transform:uppercase}
-#usp-splash .usp-name{font-size:28px;font-weight:700;letter-spacing:1px;margin-top:6px}
-@keyframes uspPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-@keyframes uspUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#usp-splash *{animation:none!important}#usp-splash{transition:none}}
-</style>
-<div id="usp-splash" role="presentation">
-  <img class="usp-logo" src="icon-512.png" alt="USP Timetable">
-  <div class="usp-foot">
-    <div class="usp-line"></div>
-    <div class="usp-lab">Author</div>
-    <div class="usp-name">Hafiz Sameer</div>
-  </div>
-</div>
-<script>
-(function(){
-  var el=document.getElementById('usp-splash');
-  if(!el)return;
-  var done=false;
-  function close(){
-    if(done)return;done=true;
-    el.classList.add('usp-hide');
-    setTimeout(function(){if(el&&el.parentNode)el.parentNode.removeChild(el);},700);
-  }
-  setTimeout(close,2200);          // 2.2 second baad khud band
-  el.addEventListener('click',close); // tap karne par foran band
-})();
-</script>
-<!-- ===== USP SPLASH end ===== -->
-
+<div id="splash" aria-hidden="true"><img src="icon-512.png" alt="" onerror="this.style.display='none'"><div class="by"><small>AUTHOR</small><b>Hafiz Sameer</b></div></div>
 <div class="bg"></div><div class="glow"></div>
 <main>
-  <p class="hello" id="hello">Assalam o Alaikum 👋</p>
+  <p class="hello" id="hello">Hello 👋</p>
   <h1><span>BSCS 5th – Section R</span></h1>
   <p class="sub">Weekly time table · Room ASF 4</p>
-  <div class="seg" id="seg" role="group" aria-label="Sections"><button type="button" data-s="tt" class="on"><i>📅</i><span>Timetable</span></button><button type="button" data-s="th"><i>👩‍🏫</i><span>Teachers</span></button><button type="button" data-s="nt"><i>🔔</i><span>Notifications</span><em class="bdg" id="ntBadge" hidden>0</em></button><button type="button" data-s="sg"><i>💡</i><span>Suggestions</span></button></div>
+  <div class="seg" id="seg" role="group" aria-label="Sections"><button type="button" data-s="tt" class="on"><i>📅</i><span>Timetable</span></button><button type="button" data-s="th"><i>👩‍🏫</i><span>Teachers</span></button><button type="button" data-s="nt"><i>🔔</i><span>Notifications</span><em class="bdg" id="ntBadge" hidden>0</em></button><button type="button" data-s="sg"><i>💡</i><span>Suggestions</span><em class="bdg" id="sgBadge" hidden>0</em></button></div>
   <div id="net" hidden></div>
   <div id="secTT">
   <div class="buddy"><div class="panda" aria-hidden="true">🐼</div><div class="bubble"><span id="bMsg"></span><small id="bSub"></small></div></div>
   <div id="wx"></div>
   <div class="themes" id="themes" role="group" aria-label="Choose a theme"><button type="button" data-skin="sunset">🌅 Sunset</button><button type="button" data-skin="ocean">🌊 Ocean</button><button type="button" data-skin="sakura">🌸 Sakura</button><button type="button" data-skin="paper">📄 Paper</button></div>
-  <details class="cust" id="cust"><summary>👤 Naam aur buddy badlo</summary><div class="nm"><input id="nmIn" maxlength="20" placeholder="Apna naam likho" autocomplete="off" aria-label="Apna naam"></div><div class="pick" id="pick"><button type="button" data-e="🐼" aria-label="Panda">🐼</button><button type="button" data-e="🐱" aria-label="Cat">🐱</button><button type="button" data-e="🦊" aria-label="Fox">🦊</button><button type="button" data-e="🐰" aria-label="Rabbit">🐰</button><button type="button" data-e="🐻" aria-label="Bear">🐻</button><button type="button" data-e="🦉" aria-label="Owl">🦉</button></div></details>
+  <details class="cust" id="cust"><summary>👤 Change name &amp; buddy</summary><div class="nm"><input id="nmIn" maxlength="20" placeholder="Enter your name" autocomplete="off" aria-label="Your name"></div><div class="pick" id="pick"><button type="button" data-e="🐼" aria-label="Panda">🐼</button><button type="button" data-e="🐱" aria-label="Cat">🐱</button><button type="button" data-e="🦊" aria-label="Fox">🦊</button><button type="button" data-e="🐰" aria-label="Rabbit">🐰</button><button type="button" data-e="🐻" aria-label="Bear">🐻</button><button type="button" data-e="🦉" aria-label="Owl">🦉</button></div></details>
   <div class="tabs" id="tabs" role="group" aria-label="Choose a day"><div class="pill" id="pill"></div></div>
   <div class="day"><h2 id="dayName"></h2><span class="badge" id="badge"></span></div>
   <div id="note"></div>
@@ -451,7 +429,7 @@ html[data-skin="paper"] .swt{background:rgba(0,0,0,.2)}html[data-skin="paper"] .
   </div>
   <div id="secTH" hidden></div>
   <div id="secNT" hidden><div id="push"></div><div id="feed"></div></div>
-  <div id="secSG" hidden></div>
+  <div id="secSG" hidden><div id="mysg"></div><div id="repboard"></div></div>
   <div class="dock" id="dock" role="status"><span class="bell" aria-hidden="true">🔔</span><div class="dm"><b id="dT"></b><span class="sm" id="dS"></span></div><span class="go" id="dG"></span></div>
   <p class="room">ASF 4 = A Block, 2nd Floor, Room 4</p>
   <div class="credit"><small>Regards,</small><b>Hafiz Sameer Hassan (CR)</b><small>BSCS 5th – Section R</small></div>
@@ -604,48 +582,48 @@ function extras(){
   PLACE();
   /* --- panda buddy --- */
   var L=today?activeClasses(today):null,bm,bs;
-  if(st.k==="off"){bm="Aaj chhutti hai, aaram karo! 😴";bs="Classes Monday se shuru hongi"}
-  else if(st.k==="none"){bm="Aaj ki saari classes cancel hain 🎉";bs="Aaram karo!"}
-  else if(st.k==="live"){bm="Class chal rahi hai, dhyan se! 📖";bs=st.cur[2]+" ends in "+trim(mins(st.cur[1]-now.min))}
-  else if(st.k==="brk"){bm="Break time! Chai pi lo ☕";bs="Phir "+st.nxt[2]+" at "+fmt(st.nxt[0])}
-  else if(st.k==="gap"){bm="Agli class bas shuru hone wali hai 🏃";bs=st.nxt[2]+" at "+fmt(st.nxt[0])}
-  else if(st.k==="before"){var n=L.length;bm=n===1?"Aaj sirf 1 class hai, maze karo! 😎":"Aaj sirf "+n+" classes hain, tum kar lo ge! 💪";bs="Pehli class "+fmt(L[0][0])+" par — "+L[0][2]}
-  else{bm="Shabash! Aaj ka din mukammal 🎉";bs="Kal milte hain, inshaAllah"}
+  if(st.k==="off"){bm="No classes today, enjoy your day! 😴";bs="Classes start on Monday"}
+  else if(st.k==="none"){bm="All of today's classes are cancelled 🎉";bs="Time to relax!"}
+  else if(st.k==="live"){bm="Class is on, stay focused! 📖";bs=st.cur[2]+" ends in "+trim(mins(st.cur[1]-now.min))}
+  else if(st.k==="brk"){bm="Break time! Grab some chai ☕";bs="Then "+st.nxt[2]+" at "+fmt(st.nxt[0])}
+  else if(st.k==="gap"){bm="Next class is about to start 🏃";bs=st.nxt[2]+" at "+fmt(st.nxt[0])}
+  else if(st.k==="before"){var n=L.length;bm=n===1?"Just 1 class today, enjoy! 😎":"Only "+n+" classes today, you've got this! 💪";bs="First class at "+fmt(L[0][0])+" — "+L[0][2]}
+  else{bm="Well done! You're done for today 🎉";bs="See you tomorrow!"}
   document.getElementById("bMsg").textContent=P(bm);document.getElementById("bSub").textContent=bs;
   /* --- at a glance --- */
   var g=document.getElementById("glance");g.innerHTML="";
   if(arr.length){
     var total=0;arr.forEach(function(s){total+=s[1]-s[0]});
-    g.appendChild(el("div","glance-t","⚡ "+(sel===today?"Aaj":sel)+" ek nazar mein"));
+    g.appendChild(el("div","glance-t","⚡ "+(sel===today?"Today":sel)+" at a glance"));
     var row=el("div","chips");
-    [[arr.length,"Classes"],[fmt(arr[0][0]),"Shuru"],[fmt(arr[arr.length-1][1]),"Khatam"],[trim(mins(total)),"Total"]].forEach(function(p){var s=document.createElement("span");s.appendChild(el("b",null,String(p[0])));s.appendChild(document.createTextNode(p[1]));row.appendChild(s)});
+    [[arr.length,"Classes"],[fmt(arr[0][0]),"Starts"],[fmt(arr[arr.length-1][1]),"Ends"],[trim(mins(total)),"Total"]].forEach(function(p){var s=document.createElement("span");s.appendChild(el("b",null,String(p[0])));s.appendChild(document.createTextNode(p[1]));row.appendChild(s)});
     g.appendChild(row);
   }
   /* --- celebration --- */
   var cele=document.getElementById("cele");cele.innerHTML="";
   if(st.k==="done"&&sel===today){
-    var cd=el("div","cele");cd.appendChild(el("div","big","🏆"));cd.appendChild(el("h3",null,"Alhamdulillah, aaj ki classes khatam!"));cd.appendChild(el("p",null,"Shabash! Ab chai, aaram aur thori si neend 😴☕"));cd.appendChild(el("p","hint","👆 Trophy par tap karo!"));cd.setAttribute("role","button");cd.tabIndex=0;cd.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();celebrate(cd)}};
+    var cd=el("div","cele");cd.appendChild(el("div","big","🏆"));cd.appendChild(el("h3",null,"All classes done for today!"));cd.appendChild(el("p",null,"Well done! Time for chai, rest and a little sleep 😴☕"));cd.appendChild(el("p","hint","👆 Tap the trophy!"));cd.setAttribute("role","button");cd.tabIndex=0;cd.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();celebrate(cd)}};
     cd.onclick=function(){celebrate(cd)};cele.appendChild(cd);
     if(!celebrated&&!CF_LOCK){celebrated=true;lockFor(3000);confetti()}
   }
   /* --- tomorrow --- */
   var tom=document.getElementById("tom");tom.innerHTML="";
   var nd=nextOf(sel),isTom=(sel===today&&sel!=="Thursday");
-  var tc=el("div","tom");tc.appendChild(el("span","tl",(isTom?"🌙 Kal ki jhalak · ":"📅 Agla din · ")+nd));
+  var tc=el("div","tom");tc.appendChild(el("span","tl",(isTom?"🌙 Tomorrow's preview · ":"📅 Next day · ")+nd));
   var tr=el("div","tr");T[nd].forEach(function(s){tr.appendChild(el("span",null,s[5]+" "+s[2]+(s[3]?" ("+s[3]+")":"")+" · "+fmt(s[0])))});
   tc.appendChild(tr);tom.appendChild(tc);
   /* --- dock --- */
   var dt,ds,dg;
-  if(st.k==="live"){dt="Ab chal rahi: "+st.cur[2];ds=(st.cur[3]||"Class")+" · "+st.cur[4]+" · ASF 4";dg=trim(mins(st.cur[1]-now.min))+" left"}
+  if(st.k==="live"){dt="Now: "+st.cur[2];ds=(st.cur[3]||"Class")+" · "+st.cur[4]+" · ASF 4";dg=trim(mins(st.cur[1]-now.min))+" left"}
   else if(st.nxt){dt="Next: "+st.nxt[2];ds=fmt(st.nxt[0])+" · "+st.nxt[4]+" · ASF 4";dg="in "+trim(mins(st.nxt[0]-now.min))}
-  else{var dn=today?nextOf(today):DAYS[0],f=T[dn][0];dt="Next: "+f[2];ds=dn+" · "+fmt(f[0])+" · "+f[4];dg=(today&&today!=="Thursday")?"Kal":dn.slice(0,3)}
+  else{var dn=today?nextOf(today):DAYS[0],f=T[dn][0];dt="Next: "+f[2];ds=dn+" · "+fmt(f[0])+" · "+f[4];dg=(today&&today!=="Thursday")?"Tomorrow":dn.slice(0,3)}
   document.getElementById("dT").textContent=dt;document.getElementById("dS").textContent=ds;document.getElementById("dG").textContent=dg;
-  drawHero(st,now,today);drawExam();drawNotices();drawStrip();drawChanges();drawFeed();
+  drawHero(st,now,today);drawExam();drawNotices();drawStrip();drawChanges();drawFeed();drawReplies();
 }
 /* ===== Notices (Google Sheet), exam countdown, live hero, name + buddy, trophy burst ===== */
 var NOTICES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRlKuqltWj1SXE-HqPGEvjLFYnal1mxPFJglkAD_YjFfvVX0I0jgAe9Fv7NWicaWL_Yf01PZNuIieBz/pub?gid=0&single=true&output=csv";
 var NOTICE_REFRESH_MS=5*60*1000;
-var EXAM_START="2027-02-15T09:00:00+05:00";   /* pehla final paper: 15 Feb 2027 (subah 9 baje maana hai). khali chhor do to countdown card nahi dikhta */
+var EXAM_START="2027-02-15T09:00:00+05:00";   /* first final paper: 15 Feb 2027 (9 AM assumed). Leave empty to hide the countdown card */
 var EXAM_SUBJECTS=["🧠 ML","💻 OS","🧮 AOA","🖱️ HCI","🤖 PAI","💼 ENT"];
 var NOTICES=null,NOTICES_FAILED=false;
 var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -654,7 +632,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function getName(){return lsGet("usp-name").trim()}
 function P(msg){var n=getName();return n?n+", "+msg.charAt(0).toLowerCase()+msg.slice(1):msg}
 function setHello(){
-  var h=karachi().min/60,g=h<12?["Subah bakhair","☀️"]:h<17?["Assalam o Alaikum","👋"]:["Shaam bakhair","🌇"],n=getName();
+  var h=karachi().min/60,g=h<12?["Good morning","☀️"]:h<17?["Good afternoon","👋"]:["Good evening","🌇"],n=getName();
   document.getElementById("hello").textContent=g[0]+(n?", "+n:"")+" "+g[1];
 }
 function todayISO(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"})}
@@ -699,11 +677,11 @@ function drawExam(){
   var t=new Date(EXAM_START),d=t-new Date();
   if(isNaN(t)||d<=0)return;
   var m=Math.floor(d/60000),dd=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;
-  var card=el("div","exam"),h=el("h4","","📝 Final exams shuru hone mein"),
-      sm=el("small",null,t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Karachi"})+" · pehla paper · tayyari shuru karo!");
+  var card=el("div","exam"),h=el("h4","","📝 Final exams start in"),
+      sm=el("small",null,t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Karachi"})+" · first paper · start preparing!");
   h.appendChild(sm);card.appendChild(h);
   var row=el("div","ex-b");
-  [[dd,"Din"],[hh,"Ghante"],[mm,"Minute"]].forEach(function(p){var x=document.createElement("div");x.appendChild(el("b",null,String(p[0])));x.appendChild(document.createTextNode(p[1]));row.appendChild(x)});
+  [[dd,"Days"],[hh,"Hours"],[mm,"Minutes"]].forEach(function(p){var x=document.createElement("div");x.appendChild(el("b",null,String(p[0])));x.appendChild(document.createTextNode(p[1]));row.appendChild(x)});
   card.appendChild(row);
   if(EXAM_SUBJECTS.length){var tg=el("div","ex-t");EXAM_SUBJECTS.forEach(function(s){tg.appendChild(el("span",null,s))});card.appendChild(tg)}
   box.appendChild(card);
@@ -712,13 +690,13 @@ function drawHero(st,now,today){
   var box=document.getElementById("hero");box.innerHTML="";
   if(st.k!=="live"||sel!==today)return;
   var c=st.cur,card=el("div","hero"),lv=el("span","live2");
-  lv.appendChild(document.createElement("i"));lv.appendChild(document.createTextNode("LIVE ABHI"));
+  lv.appendChild(document.createElement("i"));lv.appendChild(document.createTextNode("LIVE NOW"));
   card.appendChild(lv);
   var eq=el("div","eq");for(var i=0;i<5;i++)eq.appendChild(document.createElement("i"));card.appendChild(eq);
   card.appendChild(el("h3",null,c[2]+(c[3]?" "+c[3]:"")));
   card.appendChild(el("p",null,c[4]+" · Room ASF 4 · "+fmt(c[0])+" – "+fmt(c[1])));
-  var nx=el("div","nx"),a=el("span",null,"⏳ ");a.appendChild(el("b",null,trim(mins(c[1]-now.min))));a.appendChild(document.createTextNode(" baqi"));
-  nx.appendChild(a);nx.appendChild(el("span",null,st.nxt?"Agla: "+st.nxt[5]+" "+st.nxt[2]+" · "+fmt(st.nxt[0]):"Aaj ki aakhri class"));
+  var nx=el("div","nx"),a=el("span",null,"⏳ ");a.appendChild(el("b",null,trim(mins(c[1]-now.min))));a.appendChild(document.createTextNode(" left"));
+  nx.appendChild(a);nx.appendChild(el("span",null,st.nxt?"Next: "+st.nxt[5]+" "+st.nxt[2]+" · "+fmt(st.nxt[0]):"Last class of the day"));
   card.appendChild(nx);box.appendChild(card);
 }
 var CF_LOCK=false;
@@ -779,7 +757,7 @@ function decorateSlot(k,it,i){
   var body=k.children[1];if(!body||k.querySelector(".sfoot"))return;
   var f=el("div","sfoot"),u=driveFor(it.c);
   if(u){var a=el("a","drive","📂 Lectures (Drive)");a.href=u;a.target="_blank";a.rel="noopener noreferrer";f.appendChild(a)}
-  f.appendChild(el("span","exp","Detail ▾"));
+  f.appendChild(el("span","exp","Details ▾"));
   body.appendChild(f);
   if(OPEN===sel+"|"+i)openSlot(k);
 }
@@ -792,11 +770,11 @@ function openSlot(k){
   row.appendChild(el("span",null,"👩‍🏫 "+c[4]));
   m.appendChild(row);
   k.appendChild(m);
-  var ex=k.querySelector(".exp");if(ex)ex.textContent="Band karo ▴";
+  var ex=k.querySelector(".exp");if(ex)ex.textContent="Close ▴";
 }
 function closeSlot(k){
   var m=k.querySelector(".more");if(m)m.remove();
-  k.classList.remove("open");var ex=k.querySelector(".exp");if(ex)ex.textContent="Detail ▾";
+  k.classList.remove("open");var ex=k.querySelector(".exp");if(ex)ex.textContent="Details ▾";
 }
 document.getElementById("list").addEventListener("click",function(e){
   if(e.target.closest("a.drive"))return;
@@ -823,12 +801,13 @@ function fmtMin(m){var h=Math.floor(m/60)%24,mi=m%60;return (h%12||12)+":"+("0"+
 function dateLabel(iso,t){var d=daysBetween(t,iso);return d>=0&&d<=6?WDN[isoWeekday(iso)]+" "+showDate(iso):showDate(iso)}
 function remaining(n,now){return daysBetween(todayISO(),n.end)*1440+(n.endMin>=0?n.endMin:1440)-now.min}
 function leftText(rem,hasTime,days){
+  function pl(n,w){return n+" "+w+(n===1?"":"s")}
   if(hasTime){
-    if(rem<60)return rem+" min baqi";
-    if(rem<1440){var h=Math.floor(rem/60),m=rem%60;return h+" ghante"+(m?" "+m+" min":"")+" baqi"}
-    var d=Math.floor(rem/1440),h2=Math.floor(rem%1440/60);return d+" din"+(h2?" "+h2+" ghante":"")+" baqi";
+    if(rem<60)return rem+" min left";
+    if(rem<1440){var h=Math.floor(rem/60),m=rem%60;return pl(h,"hour")+(m?" "+m+" min":"")+" left"}
+    var d=Math.floor(rem/1440),h2=Math.floor(rem%1440/60);return pl(d,"day")+(h2?" "+pl(h2,"hour"):"")+" left";
   }
-  return days===0?"aaj last date!":days===1?"kal last date":days+" din baqi";
+  return days===0?"last day today!":days===1?"last day tomorrow":days+" days left";
 }
 function parseNotices(text){
   var rows=parseCSV(text);if(!rows.length)return[];
@@ -864,52 +843,52 @@ function drawNotices(){
   var today=todayISO(),vis=null,hid=0,now=karachi();
   if(NOTICES){var r=visibleNotices();vis=r.vis;hid=r.hid;VISN=vis}else VISN=[];
   var fresh=vis?vis.filter(function(n){return n.date===today}).length:0;
-  var card=el("div","nb"),h=el("h4",null,"📢 CR ka Notice Board");
-  if(fresh)h.appendChild(el("em",null,fresh+" naye"));
+  var card=el("div","nb"),h=el("h4",null,"📢 CR's Notice Board");
+  if(fresh)h.appendChild(el("em",null,fresh+" new"));
   card.appendChild(h);
-  if(!vis){card.appendChild(el("div","empty",NOTICES_FAILED?"Notices abhi load nahi huye. Thori der baad dobara try karein.":"Notices load ho rahe hain…"))}
-  else if(!vis.length){card.appendChild(el("div","empty","Abhi koi notice nahi 🎉"))}
+  if(!vis){card.appendChild(el("div","empty",NOTICES_FAILED?"Couldn't load notices right now. Please try again in a moment.":"Loading notices…"))}
+  else if(!vis.length){card.appendChild(el("div","empty","No notices right now 🎉"))}
   else{
     var LIM=6,list=SHOW_ALL_NOTICES?vis:vis.slice(0,LIM);
     list.forEach(function(n){
       var tg=n.tag.toLowerCase(),k=tg.indexOf("urgent")>-1?"u":(tg.indexOf("yaad")>-1||tg.indexOf("remind")>-1)?"r":"i";
       var row=el("div","nt"),b=el("span","tg "+k,(n.tag||"INFO").toUpperCase()),d=el("div",null,n.text);
       if(n.subject)d.appendChild(el("small",null,"📚 "+n.subject));
-      if(n.date)d.appendChild(el("small",null,"📌 Mili: "+showDate(n.date)));
+      if(n.date)d.appendChild(el("small",null,"📌 Posted: "+showDate(n.date)));
       if(n.end){
         var days=daysBetween(today,n.end),rem=remaining(n,now),ht=n.endMin>=0,txt,hot;
-        if(ht){var w=days===0?"Aaj":days===1?"Kal":dateLabel(n.end,today);txt="⏰ "+w+((days<=1)?" ":", ")+fmtMin(n.endMin)+" tak · "+leftText(rem,true,days);hot=rem<180}
+        if(ht){var w=days===0?"today":days===1?"tomorrow":dateLabel(n.end,today);txt="⏰ Due "+w+((days<=1)?" ":", ")+fmtMin(n.endMin)+" · "+leftText(rem,true,days);hot=rem<180}
         else{txt="⏰ Deadline: "+dateLabel(n.end,today)+" · "+leftText(rem,false,days);hot=days<=1}
         d.appendChild(el("small","dl"+(hot?" hot":""),txt));
       }else if(n.endRaw){d.appendChild(el("small","dl","⏰ Deadline: "+n.endRaw))}
       row.appendChild(b);row.appendChild(d);card.appendChild(row);
     });
     if(vis.length>LIM){
-      var btn=el("button","nb-t",SHOW_ALL_NOTICES?"Kam dikhao ▴":"Aur "+(vis.length-LIM)+" notice dikhao ▾");
+      var btn=el("button","nb-t",SHOW_ALL_NOTICES?"Show less ▴":"Show "+(vis.length-LIM)+" more ▾");
       btn.type="button";btn.onclick=function(){SHOW_ALL_NOTICES=!SHOW_ALL_NOTICES;drawNotices()};card.appendChild(btn);
     }
     card.appendChild(el("div","by","— Hafiz Sameer Hassan (CR)"));
   }
-  if(vis&&hid)card.appendChild(el("div","hid","🗂️ "+hid+" purane notice (waqt guzar chuka) chhupe hain"));
-  if(vis&&NOTICES_FAILED)card.appendChild(el("div","hid","⚠️ Naye notice load nahi huye, pichle dekhe hue dikh rahe hain"));
+  if(vis&&hid)card.appendChild(el("div","hid","🗂️ "+hid+" expired notice"+(hid>1?"s":"")+" hidden"));
+  if(vis&&NOTICES_FAILED)card.appendChild(el("div","hid","⚠️ Couldn't load new notices, showing the last ones you saw"));
   box.appendChild(card);
 }
-function shortDay(iso,t){var d=daysBetween(t,iso);if(d===0)return "Aaj";if(d===1)return "Kal";var s=showDate(iso);return d>=0&&d<=6?WDN[isoWeekday(iso)].slice(0,3)+" "+s:s}
+function shortDay(iso,t){var d=daysBetween(t,iso);if(d===0)return "Today";if(d===1)return "Tomorrow";var s=showDate(iso);return d>=0&&d<=6?WDN[isoWeekday(iso)].slice(0,3)+" "+s:s}
 function tagIcon(tag){var g=(tag||"").toLowerCase();return g.indexOf("urgent")>-1?"🔥":g.indexOf("imp")>-1||g.indexOf("yaad")>-1?"📌":g.indexOf("ready")>-1?"🎯":g.indexOf("quiz")>-1?"📝":"⏰"}
 function drawStrip(){
   var box=document.getElementById("dlstrip");box.innerHTML="";
   var today=todayISO(),now=karachi(),items=VISN.filter(function(n){return n.end}).slice(0,10);
   if(!items.length)return;
   var wrap=el("div","dl-s"),head=el("div","dl-h");
-  head.appendChild(el("h4",null,"⏳ Aane wali deadlines"));head.appendChild(el("em",null,String(items.length)));
-  if(items.length>1)head.appendChild(el("span","hint","side mein khiskao ›"));
+  head.appendChild(el("h4",null,"⏳ Upcoming deadlines"));head.appendChild(el("em",null,String(items.length)));
+  if(items.length>1)head.appendChild(el("span","hint","swipe ›"));
   wrap.appendChild(head);
   var row=el("div","dl-r"),cards=[];
   items.forEach(function(n){
     var rem=remaining(n,now),days=daysBetween(today,n.end),ht=n.endMin>=0,hrs=ht?rem/60:days*24,num,unit;
-    if(ht&&rem<1440){if(rem<60){num=String(rem);unit="min"}else{num=String(Math.floor(rem/60));unit="ghante"}}
-    else if(ht){num=String(Math.floor(rem/1440));unit="din"}
-    else if(days===0){num="Aaj";unit="last date"}else if(days===1){num="Kal";unit="last date"}else{num=String(days);unit="din"}
+    if(ht&&rem<1440){if(rem<60){num=String(rem);unit="min"}else{num=String(Math.floor(rem/60));unit="hours"}}
+    else if(ht){num=String(Math.floor(rem/1440));unit="days"}
+    else if(days===0){num="Today";unit="last day"}else if(days===1){num="Tomorrow";unit="last day"}else{num=String(days);unit="days"}
     var rgb=hrs<24?"248,113,113":hrs<72?"251,191,36":hrs<336?"74,222,128":"96,165,250";
     var card=el("div","dl-c");card.style.setProperty("--rgb",rgb);
     var top=el("div","dl-top");top.appendChild(el("span","dl-tag",(n.tag||"DEADLINE").toUpperCase()));top.appendChild(el("span","dl-ic",tagIcon(n.tag)));card.appendChild(top);
@@ -918,7 +897,7 @@ function drawStrip(){
     card.appendChild(el("span","dl-d","📅 "+shortDay(n.end,today)+(ht?" · "+fmtMin(n.endMin):"")));
     row.appendChild(card);cards.push(card);
   });
-  var pre=el("button","dl-ar l","‹"),nxt=el("button","dl-ar r","›");pre.type=nxt.type="button";pre.setAttribute("aria-label","Pehle");nxt.setAttribute("aria-label","Agle");
+  var pre=el("button","dl-ar l","‹"),nxt=el("button","dl-ar r","›");pre.type=nxt.type="button";pre.setAttribute("aria-label","Previous");nxt.setAttribute("aria-label","Next");
   pre.onclick=function(){row.scrollBy({left:-190,behavior:"smooth"})};nxt.onclick=function(){row.scrollBy({left:190,behavior:"smooth"})};
   var dots=el("div","dl-dots"),ds=[];
   if(items.length>1)items.forEach(function(){var d=document.createElement("i");dots.appendChild(d);ds.push(d)});
@@ -928,7 +907,7 @@ function drawStrip(){
   box.appendChild(wrap);upd();
 }
 /* ----- class changes ----- */
-var CHANGES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRlKuqltWj1SXE-HqPGEvjLFYnal1mxPFJglkAD_YjFfvVX0I0jgAe9Fv7NWicaWL_Yf01PZNuIieBz/pub?gid=1545877846&single=true&output=csv";   /* Sheet ke "Changes" tab ka published CSV link yahan lagayen (khali ho to ye feature band rehta hai) */
+var CHANGES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRlKuqltWj1SXE-HqPGEvjLFYnal1mxPFJglkAD_YjFfvVX0I0jgAe9Fv7NWicaWL_Yf01PZNuIieBz/pub?gid=1545877846&single=true&output=csv";   /* Published CSV link of the "Changes" tab (leave empty to turn this feature off) */
 var CHANGES=[];
 try{var _cc=JSON.parse(lsGet("usp-changes")||"null");if(_cc&&_cc.length!==undefined)CHANGES=_cc}catch(e){}
 function ckind(k){k=(k||"").toLowerCase();return /cancel|nahi|off|chutti|chhutti/.test(k)?"c":/room|kamra|kamre/.test(k)?"r":/time|waqt|reschedul|postpon/.test(k)?"t":"n"}
@@ -936,11 +915,11 @@ function parseChanges(text){
   var rows=parseCSV(text);if(!rows.length)return[];
   var hd=rows[0].map(function(x){return x.trim().toLowerCase()});
   function find(f){for(var i=0;i<hd.length;i++)if(f(hd[i]))return i;return -1}
-  var iD=find(function(h){return h.indexOf("tareekh")>-1||h==="date"}),iS=find(function(h){return h.indexOf("subject")>-1}),iK=find(function(h){return h.indexOf("kism")>-1||h==="type"}),iT=find(function(h){return h.indexOf("detail")>-1||h.indexOf("note")>-1});
+  var iD=find(function(h){return h.indexOf("tareekh")>-1||h==="date"}),iS=find(function(h){return h.indexOf("subject")>-1}),iK=find(function(h){return h.indexOf("kism")>-1||h==="type"}),iT=find(function(h){return h.indexOf("detail")>-1||h.indexOf("note")>-1}),iTm=find(function(h){return h==="time"||h==="timing"||h.indexOf("waqt")>-1});
   var out=[];
   rows.slice(1).forEach(function(r){
     var d=normDate(iD>-1?r[iD]:"");if(!d)return;
-    out.push({date:d,subject:iS>-1?(r[iS]||"").trim():"",k:ckind(iK>-1?r[iK]:""),detail:iT>-1?(r[iT]||"").trim():""});
+    out.push({date:d,subject:iS>-1?(r[iS]||"").trim():"",k:ckind(iK>-1?r[iK]:""),detail:iT>-1?(r[iT]||"").trim():"",time:iTm>-1?(r[iTm]||"").trim():""});
   });
   return out;
 }
@@ -956,7 +935,8 @@ function isCancelled(day,c){var ch=changeFor(day,c);return !!(ch&&ch.k==="c")}
 function activeClasses(day){return T[day].filter(function(s){return !isCancelled(day,s)})}
 function applyChange(k,c){
   var ch=changeFor(sel,c);if(!ch)return;
-  var t=ch.k==="c"?"❌ CANCELLED"+(ch.detail?" — "+ch.detail:""):ch.k==="r"?"📍 Room change: ASF 4 → "+ch.detail:ch.k==="t"?"🕒 Naya waqt: "+ch.detail:"📝 "+ch.detail;
+  var t=ch.k==="c"?"❌ CANCELLED"+(ch.detail?" — "+ch.detail:""):ch.k==="r"?"📍 Room change: ASF 4 → "+ch.detail:ch.k==="t"?"🕒 New time: "+ch.detail:"📝 "+ch.detail;
+  if(ch.time)t+=" · 🕒 "+ch.time;
   var body=k.children[1],b=el("span","badge3 "+ch.k,t),f=body.querySelector(".sfoot");
   if(f)body.insertBefore(b,f);else body.appendChild(b);
   if(ch.k==="c")k.classList.add("cancel");
@@ -968,14 +948,15 @@ function drawChanges(){
   var card=el("div","chg");
   function line(c){
     var d=el("div"),s=c.subject;
-    if(c.k==="c"){d.appendChild(document.createTextNode("❌ "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — cancel"+(c.detail?" ("+c.detail+")":"")))}
-    else if(c.k==="r"){d.appendChild(document.createTextNode("📍 "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — ab Room "+c.detail+" mein"))}
-    else if(c.k==="t"){d.appendChild(document.createTextNode("🕒 "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — naya waqt "+c.detail))}
+    if(c.k==="c"){d.appendChild(document.createTextNode("❌ "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — cancelled"+(c.detail?" ("+c.detail+")":"")))}
+    else if(c.k==="r"){d.appendChild(document.createTextNode("📍 "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — now in Room "+c.detail))}
+    else if(c.k==="t"){d.appendChild(document.createTextNode("🕒 "));d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(" — new time "+c.detail))}
     else{d.appendChild(document.createTextNode("📝 "));if(s){d.appendChild(el("b",null,s));d.appendChild(document.createTextNode(": "))}d.appendChild(document.createTextNode(c.detail))}
+    if(c.time)d.appendChild(el("small","ctm","🕒 "+c.time));
     return d;
   }
-  if(td.length){card.appendChild(el("h4",null,"⚠️ Aaj ki tabdeeliyan"));td.forEach(function(c){card.appendChild(line(c))})}
-  if(tw.length){card.appendChild(el("div","w","Kal ki tabdeeliyan"));tw.forEach(function(c){card.appendChild(line(c))})}
+  if(td.length){card.appendChild(el("h4",null,"⚠️ Today's changes"));td.forEach(function(c){card.appendChild(line(c))})}
+  if(tw.length){card.appendChild(el("div","w","Tomorrow's changes"));tw.forEach(function(c){card.appendChild(line(c))})}
   box.appendChild(card);
 }
 /* ----- weather + rain ----- */
@@ -983,17 +964,17 @@ var WX=null;
 try{WX=JSON.parse(lsGet("usp-wx")||"null")}catch(e){}
 function wxInfo(w){
   var c=w.code,i,t;
-  if(c===0){i=w.day?"☀️":"🌙";t="Mausam saaf"}
-  else if(c<=2){i=w.day?"🌤️":"☁️";t="Halke badal"}
-  else if(c===3){i="☁️";t="Badal chhaye hain"}
-  else if(c===45||c===48){i="🌫️";t="Dhund"}
-  else if(c>=51&&c<=57){i="🌦️";t="Phuhar"}
-  else if((c>=61&&c<=67)||(c>=80&&c<=82)){i="🌧️";t="Baarish"}
-  else if(c>=95){i="⛈️";t="Garaj ke saath baarish"}
-  else{i="⛅";t="Mausam mila-jula"}
+  if(c===0){i=w.day?"☀️":"🌙";t="Clear sky"}
+  else if(c<=2){i=w.day?"🌤️":"☁️";t="Partly cloudy"}
+  else if(c===3){i="☁️";t="Overcast"}
+  else if(c===45||c===48){i="🌫️";t="Foggy"}
+  else if(c>=51&&c<=57){i="🌦️";t="Drizzle"}
+  else if((c>=61&&c<=67)||(c>=80&&c<=82)){i="🌧️";t="Rain"}
+  else if(c>=95){i="⛈️";t="Thunderstorm"}
+  else{i="⛅";t="Mixed weather"}
   return[i,t];
 }
-function wxHint(t){return t<=12?"bohat thand, garm kapre pehno 🧥":t<=18?"thand hai, jacket le lo 🧥":t<=27?"mausam khushgawar 😊":t<=35?"garmi hai, paani saath rakho 💧":"shadeed garmi, dhoop se bacho ☀️"}
+function wxHint(t){return t<=12?"very cold, wear warm clothes 🧥":t<=18?"it's chilly, take a jacket 🧥":t<=27?"pleasant weather 😊":t<=35?"it's hot, carry water 💧":"very hot, avoid the sun ☀️"}
 function isRain(w){return(w.code>=51&&w.code<=67)||(w.code>=80&&w.code<=82)||(w.code>=95&&w.code<=99)||w.pr>0.1}
 function setRain(on){
   document.body.classList.toggle("is-rain",on);
@@ -1009,15 +990,15 @@ function drawWx(){
   if(!WX||Date.now()-WX.ts>6*3600*1000){setRain(false);return}
   var rain=isRain(WX),inf=wxInfo(WX),card=el("div","wx"+(rain?" rain":""));
   card.appendChild(el("span","wi",rain?"🌧️":inf[0]));
-  var m=el("div");m.appendChild(el("b",null,(rain?"Baarish ho rahi hai · ":"Multan · ")+WX.t+"°C"));
-  m.appendChild(el("small",null,rain?"☔ Chhatri le lo, raaste mein phisalan ho sakti hai":inf[1]+", "+wxHint(WX.t)));
-  m.appendChild(el("small",null,"Baarish ka imkan: "+WX.pp+"%"+(!rain&&WX.pp>=50?" · ☔ chhatri saath rakho":"")));
+  var m=el("div");m.appendChild(el("b",null,(rain?"Raining now · ":"Multan · ")+WX.t+"°C"));
+  m.appendChild(el("small",null,rain?"☔ Take an umbrella, roads may be slippery":inf[1]+", "+wxHint(WX.t)));
+  m.appendChild(el("small",null,"Chance of rain: "+WX.pp+"%"+(!rain&&WX.pp>=50?" · ☔ take an umbrella":"")));
   card.appendChild(m);
   var hi=el("span","hi");hi.appendChild(document.createTextNode("H "+WX.hi+"°"));hi.appendChild(document.createElement("br"));hi.appendChild(document.createTextNode("L "+WX.lo+"°"));
   card.appendChild(hi);box.appendChild(card);
   if(WX.h&&WX.h.length>21){
     var row=el("div","wx2");
-    [["Abhi",WX.t],["Dopahar",Math.round(WX.h[13])],["Shaam",Math.round(WX.h[17])],["Raat",Math.round(WX.h[21])]].forEach(function(p){var s=document.createElement("span");s.appendChild(document.createTextNode(p[0]));s.appendChild(el("b",null,p[1]+"°"));row.appendChild(s)});
+    [["Now",WX.t],["Afternoon",Math.round(WX.h[13])],["Evening",Math.round(WX.h[17])],["Night",Math.round(WX.h[21])]].forEach(function(p){var s=document.createElement("span");s.appendChild(document.createTextNode(p[0]));s.appendChild(el("b",null,p[1]+"°"));row.appendChild(s)});
     box.appendChild(row);
   }
   setRain(rain);
@@ -1031,10 +1012,10 @@ function loadWeather(){
 }
 /* ----- teachers + suggestions ----- */
 var TEACHERS=[["Miss Faseeha Munir","0306 9710581"],["Miss Anusha Nazir","0326 6815335"],["Sir Muhammad Umar Khan","0312 6347240"],["Dr. Muhammad Abdullah","0301 7403344"],["Miss Aqsa Altaf","0320 9724665"]];
-var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSe67NstewGV5Uxj4zyqV0qPsTMfeaPu_1xP3WUS3CBzOD7AHw/formResponse";   /* Suggestion Google Form ka formResponse link yahan lagayen */
-var FORM_FIELDS={suggestion:"entry.2144335189",name:"entry.825188818",type:"entry.113049672"};   /* form ke sawalon ki entry.XXXX ID */
+var FORM_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSe67NstewGV5Uxj4zyqV0qPsTMfeaPu_1xP3WUS3CBzOD7AHw/formResponse";   /* formResponse link of the Suggestion Google Form */
+var FORM_FIELDS={suggestion:"entry.2144335189",name:"entry.825188818",type:"entry.113049672"};   /* entry.XXXX IDs of the form questions */
 function buildTeachers(){
-  var box=document.getElementById("secTH"),card=el("div","cd"),h=el("h4",null,"👩‍🏫 Teachers ");h.appendChild(el("span","sm","· number par tap karo, call lag jayegi"));
+  var box=document.getElementById("secTH"),card=el("div","cd"),h=el("h4",null,"👩‍🏫 Teachers ");h.appendChild(el("span","sm","· tap a number to call"));
   card.appendChild(h);
   var cols=["#fcd34d","#a5b4fc","#86efac","#f9a8d4","#7dd3fc"];
   TEACHERS.forEach(function(t,i){
@@ -1049,26 +1030,26 @@ function buildTeachers(){
 function buildSuggest(){
   var box=document.getElementById("secSG"),card=el("div","cd sgf");
   card.appendChild(el("h4",null,"💡 Suggestion Box"));
-  card.appendChild(el("div","sm","Is website ya class ke liye koi idea ya shikayat likho. Seedha CR tak pohnchti hai."));
-  var ta=document.createElement("textarea");ta.maxLength=1000;ta.placeholder="Apni suggestion yahan likho…";ta.setAttribute("aria-label","Suggestion");
-  var nm=document.createElement("input");nm.type="text";nm.maxLength=40;nm.placeholder="Aapka naam (zaroori nahi)";nm.setAttribute("aria-label","Naam");
-  var sel=document.createElement("select");sel.setAttribute("aria-label","Kis baare mein");["Website","Timetable","Class ya teacher","Notice","Kuch aur"].forEach(function(o){var op=document.createElement("option");op.value=op.textContent=o;sel.appendChild(op)});sel.value="Kuch aur";
+  card.appendChild(el("div","sm","Share an idea or complaint about this website or the class. It goes straight to the CR."));
+  var ta=document.createElement("textarea");ta.maxLength=1000;ta.placeholder="Write your suggestion here…";ta.setAttribute("aria-label","Suggestion");
+  var nm=document.createElement("input");nm.type="text";nm.maxLength=40;nm.placeholder="Your name (optional)";nm.setAttribute("aria-label","Name");
+  var sel=document.createElement("select");sel.setAttribute("aria-label","Topic");["Website","Timetable","Class or teacher","Notice","Something else"].forEach(function(o){var op=document.createElement("option");op.value=op.textContent=o;sel.appendChild(op)});sel.value="Something else";
   var hp=document.createElement("input");hp.type="text";hp.className="hp";hp.tabIndex=-1;hp.setAttribute("autocomplete","off");hp.setAttribute("aria-hidden","true");
-  var btn=el("button",null,"📨 Bhejo");btn.type="button";
+  var btn=el("button",null,"📨 Send");btn.type="button";
   var msg=el("div","msg in");msg.hidden=true;
   function say(c,t){msg.className="msg "+c;msg.textContent=t;msg.hidden=false}
-  if(!FORM_ACTION){btn.disabled=true;say("in","Suggestion box abhi set ho raha hai, jald khulega 🙏")}
+  if(!FORM_ACTION){btn.disabled=true;say("in","The suggestion box is being set up. Coming soon 🙏")}
   btn.onclick=function(){
     var t=ta.value.trim();
     if(hp.value)return;
-    if(t.length<5){say("er","Thori si tafseel likho (kam az kam 5 harf).");return}
+    if(t.length<5){say("er","Please add a little more detail (at least 5 characters).");return}
     var last=+lsGet("usp-sg-last")||0;
-    if(Date.now()-last<60000){say("er","Thora ruko, ek minute baad dobara bhej sakte ho.");return}
+    if(Date.now()-last<60000){say("er","Please wait a minute before sending another one.");return}
     btn.disabled=true;
-    var body=new URLSearchParams();body.append(FORM_FIELDS.suggestion,t);body.append(FORM_FIELDS.name,nm.value.trim()||"Anonymous");body.append(FORM_FIELDS.type,sel.value);
+    var code=newCode(),body=new URLSearchParams();body.append(FORM_FIELDS.suggestion,"["+code+"] "+t);body.append(FORM_FIELDS.name,nm.value.trim()||"Anonymous");body.append(FORM_FIELDS.type,sel.value);
     fetch(FORM_ACTION,{method:"POST",mode:"no-cors",body:body}).then(function(){
-      lsSet("usp-sg-last",String(Date.now()));ta.value="";say("ok","✅ Shukriya! Aapki suggestion CR tak pohnch gayi.");btn.disabled=false;
-    }).catch(function(){say("er","Bhej nahi saka. Internet check karke dobara koshish karo.");btn.disabled=false});
+      lsSet("usp-sg-last",String(Date.now()));var L=mySg();L.push({c:code,t:t.length>80?t.slice(0,79)+"…":t,d:todayISO()});lsSet("usp-mysg",JSON.stringify(L.slice(-30)));ta.value="";say("ok","✅ Thank you! Your suggestion was sent. Your code is "+code+". Check its reply in My suggestions above.");btn.disabled=false;drawReplies();
+    }).catch(function(){say("er","Couldn't send. Check your internet and try again.");btn.disabled=false});
   };
   [ta,sel,nm,hp,btn,msg].forEach(function(x){card.appendChild(x)});
   box.appendChild(card);
@@ -1079,6 +1060,7 @@ function showSec(s){
   [].slice.call(document.querySelectorAll("#seg button")).forEach(function(b){b.classList.toggle("on",b.dataset.s===s);b.setAttribute("aria-pressed",b.dataset.s===s?"true":"false")});
   document.getElementById("dock").hidden=s!=="tt";
   if(s==="nt"){drawPush();drawFeed()}else drawFeed();
+  drawReplies();
   window.scrollTo(0,0);
 }
 [].slice.call(document.querySelectorAll("#seg button")).forEach(function(b){b.onclick=function(){showSec(b.dataset.s)}});
@@ -1092,12 +1074,12 @@ function showNet(cls,main,sub,autoHide){
   clearTimeout(netT);if(autoHide)netT=setTimeout(function(){b.hidden=true},autoHide);
 }
 function lastUpd(){var t=+lsGet("usp-last");return t?new Date(t).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}):""}
-function goOffline(){showNet("off","Offline ho — pichla saved timetable dikh raha hai"+(lastUpd()?" · aakhri update: "+lastUpd():""),"Internet aate hi khud update ho jayega")}
+function goOffline(){showNet("off","You're offline — showing the last saved timetable"+(lastUpd()?" · last updated: "+lastUpd():""),"It will update automatically when you're back online")}
 function refreshAll(){
   LASTFETCH=Date.now();
-  return Promise.all([loadNotices(),loadChanges(),loadWeather()].map(function(p){return p&&p.catch?p.catch(function(){}):p}));
+  return Promise.all([loadNotices(),loadChanges(),loadWeather(),loadReplies()].map(function(p){return p&&p.catch?p.catch(function(){}):p}));
 }
-function goOnline(){showNet("on","Internet wapas aa gaya — update ho raha hai…","");refreshAll().then(function(){showNet("on","Sab kuch update ho gaya ✨","",3000)})}
+function goOnline(){showNet("on","Back online — updating…","");refreshAll().then(function(){showNet("on","Everything is up to date ✨","",3000)})}
 window.addEventListener("offline",goOffline);
 window.addEventListener("online",goOnline);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-LASTFETCH>120000)refreshAll()});
@@ -1127,18 +1109,18 @@ function drawPush(){
   var box=document.getElementById("push");if(!box)return;box.innerHTML="";
   var card=el("div","cd");card.appendChild(el("h4",null,"🔔 Push notification"));
   function info(t){card.appendChild(el("div","pinfo",t));box.appendChild(card)}
-  if(isIOS()&&!isStandalone()){info("iPhone par notification ke liye pehle website ko Home Screen par add karo (Safari mein Share ⬆️ → Add to Home Screen). Phir yahan switch milega.");return}
-  if(!PUSH){info(PUSH_FAILED?"Notification ka system load nahi hua. Internet check karke page dobara kholein.":"Notification ka system tayyar ho raha hai… (internet chahiye)");return}
+  if(isIOS()&&!isStandalone()){info("On iPhone, notifications work once this website is added to your Home Screen (Safari: Share ⬆️ → Add to Home Screen). The switch will appear here after that.");return}
+  if(!PUSH){info(PUSH_FAILED?"The notification system could not load. Check your internet and reopen the page.":"The notification system is getting ready… (internet needed)");return}
   var sup=true;try{sup=PUSH.Notifications.isPushSupported()}catch(e){}
-  if(!sup){info("Is browser mein notification support nahi hai. Android par Chrome istemal karein.");return}
+  if(!sup){info("This browser doesn't support notifications. On Android, please use Chrome.");return}
   var on=false,denied=false;
   try{on=!!PUSH.User.PushSubscription.optedIn}catch(e){}
   try{denied=window.Notification&&Notification.permission==="denied"}catch(e){}
-  if(denied){info("Notification block hain. Browser ki site settings mein jakar Notifications ko Allow kar dein, phir yahan wapas aayein.");return}
+  if(denied){info("Notifications are blocked. Open your browser's site settings, allow Notifications, then come back here.");return}
   var row=el("div","swrow"),tx=el("div","tx");
-  tx.appendChild(el("b",null,on?"Notification chalu hain ✅":"Notification band hain"));
-  tx.appendChild(el("small",null,"Naya notice, deadline ya class ki tabdeeli par phone par khabar aayegi, chahe website band ho."));
-  var sw=el("button","swt");sw.type="button";sw.setAttribute("role","switch");sw.setAttribute("aria-checked",on?"true":"false");sw.setAttribute("aria-label","Notification on ya off");
+  tx.appendChild(el("b",null,on?"Notifications are on ✅":"Notifications are off"));
+  tx.appendChild(el("small",null,"You'll get a phone alert for new notices, deadlines and class changes, even when the website is closed."));
+  var sw=el("button","swt");sw.type="button";sw.setAttribute("role","switch");sw.setAttribute("aria-checked",on?"true":"false");sw.setAttribute("aria-label","Notifications on or off");
   sw.onclick=function(){
     sw.disabled=true;
     if(on){try{PUSH.User.PushSubscription.optOut()}catch(e){}setTimeout(drawPush,400)}
@@ -1148,13 +1130,13 @@ function drawPush(){
 }
 function seenList(){try{return JSON.parse(lsGet("usp-seen")||"[]")}catch(e){return[]}}
 function chText(c){
-  var s=c.subject;
-  return c.k==="c"?"❌ "+s+" — cancel"+(c.detail?" ("+c.detail+")":""):c.k==="r"?"📍 "+s+" — ab Room "+c.detail+" mein":c.k==="t"?"🕒 "+s+" — naya waqt "+c.detail:"📝 "+(s?s+": ":"")+c.detail;
+  var s=c.subject,tm=c.time?" · 🕒 "+c.time:"";
+  return (c.k==="c"?"❌ "+s+" — cancelled"+(c.detail?" ("+c.detail+")":""):c.k==="r"?"📍 "+s+" — now in Room "+c.detail:c.k==="t"?"🕒 "+s+" — new time "+c.detail:"📝 "+(s?s+": ":"")+c.detail)+tm;
 }
 function feedItems(){
   var t=todayISO(),items=[],lim=isoAddDays(t,-1);
   (NOTICES||[]).forEach(function(n){items.push({k:"n",id:"n|"+n.date+"|"+n.text.slice(0,60),date:n.date,title:n.text,tag:n.tag,n:n})});
-  CHANGES.forEach(function(c){if(c.date>=lim)items.push({k:"c",id:"c|"+c.date+"|"+c.subject+"|"+c.k+"|"+c.detail,date:c.date,title:chText(c),tag:"TABDEELI"})});
+  CHANGES.forEach(function(c){if(c.date>=lim)items.push({k:"c",id:"c|"+c.date+"|"+c.subject+"|"+c.k+"|"+c.detail,date:c.date,title:chText(c),tag:"CHANGE"})});
   items.sort(function(a,b){var x=a.date||"0000",y=b.date||"0000";return x<y?1:x>y?-1:0});
   return items;
 }
@@ -1164,9 +1146,9 @@ function drawFeed(){
   var items=feedItems(),seen=seenList(),first=lsGet("usp-seen")==="",t=todayISO(),now=karachi();
   if(first&&(NOTICES||CHANGES.length)){lsSet("usp-seen",JSON.stringify(items.map(function(i){return i.id})));seen=seenList()}
   var unseen=items.filter(function(i){return seen.indexOf(i.id)<0});
-  var card=el("div","cd");card.appendChild(el("h4",null,"📨 Taaza khabrein"));
-  if(!NOTICES&&!CHANGES.length){card.appendChild(el("div","pinfo",NOTICES_FAILED?"Khabrein abhi load nahi huin.":"Khabrein load ho rahi hain…"))}
-  else if(!items.length){card.appendChild(el("div","pinfo","Abhi koi khabar nahi 🎉"))}
+  var card=el("div","cd");card.appendChild(el("h4",null,"📨 Latest updates"));
+  if(!NOTICES&&!CHANGES.length){card.appendChild(el("div","pinfo",NOTICES_FAILED?"Couldn't load updates right now.":"Loading updates…"))}
+  else if(!items.length){card.appendChild(el("div","pinfo","No updates yet 🎉"))}
   else{
     var LIM=12,list=FEED_ALL?items:items.slice(0,LIM);
     list.forEach(function(i){
@@ -1174,13 +1156,13 @@ function drawFeed(){
       if(i.k==="n"&&i.n.end&&remaining(i.n,now)<=0)old=true;
       var row=el("div","fd "+i.k+(old?" old":"")),ic=el("div","ic",i.k==="c"?"⚠️":"📢");row.appendChild(ic);
       var bd=el("div","bd",i.title),mt=el("div","mt");
-      if(isNew)mt.appendChild(el("span","new","NAYA"));
+      if(isNew)mt.appendChild(el("span","new","NEW"));
       if(i.tag){var tg=i.tag.toLowerCase(),col=tg.indexOf("urgent")>-1||i.k==="c"?"#fca5a5":(tg.indexOf("yaad")>-1||tg.indexOf("remind")>-1)?"#fde68a":"#7dd3fc";var p=el("span","tgp",i.tag.toUpperCase());p.style.background=col;mt.appendChild(p)}
-      if(i.date)mt.appendChild(el("span",null,"📌 "+(i.date===t?"Aaj":i.date===isoAddDays(t,-1)?"Kal":showDate(i.date))));
-      if(i.k==="n"&&i.n.end)mt.appendChild(el("span",null,old?"⏰ waqt khatam":"⏰ "+dateLabel(i.n.end,t)+(i.n.endMin>=0?", "+fmtMin(i.n.endMin):"")));
+      if(i.date)mt.appendChild(el("span",null,"📌 "+(i.date===t?"Today":i.date===isoAddDays(t,-1)?"Yesterday":showDate(i.date))));
+      if(i.k==="n"&&i.n.end)mt.appendChild(el("span",null,old?"⏰ expired":"⏰ "+dateLabel(i.n.end,t)+(i.n.endMin>=0?", "+fmtMin(i.n.endMin):"")));
       bd.appendChild(mt);row.appendChild(bd);card.appendChild(row);
     });
-    if(items.length>LIM){var b=el("button","nb-t",FEED_ALL?"Kam dikhao ▴":"Purani khabrein dikhao ▾");b.type="button";b.onclick=function(){FEED_ALL=!FEED_ALL;drawFeed()};card.appendChild(b)}
+    if(items.length>LIM){var b=el("button","nb-t",FEED_ALL?"Show less ▴":"Show older updates ▾");b.type="button";b.onclick=function(){FEED_ALL=!FEED_ALL;drawFeed()};card.appendChild(b)}
   }
   box.appendChild(card);
   if(CURSEC==="nt"&&unseen.length){var all=seen.slice();items.forEach(function(i){if(all.indexOf(i.id)<0)all.push(i.id)});lsSet("usp-seen",JSON.stringify(all.slice(-300)));unseen=[]}
@@ -1198,10 +1180,10 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
 function showUpdate(){
   if(document.getElementById("updt"))return;
   var t=el("div","updt");t.id="updt";t.setAttribute("role","status");
-  var d=el("div");d.appendChild(el("b",null,"Naya version mil gaya"));var s=el("small",null,"");d.appendChild(s);
+  var d=el("div");d.appendChild(el("b",null,"New version available"));var s=el("small",null,"");d.appendChild(s);
   var n=el("span","cnt","5");
   t.appendChild(el("span",null,"✨"));t.appendChild(d);t.appendChild(n);document.body.appendChild(t);
-  var c=5;(function tick(){s.textContent=c+" second mein khud update ho raha hai…";n.textContent=String(c);if(c<=0){location.reload();return}c--;setTimeout(tick,1000)})();
+  var c=5;(function tick(){s.textContent="Updating automatically in "+c+"s…";n.textContent=String(c);if(c<=0){location.reload();return}c--;setTimeout(tick,1000)})();
 }
 function checkVersion(){
   if(!APP_VER||navigator.onLine===false)return;
@@ -1226,17 +1208,83 @@ function drawInstall(){
   c.appendChild(img);
   var d=el("div");
   if(DEFERRED){
-    d.appendChild(el("b",null,"📲 App ki tarah install karo"));d.appendChild(el("small",null,"Home screen par icon, fullscreen khule, aur offline mein bhi purana timetable dikhaye."));
+    d.appendChild(el("b",null,"📲 Install as an app"));d.appendChild(el("small",null,"Home-screen icon, full-screen view, and your saved timetable even when offline."));
     c.appendChild(d);var b=el("button","go","Install");b.type="button";b.onclick=function(){try{DEFERRED.prompt();DEFERRED.userChoice.then(function(){DEFERRED=null;drawInstall()})}catch(e){}};c.appendChild(b);
   }else{
-    d.appendChild(el("b",null,"📲 iPhone par app ki tarah lagao"));
-    d.appendChild(el("small",null,"Safari mein neeche Share ⬆️ dabao → “Add to Home Screen” → Add. Notification bhi isi ke baad chalenge."));
+    d.appendChild(el("b",null,"📲 Add to your iPhone as an app"));
+    d.appendChild(el("small",null,"In Safari tap Share ⬆️ → “Add to Home Screen” → Add. Notifications work after this."));
     c.appendChild(d);
   }
-  var x=el("button","x","✕");x.type="button";x.setAttribute("aria-label","Baad mein");x.onclick=function(){lsSet("usp-ins-x",String(Date.now()));drawInstall()};c.appendChild(x);
+  var x=el("button","x","✕");x.type="button";x.setAttribute("aria-label","Later");x.onclick=function(){lsSet("usp-ins-x",String(Date.now()));drawInstall()};c.appendChild(x);
   box.appendChild(c);
 }
 drawInstall();
+/* ===== Suggestion replies (CR answers) ===== */
+var REPLIES_URL="";   /* Published CSV link of the "Replies" tab (leave empty until you create the tab) */
+var REPLIES=[];
+try{var _rc=JSON.parse(lsGet("usp-replies")||"null");if(_rc&&_rc.length!==undefined)REPLIES=_rc}catch(e){}
+function normCode(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function newCode(){var a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<4;i++)s+=a.charAt(Math.floor(Math.random()*a.length));return "#"+s}
+function skind(s){s=String(s||"").toLowerCase().trim();return /not possible|declin|reject|cannot|can't|^no$/.test(s)?"no":/progress|working|wip|ongoing/.test(s)?"wip":/done|complete|resolved|fixed|finish/.test(s)?"done":/approv|accept|agreed|^ok$|^yes$/.test(s)?"ok":"noted"}
+var SLAB={ok:"✅ APPROVED",wip:"🛠️ IN PROGRESS",done:"🎉 DONE",no:"✖ NOT POSSIBLE",noted:"👍 NOTED",wait:"⏳ WAITING FOR REPLY"};
+function parseReplies(text){
+  var rows=parseCSV(text);if(!rows.length)return[];
+  var hd=rows[0].map(function(x){return x.trim().toLowerCase()});
+  function find(f){for(var i=0;i<hd.length;i++)if(f(hd[i]))return i;return -1}
+  var iC=find(function(h){return h.indexOf("code")>-1}),iS=find(function(h){return h.indexOf("suggestion")>-1||h==="title"}),iT=find(function(h){return h.indexOf("status")>-1}),
+      iR=find(function(h){return h.indexOf("reply")>-1||h.indexOf("response")>-1}),iD=find(function(h){return h==="date"||h.indexOf("tareekh")>-1}),
+      iP=find(function(h){return h.indexOf("show")>-1||h.indexOf("public")>-1||h.indexOf("visible")>-1});
+  var out=[];
+  rows.slice(1).forEach(function(r){
+    var code=normCode(iC>-1?r[iC]:""),text=iS>-1?(r[iS]||"").trim():"";
+    if(!code&&!text)return;
+    var pv=iP>-1?(r[iP]||"").trim().toLowerCase():"yes";
+    out.push({code:code,text:text,st:skind(iT>-1?r[iT]:""),reply:iR>-1?(r[iR]||"").trim():"",date:normDate(iD>-1?r[iD]:""),pub:!/^(no|false|0|hide|private|n)$/.test(pv)});
+  });
+  return out;
+}
+function loadReplies(){
+  if(!REPLIES_URL)return Promise.resolve();
+  return fetch(REPLIES_URL+(REPLIES_URL.indexOf("?")>-1?"&":"?")+"_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    REPLIES=parseReplies(t);lsSet("usp-replies",JSON.stringify(REPLIES));extras();
+  }).catch(function(){});
+}
+function mySg(){try{return JSON.parse(lsGet("usp-mysg")||"[]")}catch(e){return[]}}
+function repFor(code){var k=normCode(code);for(var i=0;i<REPLIES.length;i++)if(REPLIES[i].code===k&&k)return REPLIES[i];return null}
+function rseen(){try{return JSON.parse(lsGet("usp-rseen")||"{}")}catch(e){return{}}}
+function sgItem(code,title,r,isNew){
+  var row=el("div","me");row.appendChild(el("span","cd0",code));
+  var d=el("div");d.appendChild(el("b",null,title));
+  var k=r?r.st:"wait";d.appendChild(el("span","st s-"+k,SLAB[k]));
+  if(isNew)d.appendChild(el("span","new","NEW REPLY"));
+  if(r&&r.reply){var b=el("div","rp");b.appendChild(el("small",null,"CR reply"+(r.date?" · "+showDate(r.date):"")));b.appendChild(document.createTextNode(r.reply));d.appendChild(b)}
+  row.appendChild(d);return row;
+}
+function drawReplies(){
+  var my=document.getElementById("mysg"),bd=document.getElementById("repboard");if(!my||!bd||!REPLIES||!SLAB)return;
+  my.innerHTML="";bd.innerHTML="";
+  var mine=mySg(),seen=rseen(),unseen=0,changed=false;
+  if(mine.length){
+    var card=el("div","cd"),h=el("h4",null,"📬 My suggestions ");h.appendChild(el("span","sm","· saved on this phone"));card.appendChild(h);
+    mine.slice().reverse().forEach(function(m){
+      var r=repFor(m.c),isNew=false,k=normCode(m.c);
+      if(r&&r.reply){var sig=r.st+"|"+r.reply;if(seen[k]!==sig){unseen++;if(CURSEC==="sg"){isNew=true;seen[k]=sig;changed=true}}}
+      card.appendChild(sgItem(m.c,m.t,r,isNew));
+    });
+    my.appendChild(card);
+  }
+  var pub=REPLIES.filter(function(r){return r.pub&&(r.reply||r.text)});
+  pub.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+  if(pub.length){
+    var c2=el("div","cd"),h2=el("h4",null,"💬 Replies from CR ");h2.appendChild(el("span","sm","· visible to everyone"));c2.appendChild(h2);
+    pub.slice(0,8).forEach(function(r){c2.appendChild(sgItem(r.code?"#"+r.code:"•",r.text||"Suggestion",r,false))});
+    bd.appendChild(c2);
+  }
+  if(changed)lsSet("usp-rseen",JSON.stringify(seen));
+  var bg=document.getElementById("sgBadge");if(bg){var n=CURSEC==="sg"?0:unseen;bg.textContent=n>9?"9+":String(n);bg.hidden=n===0}
+}
+loadReplies();
+(function(){var s=document.getElementById("splash");if(!s)return;var done=false;function hide(){if(done)return;done=true;s.classList.add("hide");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},650)}s.addEventListener("click",hide);setTimeout(hide,2200)})();
 
 var _render=render;
 render=function(animate){_render(animate);extras()};
