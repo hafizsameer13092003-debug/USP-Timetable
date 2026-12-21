@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BSCS 5th R – Time Table</title>
-<meta name="app-version" content="2026-12-21-a">
+<meta name="app-version" content="2026-12-22-a">
 <meta name="theme-color" content="#0b1f4d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -652,6 +652,93 @@ html[data-skin="mint"] .slot.flipped{background:radial-gradient(120% 95% at 100%
 .exam.hcal{background:linear-gradient(135deg,rgba(52,211,153,.24),rgba(250,204,21,.18)),var(--glass);border-color:rgba(110,231,183,.55)}
 html[data-skin="paper"] .exam.hcal,html[data-skin="mint"] .exam.hcal{background:linear-gradient(135deg,rgba(187,247,208,.95),rgba(254,243,199,.92))}
 html[data-skin="doomsday"] .exam.hcal{background:linear-gradient(135deg,rgba(52,211,153,.2),rgba(250,204,21,.12)),var(--glass)}
+
+/* ===== v9: smoother, 3D, modern motion (transform/opacity only: no layout or paint jank) ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--smooth:cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:perspective(900px) translateY(22px) rotateX(12deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:perspective(900px) translateX(-30px) rotateY(14deg) scale(.94)}to{opacity:1;transform:none}}
+.hello,h1,.sub,.tabs,.banner,.room,.credit,.quote,.themes,.buddy,.tom,.cele,.nb,.exam,.hero,.chg,.cd,.pushc,.insc{animation-duration:.5s;animation-delay:0s;animation-timing-function:var(--smooth)}
+.slot.pop,.slot.now.pop{animation:pop .5s calc(var(--i)*.05s) both var(--spring)}
+.slot.now{animation:none}
+.slot.now::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 24px 2px rgba(var(--glow-rgb,255,210,74),.5);animation:glowBreath 2.4s ease-in-out infinite}
+@keyframes glowBreath{0%,100%{opacity:.2}50%{opacity:1}}
+.slot::after{animation-name:sweepT}
+@keyframes sweepT{0%{transform:skewX(-18deg) translateX(0)}30%,100%{transform:skewX(-18deg) translateX(430%)}}
+.hero .eq i{height:34px;transform-origin:50% 100%;animation-name:eqT}
+@keyframes eqT{0%,100%{transform:scaleY(.24)}50%{transform:scaleY(1)}}
+h1 span{animation:shine 4.5s ease-in-out 3}
+@keyframes wave{0%,100%{transform:perspective(320px) rotateY(-16deg) rotateZ(-4deg)}50%{transform:perspective(320px) rotateY(16deg) rotateZ(5deg) translateY(-5px)}}
+.panda{animation-duration:3.2s}
+@keyframes bob{0%,100%{transform:perspective(400px) translateY(0) rotateY(0)}50%{transform:perspective(400px) translateY(-6px) rotateY(22deg)}}
+@keyframes spl{from{opacity:0;transform:perspective(700px) rotateY(-75deg) scale(.6)}to{opacity:1;transform:none}}
+#splash img{animation-duration:1.1s;animation-timing-function:var(--spring)}
+.secin{animation:secIn .45s var(--smooth) both}
+@keyframes secIn{from{opacity:0;transform:translateX(var(--dx,24px))}to{opacity:1;transform:none}}
+#secDB>:nth-child(2){animation-delay:0.08s}
+#secDB>:nth-child(3){animation-delay:0.12s}
+#secDB>:nth-child(4){animation-delay:0.16s}
+#secDB>:nth-child(5){animation-delay:0.20s}
+#secDB>:nth-child(6){animation-delay:0.24s}
+#secDB>:nth-child(7){animation-delay:0.28s}
+#secDB>:nth-child(8){animation-delay:0.32s}
+#secDB>:nth-child(9){animation-delay:0.36s}
+#secTT>:nth-child(2){animation-delay:0.08s}
+#secTT>:nth-child(3){animation-delay:0.12s}
+#secTT>:nth-child(4){animation-delay:0.16s}
+#secTT>:nth-child(5){animation-delay:0.20s}
+#secTT>:nth-child(6){animation-delay:0.24s}
+#secTT>:nth-child(7){animation-delay:0.28s}
+#secTT>:nth-child(8){animation-delay:0.32s}
+#secTT>:nth-child(9){animation-delay:0.36s}
+#secTH>:nth-child(2){animation-delay:0.08s}
+#secTH>:nth-child(3){animation-delay:0.12s}
+#secTH>:nth-child(4){animation-delay:0.16s}
+#secTH>:nth-child(5){animation-delay:0.20s}
+#secTH>:nth-child(6){animation-delay:0.24s}
+#secTH>:nth-child(7){animation-delay:0.28s}
+#secTH>:nth-child(8){animation-delay:0.32s}
+#secTH>:nth-child(9){animation-delay:0.36s}
+#secNT>:nth-child(2){animation-delay:0.08s}
+#secNT>:nth-child(3){animation-delay:0.12s}
+#secNT>:nth-child(4){animation-delay:0.16s}
+#secNT>:nth-child(5){animation-delay:0.20s}
+#secNT>:nth-child(6){animation-delay:0.24s}
+#secNT>:nth-child(7){animation-delay:0.28s}
+#secNT>:nth-child(8){animation-delay:0.32s}
+#secNT>:nth-child(9){animation-delay:0.36s}
+#secTM>:nth-child(2){animation-delay:0.08s}
+#secTM>:nth-child(3){animation-delay:0.12s}
+#secTM>:nth-child(4){animation-delay:0.16s}
+#secTM>:nth-child(5){animation-delay:0.20s}
+#secTM>:nth-child(6){animation-delay:0.24s}
+#secTM>:nth-child(7){animation-delay:0.28s}
+#secTM>:nth-child(8){animation-delay:0.32s}
+#secTM>:nth-child(9){animation-delay:0.36s}
+#secPT>:nth-child(2){animation-delay:0.08s}
+#secPT>:nth-child(3){animation-delay:0.12s}
+#secPT>:nth-child(4){animation-delay:0.16s}
+#secPT>:nth-child(5){animation-delay:0.20s}
+#secPT>:nth-child(6){animation-delay:0.24s}
+#secPT>:nth-child(7){animation-delay:0.28s}
+#secPT>:nth-child(8){animation-delay:0.32s}
+#secPT>:nth-child(9){animation-delay:0.36s}
+#secSG>:nth-child(2){animation-delay:0.08s}
+#secSG>:nth-child(3){animation-delay:0.12s}
+#secSG>:nth-child(4){animation-delay:0.16s}
+#secSG>:nth-child(5){animation-delay:0.20s}
+#secSG>:nth-child(6){animation-delay:0.24s}
+#secSG>:nth-child(7){animation-delay:0.28s}
+#secSG>:nth-child(8){animation-delay:0.32s}
+#secSG>:nth-child(9){animation-delay:0.36s}
+
+.slot{transition:scale .22s var(--spring)}
+.slot:active:not(.fl-out):not(.fl-in){scale:.975}
+.seg button,.tabs button{transition:scale .22s var(--spring),background .25s,color .2s,box-shadow .25s}
+.seg button:active,.tabs button:active{scale:.92}
+.seg button.on i{animation:iconPop .55s var(--spring)}
+@keyframes iconPop{from{transform:scale(.4) rotate(-20deg)}to{transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:var(--smooth)}
+@media (prefers-reduced-motion:reduce){.secin{animation:none}.slot::after,.slot.now::before,.seg button.on i{animation:none}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
@@ -987,7 +1074,14 @@ function sync(o,n){
   for(var i=0;i<o.childNodes.length;i++)if(!sync(o.childNodes[i],n.childNodes[i]))return false;
   return true;
 }
-function putCard(box,wrap){var old=box.firstElementChild;if(old&&sync(old,wrap))return;box.innerHTML="";box.appendChild(wrap)}
+function countUp(root){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  [].slice.call(root.querySelectorAll(".ex-b b")).forEach(function(b){
+    var to=parseInt(b.textContent,10);if(isNaN(to)||to<2)return;var t0=performance.now();b.textContent="0";
+    (function f(t){var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);b.textContent=String(Math.round(to*e));if(p<1)requestAnimationFrame(f)})(t0);
+  });
+}
+function putCard(box,wrap){var old=box.firstElementChild;if(old&&sync(old,wrap))return;box.innerHTML="";box.appendChild(wrap);countUp(wrap)}
 function eLayer(kind,list){
   var L=el("div","elayer "+kind);L.setAttribute("aria-hidden","true");
   list.forEach(function(p){var x=el("span",null,p[0]);x.style.cssText="--x:"+p[1]+"%;--y:"+p[2]+"%;--d:"+p[3]+"s;--dl:-"+p[4]+"s;--fs:"+p[5]+"rem";L.appendChild(x)});
@@ -1444,9 +1538,12 @@ function buildSuggest(){
   box.appendChild(card);
 }
 function showSec(s){
-  var ids={db:"secDB",tt:"secTT",th:"secTH",nt:"secNT",tm:"secTM",pt:"secPT",sg:"secSG"};CURSEC=s;
+  var ids={db:"secDB",tt:"secTT",th:"secTH",nt:"secNT",tm:"secTM",pt:"secPT",sg:"secSG"},prevS=CURSEC;CURSEC=s;
   Object.keys(ids).forEach(function(k){document.getElementById(ids[k]).hidden=k!==s});
   [].slice.call(document.querySelectorAll("#seg button")).forEach(function(b){b.classList.toggle("on",b.dataset.s===s);b.setAttribute("aria-pressed",b.dataset.s===s?"true":"false")});
+  if(prevS!==s){var ord=["db","tt","th","nt","tm","pt","sg"],sec=document.getElementById(ids[s]);
+    sec.style.setProperty("--dx",((ord.indexOf(s)>ord.indexOf(prevS))?34:-34)+"px");sec.classList.remove("secin");void sec.offsetWidth;sec.classList.add("secin");
+    clearTimeout(sec._t);sec._t=setTimeout(function(){sec.classList.remove("secin")},520)}
   document.getElementById("dock").hidden=s!=="tt"&&s!=="db";
   if(s==="nt"){drawPush();drawFeed()}else drawFeed();
   drawReplies();
@@ -1687,7 +1784,10 @@ window.addEventListener("resize",function(){PLACE()});
     btns.forEach(function(b){b.classList.toggle("on",b.dataset.skin===n);b.setAttribute("aria-pressed",b.dataset.skin===n?"true":"false")});
     if(save){try{localStorage.setItem("usp-skin",n)}catch(e){}}
   }
-  btns.forEach(function(b){b.onclick=function(){setSkin(b.dataset.skin,true)}});
+  btns.forEach(function(b){b.onclick=function(){
+    var go=function(){setSkin(b.dataset.skin,true)},calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(document.startViewTransition&&!calm&&b.dataset.skin!==document.documentElement.getAttribute("data-skin")){try{document.startViewTransition(go)}catch(e){go()}}else go();
+  }});
   var saved="sunset";try{saved=localStorage.getItem("usp-skin")||"sunset"}catch(e){}
   if(["sunset","ocean","sakura","paper","mint","doomsday","jungle"].indexOf(saved)<0)saved="sunset";
   setSkin(saved,false);
@@ -1707,7 +1807,17 @@ var QUOTES=[
  "Progress, not perfection.",
  "Learn something new today; your future self will thank you.",
  "Hard work quietly writes success stories.",
- "Believe in yourself. You are closer than you think."
+ "Believe in yourself. You are closer than you think.",
+ "One focused hour today beats ten distracted hours tomorrow.",
+ "Start before you feel ready. Confidence follows action.",
+ "A little revision every day is better than a big panic the night before.",
+ "Mistakes are proof that you are trying, so keep going.",
+ "Be the student who asks questions, not the one who stays confused.",
+ "Consistency turns ordinary days into extraordinary results.",
+ "Your only competition is who you were yesterday.",
+ "Good grades are built in the quiet hours nobody sees.",
+ "Don't stop when you are tired. Stop when you are done.",
+ "Every page you study today is a worry you remove from exam day."
 ];
 var QGAPS=[60000,90000,120000]; // change time: 1 min, 1.5 min, 2 min (loops)
 (function(){

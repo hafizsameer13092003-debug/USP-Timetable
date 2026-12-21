@@ -6,6 +6,7 @@
  *   2) a new row appears in the "Changes" tab (cancelled class, room change, time change, notes)
  *   3) a class is about to start (REMIND_BEFORE_MIN minutes before)
  *   4) every morning: a summary of today's classes
+ *   (no class reminders or morning summaries are sent on the holidays listed in HOLIDAYS below)
  *   5) (optional) the CR replies to a suggestion in the "Replies" tab
  *
  * SETUP (one time):
@@ -48,6 +49,18 @@ var TIMETABLE = {
     ["09:00","11:00","Human Computer Interaction","Lab","Sir Umar"]
   ]
 };
+
+// Official holidays (dates are inclusive, format yyyy-MM-dd). On these days NO class reminder and NO morning summary is sent.
+// Edit the dates here if the university changes them (for example Eid, which depends on moon sighting).
+var HOLIDAYS = [
+  { name: "Winter Holidays", start: "2026-12-25", end: "2027-01-08" },   // the last class is Thursday 24 Dec (9-11 AM), so it is still reminded
+  { name: "Kashmir Day",     start: "2027-02-05", end: "2027-02-05" },
+  { name: "Eid ul Fitr",     start: "2027-03-10", end: "2027-03-12" }
+];
+function holidayOn_(iso) {
+  for (var i = 0; i < HOLIDAYS.length; i++) if (iso >= HOLIDAYS[i].start && iso <= HOLIDAYS[i].end) return HOLIDAYS[i];
+  return null;
+}
 
 var WD_ = {mon:1,monday:1,peer:1,pir:1,somwar:1,tue:2,tues:2,tuesday:2,mangal:2,wed:3,wednesday:3,budh:3,thu:4,thur:4,thurs:4,thursday:4,jumeraat:4,jumerat:4,fri:5,friday:5,jumma:5,juma:5,sat:6,saturday:6,hafta:6,sun:0,sunday:0,itwar:0,ittwar:0,itwaar:0};
 
@@ -276,7 +289,7 @@ function loadSent_() {
 function saveSent_(s) { PropertiesService.getScriptProperties().setProperty("SENT", JSON.stringify(s)); }
 function classReminders_() {
   var np = nowParts_(), list = TIMETABLE[np.day];
-  if (!list) return;
+  if (!list || holidayOn_(np.date)) return;
   var changes = changeRows_().filter(function (c) { return c.date === np.date; }), sent = loadSent_(), dirty = false;
   list.forEach(function (c, i) {
     var start = toMin_(c[0]), ch = changeFor_(changes, np.date, c), room = CFG.ROOM;
@@ -294,7 +307,7 @@ function classReminders_() {
 function morningSummary_() {
   if (!CFG.MORNING_SUMMARY_AT) return;
   var np = nowParts_(), list = TIMETABLE[np.day], at = toMin_(CFG.MORNING_SUMMARY_AT);
-  if (!list || np.min < at || np.min > at + 45) return;
+  if (!list || holidayOn_(np.date) || np.min < at || np.min > at + 45) return;
   var sent = loadSent_(), key = np.date + "|sum";
   if (sent[key]) return;
   var changes = changeRows_().filter(function (c) { return c.date === np.date; }), lines = [];
