@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="USP Admin"><title>USP Admin</title><link rel="manifest" href="admin.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>body{margin:0;min-height:100vh;background:linear-gradient(180deg,#c3d6de,#f2e4d8 45%) fixed;font-family:Manrope,Arial,sans-serif;color:#161616}main{max-width:480px;margin:auto;padding:22px 16px}.g{background:rgba(255,255,255,.82);border-radius:24px;padding:16px;margin-bottom:12px}label{display:block;font-weight:700;margin-top:10px}input,select,textarea{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:4px;border:1px solid #8a817a;border-radius:14px;padding:10px;font:inherit;background:#fff;color:#161616}button{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:28px;background:#1c1a19;color:#fff;font:800 15px Arial}.tabs{display:flex;gap:8px}.tabs button{margin:0 0 12px;background:#fff;color:#161616}.tabs button.on{background:#ff7a1a}[hidden]{display:none}
+header.top{position:relative;overflow:hidden;background:linear-gradient(135deg,#1c1a19,#3b2415);color:#fff;border-radius:34px 34px 14px 34px;padding:22px;margin-bottom:12px;animation:rise .6s both}header.top:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-35px;top:-40px;background:linear-gradient(#ffb470,#ff6f00);animation:float 5s ease-in-out infinite alternate}header h1{margin:4px 0;font-size:32px}header p{margin:0;color:#f1dfd0;font-size:13px}header small{color:#ffb470;font-weight:800}
+h2{margin:0 0 4px;font-size:20px}.g{box-shadow:0 10px 26px rgba(60,40,20,.12);border:1px solid #fff}form.g{animation:rise .45s both}.tabs{background:#fff;padding:6px;border-radius:30px;box-shadow:0 8px 20px rgba(60,40,20,.12);margin-bottom:12px}.tabs button{margin:0;min-height:60px;border-radius:24px;background:none;font-size:13px}.tabs button span{display:block;font-size:20px}.tabs button.on{background:linear-gradient(135deg,#ff9a45,#ff7a1a)}
+label{font-size:13px}input,select,textarea{background:#fdf4ec;border-color:#a8917f}textarea{min-height:90px}input:focus,select:focus,textarea:focus{outline:3px solid #ff7a1a;background:#fff}form button{background:linear-gradient(135deg,#1c1a19,#4a2a12)}button{transition:transform .15s}button:active{transform:scale(.96)}button:disabled{opacity:.5}#msg{text-align:center;font-weight:800}#msg:not(:empty){background:#1c1a19;color:#fff;border-radius:20px;padding:14px;animation:rise .3s both}
+.tabs{background:linear-gradient(#fff,#e6ddd5);border:1px solid #fff;box-shadow:0 7px 0 #b7aaa0,0 16px 26px rgba(60,40,20,.3),inset 0 2px 1px #fff;padding:8px}
+.tabs button{background:linear-gradient(#fff,#efe8e2);box-shadow:0 4px 0 #c4b8ae,0 6px 9px rgba(60,40,20,.18),inset 0 2px 1px #fff;margin:0 3px;transition:transform .12s,box-shadow .12s}
+.tabs button:active{transform:translateY(3px);box-shadow:0 1px 0 #c4b8ae,inset 0 2px 5px rgba(0,0,0,.2)}
+.tabs button.on{background:linear-gradient(#e86400,#ff9a45);color:#161616;transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 4px 8px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.25)}
+.tabs{position:relative}.tabs button,.tabs button.on,.tabs button:active{position:relative;z-index:1;background:none;box-shadow:none;transform:none;transition:color .3s,transform .12s}
+.tabs button.on{color:#fff}.tabs button:active{transform:scale(.94)}
+.pill{position:absolute;left:0;top:8px;bottom:8px;width:0;border-radius:24px;background:linear-gradient(#3a332f,#141211);box-shadow:0 5px 0 rgba(0,0,0,.28),0 9px 14px rgba(0,0,0,.25),inset 0 2px 1px rgba(255,255,255,.35);transition:transform .45s cubic-bezier(.3,1.35,.5,1),width .3s;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}@keyframes float{to{transform:translate(-10px,12px) scale(1.08)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"></head><body><main>
+<header class="top"><small id="day"></small><h1>USP Admin</h1><p>BSCS 5th · Section R · Your control room</p></header>
+<div class="g"><label>Admin password (first time only)<input id="pass" type="password" autocomplete="current-password"></label></div>
+<div class="tabs"><i class="pill"></i><button id="t1" class="on"><span>📖</span>Diary</button><button id="t2"><span>📢</span>Notice</button><button id="t3"><span>⚠️</span>Changes</button></div>
+<form class="g" id="diary"><h2>Today’s lecture</h2>
+<label>Date<input type="date" name="date" required></label>
+<label>Subject<select name="subject"><option>Operating Systems</option><option>Machine Learning</option><option>Analysis of Algorithms</option><option>Human Computer Interaction</option><option>Programming for AI</option><option>Entrepreneurship</option></select></label>
+<label>Topic covered<textarea name="topic" required></textarea></label>
+<label>Last date<input type="date" name="last"></label>
+<label>Teacher’s instructions<input name="tip"></label>
+<button>Save diary  ↗</button></form>
+<form class="g" id="notice" hidden><h2>New notice</h2>
+<label>Type<select name="kind"><option>Assignment</option><option>Quiz</option><option>Project</option></select></label>
+<label>Subject name<select name="name"><option>Machine Learning</option><option>Operating Systems</option><option>Analysis of Algorithms</option><option>Human Computer Interaction</option><option>Programming for AI</option><option>Entrepreneurship</option></select></label>
+<label>Details (topic, instructions)<textarea name="detail" required></textarea></label>
+<label>Due date<input type="date" name="due"></label>
+<button>Publish notice  ↗</button></form>
+<form class="g" id="change" hidden><h2>Class change</h2>
+<label>Type<input name="kind" placeholder="Class cancelled" required></label>
+<label>Details<textarea name="detail" required></textarea></label>
+<label>Time<input name="time" placeholder="9:00 – 11:00" required></label>
+<label>Date<input type="date" name="date" required></label>
+<button>Publish change  ↗</button></form>
+<p id="msg" role="status"></p></main>
+<script>
+var API=""; /* Paste the Apps Script /exec link here */
+var $=function(i){return document.getElementById(i)};
+$("day").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Karachi"});
+$("change").date.value=$("diary").date.value=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"});
+function slide(){var n=document.querySelector(".tabs"),b=n&&n.querySelector("button.on"),p=n&&n.querySelector(".pill");if(!b||!p)return;p.style.width=b.offsetWidth+"px";p.style.transform="translateX("+b.offsetLeft+"px)"}
+addEventListener("resize",slide);
+function tab(n){setTimeout(slide,0);$("diary").hidden=n!=1;$("notice").hidden=n!=2;$("change").hidden=n!=3;$("t3").className=n==3?"on":"";$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":""}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};slide();
+try{$("pass").value=localStorage.getItem("usp-admin")||""}catch(e){}
+["diary","notice","change"].forEach(function(id){$(id).onsubmit=function(e){e.preventDefault();var f=e.target,b=f.querySelector("button"),m=$("msg");
+if(!API){m.textContent="Add the API link first.";return}
+var d={type:id,pass:$("pass").value};new FormData(f).forEach(function(v,k){d[k]=v});b.disabled=true;m.textContent="Saving…";
+fetch(API,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.text()}).then(function(t){m.textContent=t=="OK"?"Published ✅":t;if(t=="OK")try{localStorage.setItem("usp-admin",d.pass)}catch(e){}if(t=="OK")[].forEach.call(f.querySelectorAll("textarea,input:not([name=date])"),function(x){x.value=""})}).catch(function(){m.textContent="Could not save. Check your internet and the link."}).then(function(){b.disabled=false})}});
+</script></body></html>
