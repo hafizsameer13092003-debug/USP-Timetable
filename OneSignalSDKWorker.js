@@ -1,31 +1,35 @@
-/* USP Timetable worker: OneSignal push + offline cache (ek hi worker, taake dono saath chalein) */
-try{importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")}catch(e){}
-var CACHE="usp-tt-v1";
-self.addEventListener("install",function(e){
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(function(c){
-    return Promise.all(["./","icon-192.png","icon-512.png","favicon-32.png","manifest.json"].map(function(u){
-      return fetch(new Request(u,{cache:"reload"})).then(function(r){if(r.ok)return c.put(u,r)}).catch(function(){});
-    }));
+// Push notifications (OneSignal). Keep this line first.
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+
+// Offline support: fresh data when online, last saved copy when offline
+var CACHE = "usp-v1";
+var SHELL = ["./", "index.html", "config.js", "manifest.json", "icon-192.png", "icon-512.png", "favicon-32.png"];
+var HOSTS = /(^|\.)(script\.google\.com|docs\.google\.com|googleusercontent\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.onesignal\.com)$/;
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+
+self.addEventListener("fetch", function (e) {
+  var r = e.request, u = new URL(r.url);
+  if (r.method !== "GET" || (u.origin !== location.origin && !HOSTS.test(u.hostname)) || u.pathname.indexOf("admin") > -1) return;
+  u.searchParams.delete("_"); // ignore the cache-busting number
+  var key = u.href;
+  var net = fetch(r).then(function (res) {
+    if (res.ok || res.type === "opaque") { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); }
+    return res;
+  });
+  var saved = function () {
+    return caches.match(key).then(function (m) { return m || (r.mode === "navigate" ? caches.match("index.html") : undefined); });
+  };
+  // use the saved copy if the network fails or takes more than 5 seconds
+  e.respondWith(new Promise(function (done, fail) {
+    var t = setTimeout(function () { saved().then(function (m) { if (m) done(m); }); }, 5000);
+    net.then(function (res) { clearTimeout(t); done(res); }).catch(function (err) {
+      clearTimeout(t); saved().then(function (m) { if (m) done(m); else fail(err); });
+    });
   }));
-});
-self.addEventListener("activate",function(e){
-  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("usp-tt-")===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}));
-});
-self.addEventListener("fetch",function(e){
-  var r=e.request;if(r.method!=="GET")return;
-  var u=new URL(r.url);if(u.origin!==location.origin)return;
-  if(r.mode==="navigate"){
-    e.respondWith(fetch(r.url,{cache:"no-cache",credentials:"same-origin"}).then(function(res){
-      if(res&&res.ok){var cp=res.clone();caches.open(CACHE).then(function(c){c.put("./",cp)})}
-      return res;
-    }).catch(function(){return caches.match("./").then(function(m){return m||Response.error()})}));
-    return;
-  }
-  if(/\.(png|ico|json|webmanifest)$/.test(u.pathname)){
-    e.respondWith(caches.match(r).then(function(m){
-      var net=fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(CACHE).then(function(c){c.put(r,cp)})}return res}).catch(function(){return m});
-      return m||net;
-    }));
-  }
 });
