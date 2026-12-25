@@ -13,45 +13,49 @@ label{font-size:13px}input,select,textarea{background:#fdf4ec;border-color:#a891
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}@keyframes float{to{transform:translate(-10px,12px) scale(1.08)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}body.locked .tabs,body.locked form:not(#lock),body:not(.locked) #lock{display:none!important}.back{display:inline-block;padding:13px 18px;margin-bottom:10px;border-radius:24px;background:#fff;color:#161616;font-weight:800;text-decoration:none}*{-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}:focus:not(:focus-visible){outline:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"></head><body class="locked"><main><a class="back" href="index.html">‹ Back to app</a>
 <header class="top"><small id="day"></small><h1>USP Admin</h1><p>BSCS 5th · Section R · Your control room</p></header>
 <form class="g" id="lock"><h2>🔒 Admin login</h2><label>Password<input id="pass" type="password" autocomplete="current-password" required></label><button>Unlock</button></form>
-<div class="tabs"><i class="pill"></i><button id="t1" class="on"><span>📖</span>Diary</button><button id="t2"><span>📢</span>Notice</button><button id="t3"><span>⚠️</span>Changes</button><button id="t4"><span>👥</span>Viewers</button></div>
+<div class="tabs"><i class="pill"></i><button id="t1" class="on"><span>📖</span>Diary</button><button id="t2"><span>📢</span>Notice</button><button id="t3"><span>⚠️</span>Changes</button><button id="t4"><span>👥</span>Viewers</button><button id="t5"><span>✏️</span>Manage</button></div>
 <form class="g" id="diary"><h2>Today’s lecture</h2>
 <label>Date<input type="date" name="date" required></label>
-<label>Subject<select name="subject"><option>Operating Systems</option><option>Machine Learning</option><option>Analysis of Algorithms</option><option>Human Computer Interaction</option><option>Programming for AI</option><option>Entrepreneurship</option></select></label>
+<label>Subject<select name="subject"><option>Machine Learning Theory</option><option>Machine Learning Lab</option><option>Operating Systems Theory</option><option>Operating Systems Lab</option><option>Human Computer Interaction Theory</option><option>Human Computer Interaction Lab</option><option>Programming for AI Theory</option><option>Programming for AI Lab</option><option>Analysis of Algorithms</option><option>Entrepreneurship</option></select></label>
 <label>Topic covered<textarea name="topic" required></textarea></label>
 <label>Last date<input type="date" name="last"></label>
 <label>Teacher’s instructions<input name="tip"></label>
 <button>Save diary  ↗</button></form>
 <form class="g" id="notice" hidden><h2>New notice</h2>
 <label>Type<select name="kind"><option>Assignment</option><option>Quiz</option><option>Project</option></select></label>
-<label>Subject name<select name="name"><option>Machine Learning</option><option>Operating Systems</option><option>Analysis of Algorithms</option><option>Human Computer Interaction</option><option>Programming for AI</option><option>Entrepreneurship</option></select></label>
+<label>Subject name<select name="name"><option>Machine Learning Theory</option><option>Machine Learning Lab</option><option>Operating Systems Theory</option><option>Operating Systems Lab</option><option>Human Computer Interaction Theory</option><option>Human Computer Interaction Lab</option><option>Programming for AI Theory</option><option>Programming for AI Lab</option><option>Analysis of Algorithms</option><option>Entrepreneurship</option></select></label>
 <label>Details (topic, instructions)<textarea name="detail" required></textarea></label>
 <label>Due date<input type="date" name="due"></label>
 <button>Publish notice  ↗</button></form>
 <form class="g" id="change" hidden><h2>Class change</h2>
 <label>Type<input name="kind" placeholder="Class cancelled" required></label>
-<label>Subject<select name="subject"><option value="">All / not subject specific</option><option>Machine Learning</option><option>Operating Systems</option><option>Analysis of Algorithms</option><option>Human Computer Interaction</option><option>Programming for AI</option><option>Entrepreneurship</option></select></label>
+<label>Subject<select name="subject"><option value="">All / not subject specific</option><option>Machine Learning Theory</option><option>Machine Learning Lab</option><option>Operating Systems Theory</option><option>Operating Systems Lab</option><option>Human Computer Interaction Theory</option><option>Human Computer Interaction Lab</option><option>Programming for AI Theory</option><option>Programming for AI Lab</option><option>Analysis of Algorithms</option><option>Entrepreneurship</option></select></label>
 <label>Details<textarea name="detail" required></textarea></label>
 <label>Time<input name="time" placeholder="9:00 – 11:00" required></label>
 <label>Date<input type="date" name="date" required></label>
 <button>Publish change  ↗</button></form>
 <div class="g" id="view" hidden><h2>Who is using the app</h2><div id="list"></div><button id="again" type="button">Refresh</button></div>
+<div class="g" id="manage" hidden><h2>Edit or delete</h2><select id="which"><option value="notice">Notices</option><option value="change">Changes</option><option value="diary">Diary</option></select><div id="items"></div></div>
 <p id="msg" role="status"></p></main>
 <script src="config.js"></script>
 <script>
-var API=window.USP_API||"";
+var API=window.USP_API||"https://script.google.com/macros/s/AKfycbxaiqkw3kq0ve8WLRWEQnSpARJMqniE4Ug32S42XXhP1UxwB7UeJxE2_cPn5WSTFfke/exec";
 var $=function(i){return document.getElementById(i)};
 $("day").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Karachi"});
 $("change").date.value=$("diary").date.value=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"});
 function slide(){var n=document.querySelector(".tabs"),b=n&&n.querySelector("button.on"),p=n&&n.querySelector(".pill");if(!b||!p)return;p.style.width=b.offsetWidth+"px";p.style.transform="translateX("+b.offsetLeft+"px)"}
 addEventListener("resize",slide);
-function tab(n){setTimeout(slide,0);$("view").hidden=n!=4;$("t4").className=n==4?"on":"";if(n==4)viewers();$("diary").hidden=n!=1;$("notice").hidden=n!=2;$("change").hidden=n!=3;$("t3").className=n==3?"on":"";$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":""}
-$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};$("t4").onclick=function(){tab(4)};$("again").onclick=viewers;
+function tab(n){setTimeout(slide,0);$("view").hidden=n!=4;$("t4").className=n==4?"on":"";if(n==4)viewers();$("manage").hidden=n!=5;$("t5").className=n==5?"on":"";if(n==5)manage();$("diary").hidden=n!=1;$("notice").hidden=n!=2;$("change").hidden=n!=3;$("t3").className=n==3?"on":"";$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":""}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};$("t4").onclick=function(){tab(4)};$("again").onclick=viewers;$("t5").onclick=function(){tab(5)};$("which").onchange=manage;
+function call(o){o.pass=$("pass").value;return fetch(API,{method:"POST",body:JSON.stringify(o)}).then(function(r){return r.text()})}
+function manage(){var L=$("items"),w=$("which").value;L.textContent="Loading…";call({type:"list",tab:w}).then(function(t){var R=JSON.parse(t),h=R.shift();L.textContent=R.length?"":"Nothing here yet.";R.map(function(v,i){return[v,i+2]}).reverse().forEach(function(x){if(!x[0].join(""))return;var box=document.createElement("div");box.className="g";var f=h.map(function(name,k){var l=document.createElement("label"),i=document.createElement("textarea");i.value=x[0][k];i.style.minHeight="48px";l.textContent=name;l.appendChild(i);box.appendChild(l);return i});
+["Save changes","Delete"].forEach(function(lbl,k){var b=document.createElement("button");b.textContent=lbl;b.onclick=function(){if(k&&!confirm("Delete this entry?"))return;b.disabled=true;call({type:k?"delete":"edit",tab:w,row:x[1],old:x[0],values:f.map(function(i){return i.value})}).then(function(t){$("msg").textContent=t=="OK"?(k?"Deleted ✅":"Saved ✅"):t;manage()})};box.appendChild(b)});L.appendChild(box)})}).catch(function(){L.textContent="Could not load. Update the Apps Script deployment (New version)."})}
 function viewers(){var L=$("list");L.textContent="Loading…";fetch(API,{method:"POST",body:JSON.stringify({type:"viewers",pass:$("pass").value})}).then(function(r){return r.json()}).then(function(p){var a=Object.keys(p.people).map(function(k){return p.people[k]}).sort(function(x,y){return y[1]-x[1]}),on=a.filter(function(x){return Date.now()-x[1]<180000}).length;L.textContent="";[["Online now: "+on+" · Today: "+a.length]].concat(a.map(function(x){var m=Math.round((Date.now()-x[1])/60000);return[(m<3?"🟢 ":"⚪ ")+(x[0]||"No name")+" · "+(m<3?"online":new Date(x[1]).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}))]})).forEach(function(x){var e=document.createElement("p");e.textContent=x[0];L.appendChild(e)})}).catch(function(){L.textContent="Could not load. Update the Apps Script deployment."})}slide();
 try{localStorage.removeItem("usp-admin")}catch(e){}
 ["diary","notice","change"].forEach(function(id){$(id).onsubmit=function(e){e.preventDefault();var f=e.target,b=f.querySelector("button"),m=$("msg");
 if(!API){m.textContent="Add the API link first.";return}
 var d={type:id,pass:$("pass").value};new FormData(f).forEach(function(v,k){d[k]=v});b.disabled=true;m.textContent="Saving…";
-fetch(API,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.text()}).then(function(t){m.textContent=t=="OK"?"Published ✅":t;if(t=="OK")[].forEach.call(f.querySelectorAll("textarea,input:not([name=date])"),function(x){x.value=""})}).catch(function(){m.textContent="Could not save. Check your internet and the link."}).then(function(){b.disabled=false})}});
+fetch(API,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.text()}).then(function(t){m.textContent=t=="OK"?"Published ✅":t;if(t=="OK"){var day=f.querySelector("[name=date]"),v=day&&day.value;f.reset();if(day)day.value=v;m.textContent="Published ✅ at "+new Date().toLocaleTimeString("en-GB")+". You can add the next one."}}).catch(function(){m.textContent="Could not save. Check your internet and the link."}).then(function(){b.disabled=false})}});
 $("lock").onsubmit=function(e){e.preventDefault();var m=$("msg"),b=e.target.querySelector("button");
 if(!API){m.textContent="Add the Apps Script link in config.js first.";return}
 b.disabled=true;m.textContent="Checking…";

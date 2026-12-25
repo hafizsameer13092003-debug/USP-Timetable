@@ -1,2 +1,2 @@
 // Apps Script web app link (not a secret)
-window.USP_API = "https://script.google.com/macros/s/AKfycbwYerTfJ0QfXMA5dhMo6owvOt5hAESdBXIDJtPm51uzFp9XG-u9wLUNiKn7C816GLQn/exec";
+window.USP_API = "https://script.google.com/macros/s/AKfycbxaiqkw3kq0ve8WLRWEQnSpARJMqniE4Ug32S42XXhP1UxwB7UeJxE2_cPn5WSTFfke/exec";
