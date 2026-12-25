@@ -10,9 +10,9 @@ label{font-size:13px}input,select,textarea{background:#fdf4ec;border-color:#a891
 .tabs{position:relative}.tabs button,.tabs button.on,.tabs button:active{position:relative;z-index:1;background:none;box-shadow:none;transform:none;transition:color .3s,transform .12s}
 .tabs button.on{color:#fff}.tabs button:active{transform:scale(.94)}
 .pill{position:absolute;left:0;top:8px;bottom:8px;width:0;border-radius:24px;background:linear-gradient(#3a332f,#141211);box-shadow:0 5px 0 rgba(0,0,0,.28),0 9px 14px rgba(0,0,0,.25),inset 0 2px 1px rgba(255,255,255,.35);transition:transform .45s cubic-bezier(.3,1.35,.5,1),width .3s;pointer-events:none}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}}@keyframes float{to{transform:translate(-10px,12px) scale(1.08)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"></head><body><main>
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}@keyframes float{to{transform:translate(-10px,12px) scale(1.08)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}body.locked .tabs,body.locked form:not(#lock),body:not(.locked) #lock{display:none!important}.back{display:inline-block;padding:13px 18px;margin-bottom:10px;border-radius:24px;background:#fff;color:#161616;font-weight:800;text-decoration:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"></head><body class="locked"><main><a class="back" href="index.html">‹ Back to app</a>
 <header class="top"><small id="day"></small><h1>USP Admin</h1><p>BSCS 5th · Section R · Your control room</p></header>
-<div class="g"><label>Admin password (first time only)<input id="pass" type="password" autocomplete="current-password"></label></div>
+<form class="g" id="lock"><h2>🔒 Admin login</h2><label>Password<input id="pass" type="password" autocomplete="current-password" required></label><button>Unlock</button></form>
 <div class="tabs"><i class="pill"></i><button id="t1" class="on"><span>📖</span>Diary</button><button id="t2"><span>📢</span>Notice</button><button id="t3"><span>⚠️</span>Changes</button></div>
 <form class="g" id="diary"><h2>Today’s lecture</h2>
 <label>Date<input type="date" name="date" required></label>
@@ -29,13 +29,15 @@ label{font-size:13px}input,select,textarea{background:#fdf4ec;border-color:#a891
 <button>Publish notice  ↗</button></form>
 <form class="g" id="change" hidden><h2>Class change</h2>
 <label>Type<input name="kind" placeholder="Class cancelled" required></label>
+<label>Subject<select name="subject"><option value="">All / not subject specific</option><option>Machine Learning</option><option>Operating Systems</option><option>Analysis of Algorithms</option><option>Human Computer Interaction</option><option>Programming for AI</option><option>Entrepreneurship</option></select></label>
 <label>Details<textarea name="detail" required></textarea></label>
 <label>Time<input name="time" placeholder="9:00 – 11:00" required></label>
 <label>Date<input type="date" name="date" required></label>
 <button>Publish change  ↗</button></form>
 <p id="msg" role="status"></p></main>
+<script src="config.js"></script>
 <script>
-var API=""; /* Paste the Apps Script /exec link here */
+var API=window.USP_API||"";
 var $=function(i){return document.getElementById(i)};
 $("day").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Karachi"});
 $("change").date.value=$("diary").date.value=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"});
@@ -43,9 +45,13 @@ function slide(){var n=document.querySelector(".tabs"),b=n&&n.querySelector("but
 addEventListener("resize",slide);
 function tab(n){setTimeout(slide,0);$("diary").hidden=n!=1;$("notice").hidden=n!=2;$("change").hidden=n!=3;$("t3").className=n==3?"on":"";$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":""}
 $("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};slide();
-try{$("pass").value=localStorage.getItem("usp-admin")||""}catch(e){}
+try{localStorage.removeItem("usp-admin")}catch(e){}
 ["diary","notice","change"].forEach(function(id){$(id).onsubmit=function(e){e.preventDefault();var f=e.target,b=f.querySelector("button"),m=$("msg");
 if(!API){m.textContent="Add the API link first.";return}
 var d={type:id,pass:$("pass").value};new FormData(f).forEach(function(v,k){d[k]=v});b.disabled=true;m.textContent="Saving…";
-fetch(API,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.text()}).then(function(t){m.textContent=t=="OK"?"Published ✅":t;if(t=="OK")try{localStorage.setItem("usp-admin",d.pass)}catch(e){}if(t=="OK")[].forEach.call(f.querySelectorAll("textarea,input:not([name=date])"),function(x){x.value=""})}).catch(function(){m.textContent="Could not save. Check your internet and the link."}).then(function(){b.disabled=false})}});
+fetch(API,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.text()}).then(function(t){m.textContent=t=="OK"?"Published ✅":t;if(t=="OK")[].forEach.call(f.querySelectorAll("textarea,input:not([name=date])"),function(x){x.value=""})}).catch(function(){m.textContent="Could not save. Check your internet and the link."}).then(function(){b.disabled=false})}});
+$("lock").onsubmit=function(e){e.preventDefault();var m=$("msg"),b=e.target.querySelector("button");
+if(!API){m.textContent="Add the Apps Script link in config.js first.";return}
+b.disabled=true;m.textContent="Checking…";
+fetch(API,{method:"POST",body:JSON.stringify({type:"login",pass:$("pass").value})}).then(function(r){return r.text()}).then(function(t){if(t!="OK"){m.textContent=t;return}m.textContent="";document.body.className="";slide()}).catch(function(){m.textContent="Could not connect. Check your internet and the link."}).then(function(){b.disabled=false})};
 </script></body></html>

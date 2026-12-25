@@ -1,38 +1,24 @@
 {
-  "name": "USP Timetable – BSCS 5th R",
-  "short_name": "USP Timetable",
-  "description": "Timetable, notices and deadlines for BSCS 5th Semester Section R",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0b1f4d",
-  "theme_color": "#0b1f4d",
-  "lang": "en",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "id": "usp-timetable-bscs5r",
-  "categories": [
-    "education",
-    "productivity"
-  ],
-  "prefer_related_applications": false
+ "id": "./",
+ "name": "USP Class Portal",
+ "short_name": "Class Portal",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f2e4d8",
+ "theme_color": "#bfd5df",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
 }
