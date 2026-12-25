@@ -43,7 +43,7 @@ var TIMETABLE = {
   Wednesday: [
     ["09:00","11:00","Operating Systems","Theory","Miss Faseeha Munir"],
     ["11:00","13:00","Operating Systems","Lab","Miss Faseeha Munir"],
-    ["13:00","15:00","Analysis of Algorithms","Theory","Miss Anusha Nazir"]
+    ["13:00","15:00","Analysis of Algorithms","Theory","Miss Anoosha Nazir"]
   ],
   Thursday: [
     ["09:00","11:00","Human Computer Interaction","Lab","Sir Umar"]
